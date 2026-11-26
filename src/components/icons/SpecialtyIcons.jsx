@@ -156,6 +156,28 @@ export function GastrointestinalIcon({ className = 'w-6 h-6' }) {
   )
 }
 
+export function GastroenterologyIcon({ className = 'w-6 h-6' }) {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" stroke="#334155" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      {/* Liver */}
+      <path d="M6 26c0-6 6-10 14-10 4 0 7 1 9 2.5l-1.5 7c-5 2-10 5.5-13.5 9-3 3-7.5 1.5-8-3.5V26z" fill="#334155" fillOpacity="0.08" />
+
+      {/* Esophagus & stomach */}
+      <path d="M35 6v13c-5 2.5-8 7.5-8 13 0 9 7 15.5 16 15.5 7.5 0 13-4.5 13-10.5 0-4.5-3-7-7-8-4.5-1-7-4-7-8.5V6" />
+
+      {/* Gastric mucosal folds */}
+      <path d="M33 33c1.5 4 4.5 7 9 8" strokeWidth="1.5" strokeDasharray="2 2" opacity="0.45" />
+
+      {/* Small intestine below */}
+      <path d="M18 56c3-3 6-3 9 0s6 3 9 0 6-3 9 0" strokeWidth="1.8" />
+
+      {/* Endoscope (red accent) passing down the esophagus */}
+      <path d="M58 4h-6c-8 0-13 2-13 9v15" stroke="#ef4444" strokeWidth="2.2" />
+      <circle cx="39" cy="30.5" r="2.8" fill="#ef4444" stroke="#dc2626" strokeWidth="1" />
+    </svg>
+  )
+}
+
 export function PlasticSurgeryIcon({ className = 'w-6 h-6' }) {
   return (
     <svg viewBox="0 0 64 64" fill="none" stroke="#334155" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -212,6 +234,7 @@ export const SPECIALTY_ICONS = {
   orthopaedics: OrthopaedicsIcon,
   'internal-medicine': InternalMedicineIcon,
   gastrointestinal: GastrointestinalIcon,
+  gastroenterology: GastroenterologyIcon,
   'plastic-surgery': PlasticSurgeryIcon,
   physiotherapist: PhysiotherapyIcon,
   anaesthesia: AnaesthesiaIcon

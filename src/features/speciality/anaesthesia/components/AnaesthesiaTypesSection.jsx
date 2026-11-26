@@ -116,7 +116,7 @@ export default function AnaesthesiaTypesSection() {
       id: 'icu-resuscitation',
       icon: IcuResuscitationIcon,
       titleEn: 'Intensive Critical Care & Life Support',
-      titleHi: 'क्रिटिकल केयर आईसीयू एवं रिससिटेशन',
+      titleHi: 'क्रिटिकल केयर आईसीयू एवं लाइफ सपोर्ट',
       descEn: '24/7 dedicated multidisciplinary ICU monitoring with invasive arterial blood pressure, central venous access, and protective mechanical ventilation.',
       descHi: 'गंभीर मरीजों के लिए 24 घंटे समर्पित आईसीयू निगरानी, इनवेसिव मॉनिटरिंग और जीवनरक्षक वेंटिलेटर सपोर्ट।'
     }

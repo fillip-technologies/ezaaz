@@ -29,8 +29,8 @@ export default function RadiologyHighlightsSection() {
     },
     {
       num: '06',
-      textEn: '24/7 Dedicated Emergency & Trauma Imaging Response Supporting Critical Resuscitation Care',
-      textHi: 'क्रिटिकल रिससिटेशन केयर का समर्थन करने वाली 24/7 समर्पित आपातकालीन एवं ट्रॉमा इमेजिंग प्रतिक्रिया'
+      textEn: 'Priority Imaging Support For ICU & Post-Operative Patients With Rapid Reporting',
+      textHi: 'आईसीयू एवं ऑपरेशन के बाद के मरीजों के लिए त्वरित रिपोर्टिंग के साथ प्राथमिकता इमेजिंग सहायता'
     }
   ]
 

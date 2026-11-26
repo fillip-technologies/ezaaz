@@ -2,7 +2,6 @@ import about from '../../assets/about/about.png'
 import doctors from '../../assets/doctors/doctors-hero.jpg'
 import contact from '../../assets/contact-page-1.png'
 import diagnosis from '../../assets/diagnosis/diagnosis.png'
-import emergency from '../../assets/emergency.png'
 import radiology from '../../assets/radiology/radiology.png'
 import appointment from '../../assets/appointment/appointment-hero.jpg'
 import research from '../../assets/research/research-hero.png'
@@ -31,7 +30,6 @@ export const PAGE_BANNERS = [
   { group: 'Main pages', key: 'appointmentBooking', title: 'Appointment booking', image: appointment },
   { group: 'Main pages', key: 'research', title: 'Research & articles', image: research },
   { group: 'Main pages', key: 'caseStudies', title: 'Case studies', image: research },
-  { group: 'Facilities', key: 'emergency', title: '24×7 Emergency', image: emergency },
   { group: 'Facilities', key: 'diagnosis', title: 'Diagnosis', image: diagnosis },
   { group: 'Facilities', key: 'radiology', title: 'Radiology', image: radiology },
   { group: 'Specialities', key: 'laparoscopic', title: 'Laparoscopic surgery', image: laparoscopic },

@@ -38,11 +38,11 @@ export default function AboutFaqSection() {
     {
       id: '04',
       q: isHindi
-        ? 'क्या अस्पताल में 24×7 आपातकालीन (Emergency) और आईसीयू सेवाएं उपलब्ध हैं?'
-        : 'Does Ejaz Clinic operate 24×7 emergency, trauma, and ICU facilities?',
+        ? 'क्या अस्पताल में आईसीयू एवं भर्ती (इनपेशेंट) सुविधाएं उपलब्ध हैं?'
+        : 'Does Ejaz Clinic have ICU and inpatient facilities?',
       a: isHindi
-        ? 'हाँ, हमारी आपातकालीन ट्रॉमा यूनिट, क्रिटिकल केयर आईसीयू (40 बेड्स क्षमता - आईसीयू, पीसीयू, जनरल एवं प्राइवेट वार्ड्स), आधुनिक मॉड्यूलर ऑपरेशन थिएटर, इन-हाउस फार्मेसी तथा डायग्नोस्टिक पैथोलॉजी सेवाएं वर्ष के 365 दिन, चौबीसों घंटे (24×7) पूर्ण मेडिकल टीम के साथ सक्रिय रहती हैं।'
-        : 'Yes. Our Emergency Trauma Care Unit, Critical Care ICU (40 Beds capacity across ICU, PCU, General & Private wards), modular emergency surgical suites, in-house pharmacy, and diagnostic pathology services operate 24 hours a day, 365 days a year with full medical readiness.'
+        ? 'हाँ, हमारे पास क्रिटिकल केयर आईसीयू (40 बेड्स क्षमता - आईसीयू, पीसीयू, जनरल एवं प्राइवेट वार्ड्स), आधुनिक मॉड्यूलर ऑपरेशन थिएटर, इन-हाउस फार्मेसी तथा डायग्नोस्टिक पैथोलॉजी सेवाएं हैं। आईसीयू में भर्ती मरीजों की चौबीसों घंटे (24×7) विशेषज्ञ निगरानी की जाती है।'
+        : 'Yes. We have a Critical Care ICU (40 Beds capacity across ICU, PCU, General & Private wards), modular operation theatres, an in-house pharmacy, and diagnostic pathology services. Patients admitted to our ICU receive round-the-clock (24×7) specialist monitoring.'
     },
     {
       id: '05',
@@ -50,8 +50,8 @@ export default function AboutFaqSection() {
         ? 'मरीज वरिष्ठ सर्जनों से परामर्श अथवा अपॉइंटमेंट कैसे प्राप्त कर सकते हैं?'
         : 'How can patients schedule an OPD consultation or second opinion with senior specialists?',
       a: isHindi
-        ? 'मरीज हमारी वेबसाइट पर ऑनलाइन फॉर्म भरकर, हमारे हेल्पलाइन नंबर +91 6203 770 070 / +91 7362 004 545 पर कॉल करके, अथवा पटना (शरीफ कॉलोनी, चक मुसल्लहपुर, कोइरीटोला) स्थित हमारे हॉस्पिटल रिसेप्शन पर सीधे आकर आसानी से अपॉइंटमेंट बुक कर सकते हैं। आपातकालीन मामलों के लिए 24×7 तत्काल भर्ती एवं परामर्श उपलब्ध है।'
-        : 'Consultations can be booked directly online through our website, by calling our helpline at +91 6203 770 070 / +91 7362 004 545, or at our hospital reception in Patna (Shareef Colony, Chak Musallahpur, Koiritola). Emergency triage and walk-in consultations are accessible 24 hours a day.'
+        ? 'मरीज हमारी वेबसाइट पर ऑनलाइन फॉर्म भरकर, हमारे हेल्पलाइन नंबर +91 6203 770 070 / +91 7362 004 545 पर कॉल करके, अथवा पटना (शरीफ कॉलोनी, चक मुसल्लहपुर, कोइरीटोला) स्थित हमारे हॉस्पिटल रिसेप्शन पर सीधे आकर आसानी से अपॉइंटमेंट बुक कर सकते हैं।'
+        : 'Consultations can be booked directly online through our website, by calling our helpline at +91 6203 770 070 / +91 7362 004 545, or at our hospital reception in Patna (Shareef Colony, Chak Musallahpur, Koiritola). Walk-in patients are also welcome during OPD hours.'
     }
   ]
 

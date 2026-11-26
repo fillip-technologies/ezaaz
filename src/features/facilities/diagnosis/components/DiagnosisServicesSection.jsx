@@ -73,7 +73,7 @@ export default function DiagnosisServicesSection() {
       titleEn: 'Cardiac Markers',
       titleHi: 'कार्डियक मार्कर्स (Cardiac Markers)',
       descEn: 'Specialized tests for heart health.',
-      descHi: 'हृदय स्वास्थ्य और आपातकालीन हृदय जोखिमों के लिए विशेष डायग्नोस्टिक परीक्षण।',
+      descHi: 'हृदय स्वास्थ्य और हृदय रोग के जोखिमों के लिए विशेष डायग्नोस्टिक परीक्षण।',
       image: cardiacMarkersImg,
       position: 'center center'
     },

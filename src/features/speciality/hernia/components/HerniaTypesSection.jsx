@@ -110,7 +110,7 @@ export default function HerniaTypesSection() {
       icon: FemoralIcon,
       titleEn: 'Femoral & Rare Pelvic Hernias',
       titleHi: 'फेमोरल एवं पेल्विक हर्निया',
-      descEn: 'Precision groin canal repair targeting lower femoral defects with urgent intervention to prevent acute strangulation.',
+      descEn: 'Precision groin canal repair targeting lower femoral defects with timely intervention to prevent acute strangulation.',
       descHi: 'जांघ के ऊपरी हिस्से और पेल्विक क्षेत्र के हर्निया का सटीक इलाज, ताकि आंतों में रुकावट और जटिलताओं से तुरंत बचा जा सके।'
     },
     {

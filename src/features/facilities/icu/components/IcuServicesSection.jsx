@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ShieldCheck, Activity } from 'lucide-react'
 
 import surgicalSicuImg from '../../../../assets/dumps-images/DSC00786.JPG'
-import neuroTraumaImg from '../../../../assets/Nursing/46.jpg'
+import neuroCareImg from '../../../../assets/Nursing/46.jpg'
 
 // Dedicated Vertical Ribbon matching the reference design with solid deep navy & geometric pattern
 function VerticalRibbon({ title }) {
@@ -98,7 +98,7 @@ export default function IcuServicesSection() {
                 
                 <p className="text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed">
                   {isHindi
-                    ? 'जटिल लैप्रोस्कोपिक, ऑन्कोलॉजिकल (कैंसर), गैस्ट्रोइंटेस्टाइनल तथा पॉलीट्रॉमा सर्जरी के बाद मरीजों के लिए चौबीसों घंटे निगरानी। मॉड्यूलर लैमिनार एयरफ्लो पॉजिटिव-प्रेशर बेड्स, मल्टीमोडल पेन मैनेजमेंट तथा पोस्ट-ऑप जटिलताओं से बचाव के लिए स्ट्रिक्ट जीरो-इन्फेक्शन प्रोटोकॉल से सुसज्जित।'
+                    ? 'जटिल लैप्रोस्कोपिक, ऑन्कोलॉजिकल (कैंसर), गैस्ट्रोइंटेस्टाइनल तथा अन्य जटिल सर्जरी के बाद मरीजों के लिए चौबीसों घंटे निगरानी। मॉड्यूलर लैमिनार एयरफ्लो पॉजिटिव-प्रेशर बेड्स, मल्टीमोडल पेन मैनेजमेंट तथा पोस्ट-ऑप जटिलताओं से बचाव के लिए स्ट्रिक्ट जीरो-इन्फेक्शन प्रोटोकॉल से सुसज्जित।'
                     : 'Round-the-clock monitoring for patients recovering from major laparoscopic, oncological, gastrointestinal, and complex surgeries. Equipped with ultra-sterile laminar airflow positive-pressure recovery bays, multimodal analgesia, and strict zero-infection sterile protocols.'}
                 </p>
                 
@@ -123,13 +123,13 @@ export default function IcuServicesSection() {
           </div>
 
           {/* ======================================================== */}
-          {/* CARD 2: NEURO-TRAUMA, STROKE & RESUSCITATION CARE        */}
+          {/* CARD 2: NEURO & MEDICAL CRITICAL CARE                    */}
           {/* (Alternating: Image on Left, Text on Right)               */}
           {/* ======================================================== */}
           <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-row items-stretch">
             
             {/* Left Vertical Ribbon */}
-            <VerticalRibbon title={isHindi ? 'न्यूरो एवं ट्रॉमा' : 'NEURO & TRAUMA'} />
+            <VerticalRibbon title={isHindi ? 'न्यूरो केयर' : 'NEURO CARE'} />
 
             {/* Inner Content (Image on Left, Text on Right) */}
             <div className="flex-1 flex flex-col md:flex-row-reverse items-center justify-between p-5 sm:p-7 md:p-10 lg:p-12 gap-6 md:gap-8 bg-white">
@@ -138,23 +138,23 @@ export default function IcuServicesSection() {
               <div className="flex-1 max-w-xl text-left">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-3 border border-emerald-200/80">
                   <Activity className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>{isHindi ? '24×7 इमरजेंसी ट्रॉमा एवं रिससिटेशन' : '24×7 Trauma & Resuscitation Response'}</span>
+                  <span>{isHindi ? '24×7 इंटेंसिविस्ट निगरानी' : '24×7 Intensivist Monitoring'}</span>
                 </div>
 
                 <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 leading-snug mb-3">
                   {isHindi
-                    ? 'क्रिटिकल न्यूरो-ट्रॉमा, स्ट्रोक केयर एवं रिससिटेशन सेंटर'
-                    : 'Critical Neuro-Trauma, Stroke Care & Resuscitation Center'}
+                    ? 'न्यूरो एवं मेडिकल क्रिटिकल केयर यूनिट'
+                    : 'Neuro & Medical Critical Care Unit'}
                 </h3>
                 
                 <p className="text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed">
                   {isHindi
-                    ? 'हेड इंजरी, तीव्र इस्केमिक स्ट्रोक, सेरेब्रल ब्लीड और सड़क दुर्घटना के गंभीर मामलों के लिए त्वरित रिससिटेशन प्रोटोकॉल। क्लोज्ड-लूप मैकेनिकल वेंटिलेटर्स, निरंतर इंट्राक्रैनियल प्रेशर मॉनिटरिंग और गोल्डन ऑवर में जीवन रक्षक थ्रॉम्बोलाइसिस हस्तक्षेप।'
-                    : 'Rapid resuscitation protocols for acute traumatic brain injury, ischemic stroke, cerebral hemorrhage, and polytrauma emergencies. Features closed-loop mechanical ventilators, continuous intracranial pressure monitoring, and golden-hour emergency thrombolysis interventions.'}
+                    ? 'स्ट्रोक, सेरेब्रल ब्लीड, दौरे (सीज़र) और गंभीर मेडिकल बीमारियों से पीड़ित भर्ती मरीजों के लिए समर्पित गहन चिकित्सा। क्लोज्ड-लूप मैकेनिकल वेंटिलेटर्स, निरंतर इंट्राक्रैनियल प्रेशर मॉनिटरिंग और सतत न्यूरोलॉजिकल निगरानी।'
+                    : 'Dedicated intensive care for admitted patients with stroke, cerebral hemorrhage, seizures, and severe medical illness. Features closed-loop mechanical ventilators, continuous intracranial pressure monitoring, and close neurological observation.'}
                 </p>
                 
                 <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold text-[#003a70]">
-                  <span className="px-2.5 py-1 bg-slate-100 rounded-md">Rapid Stroke Thrombolysis</span>
+                  <span className="px-2.5 py-1 bg-slate-100 rounded-md">Stroke Care</span>
                   <span className="px-2.5 py-1 bg-slate-100 rounded-md">Intracranial Monitoring</span>
                   <span className="px-2.5 py-1 bg-slate-100 rounded-md">24×7 Senior Intensivist Presence</span>
                 </div>
@@ -163,8 +163,8 @@ export default function IcuServicesSection() {
               {/* Image Area */}
               <div className="w-full md:w-[42%] lg:w-[45%] shrink-0 flex items-center justify-center">
                 <img
-                  src={neuroTraumaImg}
-                  alt={isHindi ? 'न्यूरो-ट्रॉमा एवं स्ट्रोक केयर' : 'Neuro-Trauma and Stroke Care Unit'}
+                  src={neuroCareImg}
+                  alt={isHindi ? 'न्यूरो एवं मेडिकल क्रिटिकल केयर' : 'Neuro and Medical Critical Care Unit'}
                   className="w-full h-52 sm:h-64 md:h-72 lg:h-80 object-cover object-[center_20%] rounded-xl sm:rounded-2xl shadow-sm border border-slate-100 block"
                   loading="lazy"
                 />

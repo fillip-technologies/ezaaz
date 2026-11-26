@@ -9,7 +9,7 @@ import laparoscopicSurgeryImg from '../../../assets/DSC00771.JPG'
 import roboticSurgeryImg from '../../../assets/robotic-surgery.JPG'
 import generalSurgeryImg from '../../../assets/home/top-prcodecures/general-surgery.jpg'
 import orthopedicSurgeryImg from '../../../assets/Orthopaedic-images/DSC00038.JPG'
-import gastrointestinalSurgeryImg from '../../../assets/gasterolistic.JPG'
+import gynaecologyImg from '../../../assets/speciality/gyanelogy-hero.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -44,8 +44,8 @@ const WHY_CHOOSE_CARDS = [
     titleHi: 'जनरल सर्जरी',
     subtitleEn: 'Comprehensive Operative Care',
     subtitleHi: 'व्यापक एवं सुरक्षित ऑपरेशनल देखभाल',
-    descriptionEn: 'Expert operative management for hernia, gallstones, appendicitis, and acute abdominal emergencies.',
-    descriptionHi: 'हर्निया, पित्त की थैली की पथरी, अपेंडिक्स और पेट की आपातकालीन बीमारियों का अनुभवी सर्जनों द्वारा सुरक्षित उपचार।',
+    descriptionEn: 'Expert operative management for hernia, gallstones, appendicitis, and acute abdominal conditions.',
+    descriptionHi: 'हर्निया, पित्त की थैली की पथरी, अपेंडिक्स और पेट की गंभीर बीमारियों का अनुभवी सर्जनों द्वारा सुरक्षित उपचार।',
     href: '/speciality/general-surgery'
   },
   {
@@ -60,15 +60,15 @@ const WHY_CHOOSE_CARDS = [
     href: '/speciality/orthopaedics'
   },
   {
-    id: 'gastrointestinal',
-    image: gastrointestinalSurgeryImg,
-    titleEn: 'Gastrointestinal Surgery',
-    titleHi: 'गैस्ट्रोइंटेस्टाइनल सर्जरी',
-    subtitleEn: 'Advanced Digestive & GI Surgical Care',
-    subtitleHi: 'उन्नत पाचन एवं जीआई सर्जिकल देखभाल',
-    descriptionEn: 'Comprehensive surgical care for complex digestive tract, liver, gallbladder, pancreatic, and abdominal disorders.',
-    descriptionHi: 'पाचन तंत्र, लिवर, पित्ताशय, अग्न्याशय और आंतों से जुड़े जटिल रोगों का अनुभवी जीआई सर्जनों द्वारा सुरक्षित उपचार।',
-    href: '/speciality/gastrointestinal'
+    id: 'gynaecology',
+    image: gynaecologyImg,
+    titleEn: 'Gynaecology',
+    titleHi: 'स्त्री रोग',
+    subtitleEn: "Women's Health & Gynaecological Surgery",
+    subtitleHi: 'महिला स्वास्थ्य एवं स्त्री रोग सर्जरी',
+    descriptionEn: 'Expert care for fibroids, ovarian cysts, hysterectomy, high-risk pregnancy, and laparoscopic gynaecological procedures.',
+    descriptionHi: 'फाइब्रॉइड, ओवेरियन सिस्ट, हिस्टेरेक्टॉमी, उच्च जोखिम गर्भावस्था और लैप्रोस्कोपिक स्त्री रोग सर्जरी का विशेषज्ञ उपचार।',
+    href: '/speciality/gynaecology'
   }
 ]
 
@@ -214,13 +214,14 @@ export default function WhyChooseSection() {
       { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: 'power2.out', clearProps: 'all' },
       '-=0.35'
     )
-    // Bottom trust stats
+    /* Bottom trust stats (commented out for now)
     .fromTo(
       '.why-stat',
       { y: 20, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out', clearProps: 'all' },
       '-=0.2'
     )
+    */
   }, { scope: sectionRef })
 
   const handleCardClick = (e, href) => {
@@ -318,7 +319,7 @@ export default function WhyChooseSection() {
 
         </div>
 
-        {/* Trust Metrics Cards - Retained underneath for high clinical credibility */}
+        {/* Trust Metrics Cards - Commented out for now
         <div className="mt-14 sm:mt-18 pt-10 border-t border-slate-200/80">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {TRUST_CARDS.map((card, index) => {
@@ -339,6 +340,7 @@ export default function WhyChooseSection() {
             })}
           </div>
         </div>
+        */}
 
       </div>
     </section>

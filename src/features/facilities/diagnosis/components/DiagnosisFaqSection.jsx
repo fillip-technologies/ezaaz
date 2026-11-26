@@ -19,8 +19,8 @@ export default function DiagnosisFaqSection() {
       id: '02',
       qEn: 'How quickly will I receive my diagnostic test results and verified report?',
       qHi: 'मेरी जांच रिपोर्ट और पैथोलॉजी परिणाम कितनी देर में प्राप्त होंगे?',
-      aEn: 'Routine hematology, biochemistry, and urinalysis reports (CBC, Blood Sugar, LFT, KFT) are finalized and validated within 2 to 4 hours. Stat emergency blood tests are processed in under 45 minutes. Specialized microbiological cultures and histopathology tissue biopsies typically take 24 to 48 hours for exhaustive clinical scrutiny. All reports are delivered instantly via WhatsApp, SMS link, and our online patient portal.',
-      aHi: 'नियमित ब्लड और यूरिन टेस्ट (CBC, शुगर, LFT, KFT) की रिपोर्ट 2 से 4 घंटे के भीतर सत्यापित कर दी जाती है। आपातकालीन स्टैट ब्लड टेस्ट 45 मिनट के भीतर तैयार होते हैं। कल्चर और बायोप्सी रिपोर्ट में 24 से 48 घंटे का समय लगता है। रिपोर्ट सीधे आपके वॉट्सऐप या ऑनलाइन पोर्टल पर तुरंत भेज दी जाती है।'
+      aEn: 'Routine hematology, biochemistry, and urinalysis reports (CBC, Blood Sugar, LFT, KFT) are finalized and validated within 2 to 4 hours. Priority (stat) blood tests for ICU and pre-operative patients are processed in under 45 minutes. Specialized microbiological cultures and histopathology tissue biopsies typically take 24 to 48 hours for exhaustive clinical scrutiny. All reports are delivered instantly via WhatsApp, SMS link, and our online patient portal.',
+      aHi: 'नियमित ब्लड और यूरिन टेस्ट (CBC, शुगर, LFT, KFT) की रिपोर्ट 2 से 4 घंटे के भीतर सत्यापित कर दी जाती है। आईसीयू एवं ऑपरेशन से पहले के मरीजों के प्राथमिकता (स्टैट) ब्लड टेस्ट 45 मिनट के भीतर तैयार होते हैं। कल्चर और बायोप्सी रिपोर्ट में 24 से 48 घंटे का समय लगता है। रिपोर्ट सीधे आपके वॉट्सऐप या ऑनलाइन पोर्टल पर तुरंत भेज दी जाती है।'
     },
     {
       id: '03',

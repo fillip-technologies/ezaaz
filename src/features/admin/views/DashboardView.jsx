@@ -231,7 +231,7 @@ export default function DashboardView({ path }) {
               </div>
 
               <p className="text-xs sm:text-sm text-slate-500">
-                Ejaz Clinic & Advanced Surgical Hospital • Operational Overview & Management Portal
+                Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre • Operational Overview & Management Portal
               </p>
 
               <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 pt-1 text-xs text-slate-500">
@@ -767,7 +767,7 @@ export default function DashboardView({ path }) {
               <div className="border-t border-slate-100 pt-3 text-xs space-y-1.5 text-slate-500">
                 <p>
                   <span className="font-semibold text-slate-700">Hospital: </span>
-                  Ejaz Clinic & Advanced Surgical Hospital
+                  Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre
                 </p>
                 <p>
                   <span className="font-semibold text-slate-700">Last sign-in: </span>
@@ -784,7 +784,7 @@ export default function DashboardView({ path }) {
               </Link>
             </div>
 
-            {/* Hospital Contact & Emergency Reference Card */}
+            {/* Hospital Contact Reference Card */}
             <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 to-sky-50/40 p-5 shadow-xs space-y-3">
               <div className="flex items-center gap-2 text-[#003a70]">
                 <Activity className="h-4 w-4 text-emerald-600 shrink-0" />

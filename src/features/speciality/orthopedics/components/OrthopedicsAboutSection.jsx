@@ -21,10 +21,10 @@ export default function OrthopedicsAboutSection() {
         : 'Keyhole joint interventions for ACL/PCL tears and rotator cuff injuries with rapid athletic return.'
     },
     {
-      title: isHindi ? '24/7 आपातकालीन फ्रैक्चर ट्रॉमा केयर' : '24/7 Advanced Trauma & Fracture Care',
+      title: isHindi ? 'उन्नत फ्रैक्चर केयर' : 'Advanced Fracture Care',
       desc: isHindi
-        ? 'सड़क दुर्घटनाओं और जटिल फ्रैक्चर के लिए अत्याधुनिक टाइटेनियम प्लेटिंग और त्वरित स्थिरीकरण।'
-        : 'Immediate stabilization and anatomical fixation for polytrauma and multi-fragmented fractures.'
+        ? 'जटिल फ्रैक्चर के लिए अत्याधुनिक टाइटेनियम प्लेटिंग और सटीक स्थिरीकरण।'
+        : 'Precise stabilization and anatomical fixation for complex and multi-fragmented fractures.'
     },
     {
       title: isHindi ? 'शीघ्र गतिशीलता एवं फिजियोथेरेपी' : 'Rapid Post-Op Mobilization & Rehab',
@@ -71,13 +71,13 @@ export default function OrthopedicsAboutSection() {
             <div className="space-y-4 text-slate-600 text-sm sm:text-base lg:text-[15.5px] leading-relaxed">
               <p>
                 {isHindi
-                  ? 'एजाज क्लिनिक में ऑर्थोपेडिक्स एवं जॉइंट केयर विभाग हड्डियों, जोड़ों, लिगामेंट्स और रीढ़ की हड्डी के विकारों का विश्व स्तरीय उपचार प्रदान करता है। हमारे वरिष्ठ ऑर्थोपेडिक सर्जन उन्नत कंप्यूटर-असिस्टेड जॉइंट रिप्लेसमेंट, कीहोल आर्थ्रोस्कोपी और जटिल ट्रॉमा पुनर्निर्माण में अत्यधिक अनुभवी हैं।'
-                  : 'At Ejaz Clinic, our Department of Orthopaedics & Joint Care is committed to restoring pain-free mobility, joint stability, and active living. From degenerative joint diseases to high-velocity trauma and athletic sports injuries, our team utilizes modern surgical methodologies and precision implant technology.'}
+                  ? 'एजाज क्लिनिक में ऑर्थोपेडिक्स एवं जॉइंट केयर विभाग हड्डियों, जोड़ों, लिगामेंट्स और रीढ़ की हड्डी के विकारों का विश्व स्तरीय उपचार प्रदान करता है। हमारे वरिष्ठ ऑर्थोपेडिक सर्जन उन्नत कंप्यूटर-असिस्टेड जॉइंट रिप्लेसमेंट, कीहोल आर्थ्रोस्कोपी और जटिल फ्रैक्चर पुनर्निर्माण में अत्यधिक अनुभवी हैं।'
+                  : 'At Ejaz Clinic, our Department of Orthopaedics & Joint Care is committed to restoring pain-free mobility, joint stability, and active living. From degenerative joint diseases to complex fractures and athletic sports injuries, our team utilizes modern surgical methodologies and precision implant technology.'}
               </p>
               <p>
                 {isHindi
                   ? 'हम टोटल नी रिप्लेसमेंट (TKR), टोटल हिप रिप्लेसमेंट (THR), स्पोर्ट्स लिगामेंट रिपेयर (ACL/PCL), और स्पाइनल डीकंप्रेशन में विशेषज्ञता रखते हैं। मॉड्यूलर लैमिनार एयर फ्लो ऑपरेशन थिएटर और समर्पित इन-हाउस फिजियोथेरेपी के साथ, हम मरीजों को शीघ्र सामान्य जीवन में लौटने में मदद करते हैं।'
-                  : 'Specializing in Total Knee and Hip Replacements, Keyhole Arthroscopic reconstructions, and Polytrauma fixation, we implement patient-specific protocols that minimize muscle damage, reduce post-operative pain, and enable assisted walking within 24 hours of surgery.'}
+                  : 'Specializing in Total Knee and Hip Replacements, Keyhole Arthroscopic reconstructions, and complex fracture fixation, we implement patient-specific protocols that minimize muscle damage, reduce post-operative pain, and enable assisted walking within 24 hours of surgery.'}
               </p>
             </div>
 

@@ -20,8 +20,8 @@ export default function GeneralSurgeryView() {
     },
     {
       num: '03',
-      textEn: '24/7 Rapid Emergency Response Team For Acute Appendicitis, Intestinal Obstruction & Trauma',
-      textHi: 'एक्यूट अपेंडिसाइटिस, आंतों में रुकावट और ट्रॉमा के लिए 24/7 त्वरित आपातकालीन सर्जिकल टीम'
+      textEn: 'Prompt Surgical Care For Acute Appendicitis, Gallstones & Intestinal Obstruction',
+      textHi: 'एक्यूट अपेंडिसाइटिस, पित्त की पथरी और आंतों में रुकावट का त्वरित सर्जिकल उपचार'
     },
     {
       num: '04',

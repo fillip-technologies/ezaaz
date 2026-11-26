@@ -27,9 +27,9 @@ export default function AnaesthesiaAboutSection() {
         : 'Sub-millimeter sonographic needle guidance for targeted, prolonged post-operative analgesia.'
     },
     {
-      title: isHindi ? '24/7 समर्पित क्रिटिकल केयर आईसीयू' : '24/7 Critical Care & Resuscitation',
+      title: isHindi ? '24/7 समर्पित क्रिटिकल केयर आईसीयू' : '24/7 Critical Care ICU',
       desc: isHindi
-        ? 'गंभीर मरीजों के लिए समर्पित इंटेंसिविस्ट्स, वेंटिलेटर सपोर्ट और तत्काल आपातकालीन प्रतिक्रिया।'
+        ? 'गंभीर मरीजों के लिए समर्पित इंटेंसिविस्ट्स, वेंटिलेटर सपोर्ट और उन्नत हेमोडायनामिक सहायता।'
         : 'Round-the-clock intensivist coverage, mechanical ventilation, and advanced hemodynamic support.'
     }
   ]
@@ -76,7 +76,7 @@ export default function AnaesthesiaAboutSection() {
               </p>
               <p>
                 {isHindi
-                  ? 'अत्याधुनिक एनेस्थीसिया वर्कस्टेशन, डिजिटल वेंटिलेटर्स और अल्ट्रासाउंड-गाइडेड रीजनल नर्व ब्लॉक तकनीकों के साथ, हम सुनिश्चित करते हैं कि मरीज को किसी भी प्रकार के दर्द का अहसास न हो और वे सुरक्षित रूप से होश में आएं। हमारा समर्पित आईसीयू जटिल और आपातकालीन मामलों में 24/7 उच्च-स्तरीय निगरानी प्रदान करता है।'
+                  ? 'अत्याधुनिक एनेस्थीसिया वर्कस्टेशन, डिजिटल वेंटिलेटर्स और अल्ट्रासाउंड-गाइडेड रीजनल नर्व ब्लॉक तकनीकों के साथ, हम सुनिश्चित करते हैं कि मरीज को किसी भी प्रकार के दर्द का अहसास न हो और वे सुरक्षित रूप से होश में आएं। हमारा समर्पित आईसीयू जटिल मामलों में 24/7 उच्च-स्तरीय निगरानी प्रदान करता है।'
                   : 'Equipped with computerized anaesthesia delivery systems, advanced vaporizers, multi-gas analyzers, and ultrasound-guided regional nerve block protocols, we deliver zero-pain surgical interventions. Coupled with a 24/7 dedicated intensive care unit (ICU), patient comfort and absolute hemodynamic stability are permanently prioritized.'}
               </p>
             </div>

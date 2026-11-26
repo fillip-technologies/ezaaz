@@ -35,8 +35,8 @@ export default function UrologyView() {
     },
     {
       num: '06',
-      textEn: 'Accelerated Daycare Discharge Protocols With Dedicated 24/7 Renal Colic Emergency Triage',
-      textHi: '24/7 किडनी दर्द (रीनल कोलिक) आपातकालीन देखभाल और त्वरित डेकेयर डिस्चार्ज प्रोटोकॉल'
+      textEn: 'Accelerated Daycare Discharge Protocols With Dedicated Kidney Stone & Renal Colic Care',
+      textHi: 'किडनी स्टोन एवं रीनल कोलिक की समर्पित देखभाल और त्वरित डेकेयर डिस्चार्ज प्रोटोकॉल'
     }
   ]
 

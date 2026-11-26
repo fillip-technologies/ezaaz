@@ -26,8 +26,8 @@ export default function RadiologyFaqSection() {
       id: '03',
       qEn: 'How quickly will I receive my scan images and verified radiologist report?',
       qHi: 'मुझे अपनी स्कैन रिपोर्ट और जांच परिणाम कितनी देर में प्राप्त होंगे?',
-      aEn: 'Emergency and critical trauma scan interpretations are delivered within 30 to 60 minutes. Routine X-ray, Ultrasound, and CT reports are verified by our senior consultant radiologists within 2 to 4 hours. You receive immediate access to high-resolution digital imaging films and verified PDF reports via our secure 4K PACS portal and directly on your registered WhatsApp.',
-      aHi: 'आपातकालीन और ट्रॉमा मामलों में रिपोर्ट 30 से 60 मिनट के भीतर प्राथमिकता पर दी जाती है। सामान्य एक्स-रे, अल्ट्रासाउंड व सीटी स्कैन की रिपोर्ट 2 से 4 घंटे में वरिष्ठ रेडियोलॉजिस्ट द्वारा प्रमाणित हो जाती है। आप डिजिटल फिल्म और रिपोर्ट हमारे 4K PACS पोर्टल या सीधे वॉट्सऐप पर भी प्राप्त कर सकते हैं।'
+      aEn: 'Priority scans for ICU and critically ill admitted patients are reported within 30 to 60 minutes. Routine X-ray, Ultrasound, and CT reports are verified by our senior consultant radiologists within 2 to 4 hours. You receive immediate access to high-resolution digital imaging films and verified PDF reports via our secure 4K PACS portal and directly on your registered WhatsApp.',
+      aHi: 'आईसीयू एवं गंभीर रूप से बीमार भर्ती मरीजों की रिपोर्ट 30 से 60 मिनट के भीतर प्राथमिकता पर दी जाती है। सामान्य एक्स-रे, अल्ट्रासाउंड व सीटी स्कैन की रिपोर्ट 2 से 4 घंटे में वरिष्ठ रेडियोलॉजिस्ट द्वारा प्रमाणित हो जाती है। आप डिजिटल फिल्म और रिपोर्ट हमारे 4K PACS पोर्टल या सीधे वॉट्सऐप पर भी प्राप्त कर सकते हैं।'
     },
     {
       id: '04',

@@ -59,7 +59,7 @@ const FALLBACK_FEATURES = [
   {
     id: 'support',
     title: 'Patient Support',
-    desc: '24/7 assistance',
+    desc: 'Dedicated assistance',
     icon: 'support'
   }
 ]

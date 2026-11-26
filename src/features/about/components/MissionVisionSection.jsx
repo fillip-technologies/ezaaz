@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import missionStepsImg from '../../../assets/about/mission-steps.jpg'
-import visionHorizonImg from '../../../assets/about/vision-horizon.jpg'
-import valuesCareImg from '../../../assets/about/values-care.jpg'
+// Real photographs from Ejaz Clinic
+import missionStepsImg from '../../../assets/dumps-images/DSC00787.JPG'
+import visionHorizonImg from '../../../assets/dumps-images/DSC00790.JPG'
+import valuesCareImg from '../../../assets/Nursing/47.jpg'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -120,27 +121,28 @@ export default function MissionVisionSection() {
               <div className="flex-1 max-w-xl text-left">
                 <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 leading-snug mb-3">
                   {isHindi
-                    ? 'उन्नत, किफायती एवं 24×7 समर्पित सर्जिकल देखभाल'
+                    ? 'उन्नत, किफायती एवं समर्पित सर्जिकल देखभाल'
                     : 'To Deliver World-Class, Compassionate & Affordable Surgical Care'}
                 </h3>
                 <p className="text-xs sm:text-sm md:text-[15px] text-slate-600 leading-relaxed">
                   {isHindi
                     ? 'हमारा मुख्य लक्ष्य बिहार एवं पूरे पूर्वी भारत में हर मरीज तक आधुनिकतम एवं सुरक्षित सर्जिकल चिकित्सा पहुंचाना है। हम यह सुनिश्चित करने के लिए पूर्णतः समर्पित हैं कि किसी भी मरीज को आर्थिक तंगी के कारण जीवन रक्षक उपचार से वंचित न रहना पड़े।'
-                    : 'To provide state-of-the-art medical and surgical interventions of international standards across Bihar and Eastern India with 24×7 emergency and ICU support. We are dedicated to ensuring that no patient is ever denied quality surgical care due to financial constraints.'}
+                    : 'To provide state-of-the-art medical and surgical interventions of international standards across Bihar and Eastern India, backed by a dedicated critical care ICU. We are dedicated to ensuring that no patient is ever denied quality surgical care due to financial constraints.'}
                 </p>
                 
                 <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold text-[#003a70]">
-                  <span className="px-2.5 py-1 bg-slate-100 rounded-md">24×7 Emergency & Critical ICU</span>
+                  <span className="px-2.5 py-1 bg-slate-100 rounded-md">{isHindi ? 'क्रिटिकल केयर आईसीयू' : 'Critical Care ICU'}</span>
                   <span className="px-2.5 py-1 bg-slate-100 rounded-md">Zero Patient Denied</span>
                 </div>
               </div>
 
-              {/* Right Illustration: 3D Stairs ascending to blue globe */}
+              {/* Right Photo: surgical team in the operation theatre */}
               <div className="w-full md:w-[42%] lg:w-[45%] shrink-0 flex items-center justify-center">
                 <img
                   src={missionStepsImg}
                   alt={isHindi ? 'हमारा मिशन' : 'Our Mission'}
-                  className="w-full h-auto max-h-[190px] sm:max-h-[230px] md:max-h-[260px] object-contain block hover:scale-102 transition-transform duration-300"
+                  loading="lazy"
+                  className="w-full aspect-[16/10] md:aspect-[4/3] max-h-[260px] sm:max-h-[300px] object-cover object-center rounded-xl sm:rounded-2xl shadow-md block hover:scale-102 transition-transform duration-300"
                 />
               </div>
 
@@ -159,18 +161,19 @@ export default function MissionVisionSection() {
             {/* Panoramic Horizon Visual with Text Overlay on Right */}
             <div className="relative flex-1 overflow-hidden flex items-center bg-slate-100">
               
-              {/* Panoramic Horizon & Binocular Image */}
+              {/* Surgeon at the robotic surgery console */}
               <img
                 src={visionHorizonImg}
                 alt={isHindi ? 'हमारा विजन' : 'Our Vision'}
-                className="absolute inset-0 w-full h-full object-cover object-left"
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover object-right"
               />
 
-              {/* Smooth Gradient Veil on Right Side for Text Legibility */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/70 via-45% to-white/95 sm:to-white/95" />
+              {/* Gradient veil on the left side for text legibility */}
+              <div className="absolute inset-0 bg-gradient-to-l from-white/15 via-white/80 via-50% to-white/95" />
 
-              {/* Right Side Vision Text */}
-              <div className="relative z-10 ml-auto w-full sm:w-[62%] md:w-[58%] lg:w-[52%] p-5 sm:p-7 md:p-10 lg:p-12 text-right flex flex-col justify-center">
+              {/* Left Side Vision Text */}
+              <div className="relative z-10 mr-auto w-full sm:w-[62%] md:w-[58%] lg:w-[52%] p-5 sm:p-7 md:p-10 lg:p-12 text-left flex flex-col justify-center">
                 <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 leading-snug mb-3">
                   {isHindi
                     ? 'मिनिमली इनवेसिव एवं एडवांस्ड सर्जरी का आदर्श केंद्र'
@@ -181,7 +184,7 @@ export default function MissionVisionSection() {
                     ? 'पूर्वी भारत में चिकित्सा उत्कृष्टता का वह मानक स्थापित करना जहाँ मेयो क्लिनिक (USA) स्तरीय आधुनिक तकनीक, शून्य-संक्रमण मॉड्यूलर ऑपरेशन थिएटर और पारदर्शी उपचार हर जरूरतमंद को सुलभ हो सके।'
                     : 'To be recognized as Eastern India’s benchmark tertiary surgical institution, bringing Mayo Clinic-trained innovations, zero-infection standards, and ethical medical care to every segment of society.'}
                 </p>
-                <div className="mt-4 flex items-center justify-end gap-2 text-[11px] sm:text-xs font-bold text-[#ea580c]">
+                <div className="mt-4 flex items-center justify-start gap-2 text-[11px] sm:text-xs font-bold text-[#ea580c]">
                   <span>{isHindi ? 'सटीक निदान • आधुनिक तकनीक • अटूट विश्वास' : 'Precision Surgery • Modern Technology • Unwavering Trust'}</span>
                 </div>
               </div>
@@ -254,12 +257,13 @@ export default function MissionVisionSection() {
                 </ul>
               </div>
 
-              {/* Right Illustration: Caring Hands Holding Community Icons */}
+              {/* Right Photo: staff caring for a patient on the ward */}
               <div className="w-full md:w-[42%] lg:w-[45%] shrink-0 flex items-center justify-center">
                 <img
                   src={valuesCareImg}
                   alt={isHindi ? 'हमारे मूल्य' : 'Our Values'}
-                  className="w-full h-auto max-h-[190px] sm:max-h-[230px] md:max-h-[260px] object-contain block hover:scale-102 transition-transform duration-300"
+                  loading="lazy"
+                  className="w-full aspect-[16/10] md:aspect-[4/3] max-h-[260px] sm:max-h-[300px] object-cover object-center rounded-xl sm:rounded-2xl shadow-md block hover:scale-102 transition-transform duration-300"
                 />
               </div>
 

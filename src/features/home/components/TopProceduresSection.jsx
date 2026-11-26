@@ -11,7 +11,6 @@ import {
 // Import facility photos from assets/home/procedures, Laboratory, Nursing, and dumps-images
 import roboticSurgeryImg from '../../../assets/dumps-images/robotic-surgery.JPG'
 import inpatientWardImg from '../../../assets/Nursing/47.jpg'
-import emergencyImg from '../../../assets/home/procedures/emergency-image.png'
 import icuImg from '../../../assets/dumps-images/DSC00535.JPG'
 import radiologyImg from '../../../assets/home/procedures/radiology-image.png'
 import diagnosisImg from '../../../assets/Laboratory/27.png'
@@ -24,7 +23,6 @@ const FACILITY_IMAGES = {
   'robotic-surgery': roboticSurgeryImg,
   'general-ward': inpatientWardImg,
   'inpatient-ward': inpatientWardImg,
-  'emergency': emergencyImg,
   'icu': icuImg,
   'radiology': radiologyImg,
   'diagnosis': diagnosisImg,
@@ -159,7 +157,7 @@ export default function TopProceduresSection() {
           </h2>
           <p className="mt-3.5 text-slate-600 text-xs sm:text-sm lg:text-[14.5px] leading-relaxed max-w-3xl mx-auto font-normal">
             {t('topProcedures.subtitle') ||
-              'At Ejaz Hospital, we provide world-class medical infrastructure, advanced diagnostic imaging, modern intensive care units, and 24/7 emergency response dedicated to patient safety and recovery.'}
+              'At Ejaz Hospital, we provide world-class medical infrastructure, advanced diagnostic imaging, and modern intensive care units dedicated to patient safety and recovery.'}
           </p>
         </div>
 
@@ -199,7 +197,7 @@ export default function TopProceduresSection() {
               }}
             >
               {facilities.map((fac) => {
-                const imageSrc = FACILITY_IMAGES[fac.id] || emergencyImg
+                const imageSrc = FACILITY_IMAGES[fac.id] || icuImg
 
                 return (
                   <div

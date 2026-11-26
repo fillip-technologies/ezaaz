@@ -30,7 +30,7 @@ const EMPTY_FORM = {
   experienceYears: '',
   languages: 'English, Hindi',
   timing: emptyLocalized(),
-  hospital: { en: 'Ejaz Clinic & Advanced Surgical Hospital, Patna', hi: 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना' },
+  hospital: { en: 'Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre', hi: 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना' },
   bio: emptyLocalized(),
   about: emptyLocalized(),
   specializations: [],

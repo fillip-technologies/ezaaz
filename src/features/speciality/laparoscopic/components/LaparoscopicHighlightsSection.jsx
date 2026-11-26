@@ -104,8 +104,8 @@ export default function LaparoscopicHighlightsSection() {
     },
     {
       num: '06',
-      textEn: 'Zero Compromise Sterilization Standards And 24/7 Dedicated Emergency Surgical Care Support',
-      textHi: 'शून्य-समझौता नसबंदी मानक और 24/7 समर्पित आपातकालीन सर्जिकल केयर सहायता'
+      textEn: 'Zero Compromise Sterilization Standards And Dedicated Critical Care ICU Support',
+      textHi: 'शून्य-समझौता नसबंदी मानक और समर्पित क्रिटिकल केयर आईसीयू सहायता'
     }
   ]
 

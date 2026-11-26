@@ -35,8 +35,8 @@ export default function OrthopedicsView() {
     },
     {
       num: '06',
-      textEn: 'Laminar Air Flow Modular Operating Theatres With 24/7 Dedicated Polytrauma Emergency Care',
-      textHi: 'लैमिनार एयर फ्लो मॉड्यूलर ऑपरेशन थिएटर और 24/7 समर्पित पॉलीट्रॉमा आपातकालीन देखभाल'
+      textEn: 'Laminar Air Flow Modular Operating Theatres With Dedicated Post-Operative ICU Care',
+      textHi: 'लैमिनार एयर फ्लो मॉड्यूलर ऑपरेशन थिएटर और ऑपरेशन के बाद समर्पित आईसीयू देखभाल'
     }
   ]
 

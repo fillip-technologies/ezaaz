@@ -117,7 +117,7 @@ export default function PlasticSurgeryTypesSection() {
       icon: HandMicrovascularIcon,
       titleEn: 'Hand & Microvascular Surgery',
       titleHi: 'हाथ एवं सूक्ष्म संवहनी सर्जरी',
-      descEn: 'Emergency repair of severed fingers, cut tendons, injured peripheral nerves, and management of congenital hand anomalies.',
+      descEn: 'Microsurgical repair of severed fingers, cut tendons, injured peripheral nerves, and management of congenital hand anomalies.',
       descHi: 'कटे हुए हाथ, उंगलियों, कटी नसों व टेंडन का सूक्ष्म माइक्रोस्कोपिक ऑपरेशन और जन्मजात हाथ की विकृतियों का सुधार।'
     }
   ]

@@ -23,7 +23,7 @@ export const DR_SHAHZAD_DETAILS = {
   languages: 'English, Hindi, Urdu, Czech',
   timing: '10:00 - 16:00 • Mon - Sat',
   timingHi: '10:00 - 16:00 • सोम - शनि',
-  hospital: 'Ejaz Clinic & Advanced Surgical Hospital, Patna',
+  hospital: 'Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre',
   hospitalHi: 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना',
 
   currentPosition: {
@@ -31,7 +31,7 @@ export const DR_SHAHZAD_DETAILS = {
     roleHi: 'जनरल एवं गैस्ट्रोइंटेस्टाइनल सर्जरी कंसल्टेंट',
     period: '2017 – Present',
     periodHi: '2017 – वर्तमान',
-    organization: 'Ejaz Clinic & Advanced Surgical Hospital, Patna, Bihar, India',
+    organization: 'Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre, Bihar, India',
     organizationHi: 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना',
     chief: 'Dr. Ejaz Ali',
     chiefHi: 'डॉ. एजाज अली',
@@ -53,7 +53,7 @@ export const DR_SHAHZAD_DETAILS = {
     addressHi: 'जी एस क्लिनिक, भीखना पहाड़ी एवं एजाज क्लिनिक, अशोक राजपथ, पटना, बिहार 800006',
   },
 
-  aboutEn: `Dr. Shahzad Marghoob Ali, MD is a premier Senior Consultant in General and Gastrointestinal Surgery at Ejaz Clinic & Advanced Surgical Hospital, Patna. Having completed his full 5-year General Surgery Residency and advanced Surgical Fellowships at the world-renowned Mayo Clinic in Rochester, Minnesota, USA, Dr. Ali brings international surgical rigor, low complication rates, and evidence-based clinical protocols directly to patients across Eastern India.
+  aboutEn: `Dr. Shahzad Marghoob Ali, MD is a premier Senior Consultant in General and Gastrointestinal Surgery at Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre. Having completed his full 5-year General Surgery Residency and advanced Surgical Fellowships at the world-renowned Mayo Clinic in Rochester, Minnesota, USA, Dr. Ali brings international surgical rigor, low complication rates, and evidence-based clinical protocols directly to patients across Eastern India.
 
 Prior to his residency at Mayo Clinic, Dr. Ali completed his six-year medical training at the prestigious Faculty of Medicine in Hradec Králové, Charles University, Prague. He graduated Ranked 1st in his entire graduating class of 2009 with the highest grade point average and was awarded the coveted Red Diploma (Summa Cum Laude).
 
@@ -83,8 +83,8 @@ Since joining Ejaz Clinic in 2017 under Chief Dr. Ejaz Ali, Dr. Shahzad Ali has 
       hi: 'कोलोरेक्टल एवं गैस्ट्रोइंटेस्टाइनल कैंसर सर्जरी',
     },
     {
-      en: 'Emergency Trauma & Acute Abdomen Critical Interventions',
-      hi: 'आपातकालीन ट्रॉमा एवं गंभीर पेट दर्द उपचार',
+      en: 'Acute Abdomen Surgical Interventions',
+      hi: 'गंभीर पेट रोगों का सर्जिकल उपचार',
     },
     {
       en: 'Bariatric, Metabolic & Minimally Invasive Procedures',

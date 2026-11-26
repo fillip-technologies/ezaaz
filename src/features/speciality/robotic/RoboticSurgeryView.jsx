@@ -5,7 +5,7 @@ import SpecialtyHighlightsSection from '../common/SpecialtyHighlightsSection'
 import SpecialtyEquipmentSection from '../common/SpecialtyEquipmentSection'
 import TestimonialsSection from '../../home/components/TestimonialsSection'
 
-// Real Hospital & OT Images from Ejaz Clinic & Advanced Surgical Hospital
+// Real Hospital & OT Images from Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre
 import roboticHeroImg from '../../../assets/robotic-surgery.JPG'
 import otTeamImg from '../../../assets/OT-PHOTOS/DSC00761.JPG'
 import microSurgeryImg from '../../../assets/DSC00771.JPG'
@@ -175,7 +175,7 @@ export default function RoboticSurgeryView() {
         titleHighlightEn="Surgical Technology"
         titlePrefixHi="उन्नत रोबोटिक एवं"
         titleHighlightHi="सर्जिकल तकनीक"
-        descEn="At Ejaz Clinic & Advanced Surgical Hospital, our robotic suites integrate 3D high-magnification stereovision, ergonomic surgeon master consoles, and multi-articulated patient-side robotic arms."
+        descEn="At Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre, our robotic suites integrate 3D high-magnification stereovision, ergonomic surgeon master consoles, and multi-articulated patient-side robotic arms."
         descHi="एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल में हमारे रोबोटिक सुइट्स 3D हाई-मैग्निफिकेशन स्टीरियोविज़न, एर्गोनोमिक सर्जन कंसोल और मल्टी-आर्टिकुलेटेड रोबोटिक भुजाओं से सुसज्जित हैं।"
         machines={roboticMachines}
       />

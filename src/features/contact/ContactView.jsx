@@ -122,9 +122,9 @@ export default function ContactView() {
 
   const keyHotlines = [
     {
-      title: isHindi ? '24×7 इमरजेंसी एवं ट्रॉमा आईसीयू' : '24×7 Emergency & Trauma ICU',
+      title: isHindi ? 'आईसीयू एवं क्रिटिकल केयर डेस्क' : 'ICU & Critical Care Desk',
       number: '+91 6203 770 070',
-      badge: isHindi ? 'तत्काल सहायता' : 'Immediate Response'
+      badge: isHindi ? 'भर्ती मरीजों हेतु' : 'Admitted Patients'
     },
     {
       title: isHindi ? 'ओपीडी एवं विशेषज्ञ परामर्श' : 'OPD & Doctor Consultations',
@@ -157,10 +157,10 @@ export default function ContactView() {
         : 'Ejaz Clinic is empaneled with all leading government and private TPAs including Star Health, Care Health, HDFC ERGO, ICICI Lombard, Medi Assist, Paramount, and more for seamless cashless hospitalisation.'
     },
     {
-      q: isHindi ? 'क्या इमरजेंसी सर्जरी की सुविधा रात में भी उपलब्ध है?' : 'Is emergency laparoscopic surgery available at night?',
+      q: isHindi ? 'क्या ऑपरेशन के बाद मरीजों के लिए आईसीयू सुविधा उपलब्ध है?' : 'Is ICU care available for patients after surgery?',
       a: isHindi
-        ? 'हाँ, हमारा मॉड्यूलर ऑपरेशन थिएटर, एनेस्थीसिया टीम एवं क्रिटिकल केयर आईसीयू चौबीसों घंटे (24×7) सक्रिय रहते हैं।'
-        : 'Yes. Our modular surgical suites, critical care ICU, resident anaesthesiologists, and emergency surgical teams remain operational 24 hours a day, 365 days a year.'
+        ? 'हाँ, हमारे क्रिटिकल केयर आईसीयू में एनेस्थीसिया विशेषज्ञ एवं इंटेंसिविस्ट ऑपरेशन के बाद और गंभीर रूप से बीमार भर्ती मरीजों की चौबीसों घंटे (24×7) निगरानी करते हैं।'
+        : 'Yes. Our critical care ICU, with resident anaesthesiologists and intensivists, monitors post-operative and critically ill admitted patients round the clock (24×7).'
     },
     {
       q: isHindi ? 'मरीजों से मिलने का समय (Visiting Hours) क्या है?' : 'What are the visiting hours for admitted patients?',
@@ -210,20 +210,20 @@ export default function ContactView() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
 
-            {/* Card 1: 24/7 Emergency */}
+            {/* Card 1: Hospital Helpline */}
             <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-orange-100 text-[#ea580c] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <PhoneCall className="w-6 h-6 stroke-[2.2]" />
                 </div>
-                <div className="inline-block text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-red-100 text-red-600 mb-2">
-                  {isHindi ? 'तत्काल सेवा 24×7' : 'Immediate 24×7'}
+                <div className="inline-block text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-orange-100 text-[#ea580c] mb-2">
+                  {isHindi ? 'हमें कॉल करें' : 'Call Us'}
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-tight">
-                  {isHindi ? 'इमरजेंसी एवं ट्रॉमा' : 'Emergency & Trauma'}
+                  {isHindi ? 'अस्पताल हेल्पलाइन' : 'Hospital Helpline'}
                 </h3>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                  {isHindi ? 'गंभीर सर्जिकल एवं ट्रॉमा मामलों के लिए समर्पित हेल्पलाइन।' : 'Round-the-clock rapid response surgical casualty team.'}
+                  {isHindi ? 'भर्ती, आईसीयू एवं सामान्य जानकारी के लिए हमारी टीम से बात करें।' : 'Speak to our team about admissions, ICU care, and general queries.'}
                 </p>
               </div>
               <div className="mt-5 pt-4 border-t border-slate-100">
@@ -699,7 +699,7 @@ export default function ContactView() {
                       {isHindi ? 'मरीज व वाहन पार्किंग' : 'Valet & Dedicated Parking'}
                     </h5>
                     <p className="text-[11px] text-slate-500 leading-snug mt-0.5">
-                      {isHindi ? 'एंबुलेंस एवं आगंतुकों के लिए चौबीसों घंटे सुरक्षित पार्किंग।' : 'Ample multi-level visitor and emergency ambulance parking.'}
+                      {isHindi ? 'मरीजों एवं आगंतुकों के लिए सुरक्षित पार्किंग।' : 'Ample multi-level patient and visitor parking.'}
                     </p>
                   </div>
                 </div>
@@ -803,7 +803,7 @@ export default function ContactView() {
             <p className="text-xs sm:text-sm text-slate-600 mt-1.5">
               {isHindi
                 ? 'अस्पताल आगमन, भर्ती एवं परामर्श से जुड़े आपके सभी सवालों के जवाब।'
-                : 'Clear answers to common questions about appointments, insurance, and emergency admissions.'}
+                : 'Clear answers to common questions about appointments, insurance, and hospital admissions.'}
             </p>
           </div>
 

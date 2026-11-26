@@ -77,8 +77,8 @@ export default function GynaecologyTypesSection() {
       icon: PregnancyDeliveryIcon,
       titleEn: 'High-Risk Pregnancy & Normal / Caesarean Delivery',
       titleHi: 'उच्च जोखिम गर्भावस्था एवं सुरक्षित प्रसव',
-      descEn: 'Comprehensive antenatal care, fetal heart tracking, painless natural delivery protocols, and emergency LSCS managed with extreme vigilance.',
-      descHi: 'नियमित प्रसव पूर्व देखभाल, भ्रूण स्वास्थ्य निगरानी, पेनलेस डिलीवरी और 24 घंटे आपातकालीन सिजेरियन ऑपरेशन की सुरक्षित सुविधा।'
+      descEn: 'Comprehensive antenatal care, fetal heart tracking, painless natural delivery protocols, and LSCS (caesarean) managed with extreme vigilance.',
+      descHi: 'नियमित प्रसव पूर्व देखभाल, भ्रूण स्वास्थ्य निगरानी, पेनलेस डिलीवरी और सिजेरियन ऑपरेशन की सुरक्षित सुविधा।'
     },
     {
       id: 'lap-gynae-surgery',

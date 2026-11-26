@@ -15,10 +15,10 @@ export default function GeneralSurgeryAboutSection() {
         : 'State-of-the-art operative solutions tailored for gastrointestinal, abdominal, and soft tissue pathologies.'
     },
     {
-      title: isHindi ? '24/7 आपातकालीन सर्जिकल केयर' : '24/7 Acute Surgical Emergencies',
+      title: isHindi ? 'पेट के तीव्र रोगों का उपचार' : 'Acute Abdominal Conditions',
       desc: isHindi
-        ? 'एक्यूट एब्डोमेन, आंतों में रुकावट और आपातकालीन संक्रमण के लिए त्वरित जीवनरक्षक सर्जिकल हस्तक्षेप।'
-        : 'Rapid stabilization and immediate surgical intervention for acute abdomen, trauma, and perforations.'
+        ? 'एक्यूट एब्डोमेन, अपेंडिसाइटिस और आंतों में रुकावट का समय पर सर्जिकल उपचार।'
+        : 'Timely surgical treatment for acute abdomen, appendicitis, and intestinal obstruction.'
     },
     {
       title: isHindi ? 'उन्नत लेजर प्रोक्टोलॉजी समाधान' : 'Laser Daycare Proctology',
@@ -77,7 +77,7 @@ export default function GeneralSurgeryAboutSection() {
               <p>
                 {isHindi
                   ? 'चाहे पित्ताशय की पथरी हो, तीव्र अपेंडिसाइटिस, आंतों की रुकावट, या बवासीर व फिस्टुला की समस्या—हमारी टीम ओपन एवं मिनिमली इनवेसिव लेजर दोनों विधियों में निपुण है। 24/7 सुसज्जित क्रिटिकल केयर और अनुभवी नर्सिंग टीम के साथ, हम न्यूनतम दर्द और त्वरित स्वस्थता सुनिश्चित करते हैं।'
-                  : 'From routine elective excisions to complex emergency abdominal interventions and advanced laser proctology, our multidisciplinary surgical team ensures minimal surgical trauma, minimal blood loss, and accelerated return to everyday activities.'}
+                  : 'From routine elective excisions to complex abdominal interventions and advanced laser proctology, our multidisciplinary surgical team ensures minimal surgical trauma, minimal blood loss, and accelerated return to everyday activities.'}
               </p>
             </div>
 

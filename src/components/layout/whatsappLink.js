@@ -27,8 +27,6 @@ const TOPICS = [
   ['radiology', 'Radiology / scans and my reports', 'रेडियोलॉजी / स्कैन और मेरी रिपोर्ट'],
   ['diagnos', 'lab tests and my reports', 'जाँच और मेरी रिपोर्ट'],
   ['icu', 'the ICU', 'आईसीयू'],
-  ['emergency', 'an emergency', 'इमरजेंसी'],
-  ['24-7', 'an emergency', 'इमरजेंसी'],
   ['booking', 'booking an appointment', 'अपॉइंटमेंट बुक करने'],
   ['appointment', 'booking an appointment', 'अपॉइंटमेंट बुक करने'],
 ]

@@ -20,19 +20,6 @@ import logoDarkImg from '../../assets/Logo_editedg.png'
 import { SPECIALTY_ICONS, LaparoscopicIcon, PhysiotherapyIcon } from '../icons/SpecialtyIcons'
 
 // Medical line-art icons matching SpecialtyIcons coral-red and dark-slate design
-function Emergency247Icon({ className = 'w-6 h-6' }) {
-  return (
-    <svg viewBox="0 0 64 64" fill="none" stroke="#334155" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <circle cx="32" cy="32" r="22" strokeWidth="2.5" />
-      <polyline points="32 18 32 32 42 38" strokeWidth="2.5" />
-      <circle cx="32" cy="32" r="3" fill="#ef4444" stroke="none" />
-      <path d="M48 16l4-4M16 16l-4-4" stroke="#ef4444" strokeWidth="2.5" />
-      <circle cx="50" cy="14" r="2" fill="#ef4444" stroke="none" />
-      <circle cx="14" cy="14" r="2" fill="#ef4444" stroke="none" />
-    </svg>
-  )
-}
-
 function RadiologyScanIcon({ className = 'w-6 h-6' }) {
   return (
     <svg viewBox="0 0 64 64" fill="none" stroke="#334155" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -156,8 +143,14 @@ export default function Navbar({ currentRoute = 'home' }) {
 
   // Load all homepage specialties for the dropdown
   const rawSpecialties = tHome('specialtiesSection.items', { returnObjects: true })
+  // The homepage grid shows Gastroenterology (which opens the Gastrointestinal page,
+  // already listed here); the dropdown keeps Gynaecology in that slot instead.
+  const gynaecologyItem = {
+    id: 'gynaecology',
+    name: i18n.language === 'hi' ? 'स्त्री एवं प्रसूति रोग' : 'Gynaecology & Obstetrics'
+  }
   const specialtyList = Array.isArray(rawSpecialties) && rawSpecialties.length > 0
-    ? rawSpecialties
+    ? rawSpecialties.map((item) => (item.id === 'gastroenterology' ? gynaecologyItem : item))
     : [
         { id: 'gynaecology', name: 'Gynaecology & Obstetrics' },
         { id: 'gastrointestinal', name: 'Gastrointestinal Surgery' },
@@ -171,14 +164,8 @@ export default function Navbar({ currentRoute = 'home' }) {
 
   const isHindi = i18n.language === 'hi'
 
-  // Facilities Dropdown items: 24*7 service, radiology, diagnostic lab, icu, physiotherapy
+  // Facilities Dropdown items: radiology, diagnostic lab, icu, physiotherapy
   const facilitiesList = [
-    // {
-    //   id: '24-7-service',
-    //   name: isHindi ? '24*7 आपातकालीन सेवा' : '24*7 Service',
-    //   href: '/facilities/24-7-service',
-    //   icon: Emergency247Icon,
-    // },
     {
       id: 'radiology',
       name: isHindi ? 'रेडियोलॉजी' : 'Radiology',
@@ -262,7 +249,7 @@ export default function Navbar({ currentRoute = 'home' }) {
       setActiveItem('contact')
     } else if (currentRoute === 'about') {
       setActiveItem('about')
-    } else if (currentRoute === 'facilities' || currentRoute.startsWith('facilities') || ['24-7-service', 'radiology', 'diagnosis', 'icu', 'physiotherapy', 'physiotherapist'].includes(currentRoute)) {
+    } else if (currentRoute === 'facilities' || currentRoute.startsWith('facilities') || ['radiology', 'diagnosis', 'icu', 'physiotherapy', 'physiotherapist'].includes(currentRoute)) {
       setActiveItem('facilities')
     } else if (['blogs', 'blog-details', 'research', 'case-studies', 'case-study', 'health-resources'].includes(currentRoute) || currentRoute.startsWith('health-resources')) {
       setActiveItem('health-resources')
@@ -693,6 +680,7 @@ export default function Navbar({ currentRoute = 'home' }) {
       case 'general-surgery':
         return '/speciality/general-surgery'
       case 'gastrointestinal':
+      case 'gastroenterology':
         return '/speciality/gastrointestinal'
       case 'physiotherapist':
       case 'physiotherapy':
@@ -934,7 +922,7 @@ export default function Navbar({ currentRoute = 'home' }) {
                 )
               }
 
-              // Facilities item with dropdown: 24*7 service, radiology, diagnostic lab, icu, physiotherapy
+              // Facilities item with dropdown: radiology, diagnostic lab, icu, physiotherapy
               if (item.dropdownType === 'facilities') {
                 return (
                   <div

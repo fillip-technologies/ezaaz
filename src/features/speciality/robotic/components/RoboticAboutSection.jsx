@@ -72,7 +72,7 @@ export default function RoboticAboutSection() {
               <p>
                 {isHindi
                   ? 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल में रोबोटिक सर्जरी न्यूनतम चीरे (Minimally Invasive) वाली शल्य चिकित्सा का सबसे उन्नत रूप है। इस प्रणाली में सर्जन एक अत्याधुनिक एर्गोनोमिक कंसोल पर बैठकर 3D हाई-डेफिनिशन आवर्धन के माध्यम से मरीज के आंतरिक अंगों को अत्यंत स्पष्ट रूप से देखते हैं और रोबोटिक भुजाओं को नियंत्रित करते हैं।'
-                  : 'At Ejaz Clinic & Advanced Surgical Hospital, Robotic-Assisted Surgery represents the pinnacle of modern surgical innovation. Combining high-definition 3D stereoscopic visualization, computer-assisted motion scaling, and articulating robotic arms that rotate 360 degrees, our surgeons perform intricate operations with unmatched accuracy.'}
+                  : 'At Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre, Robotic-Assisted Surgery represents the pinnacle of modern surgical innovation. Combining high-definition 3D stereoscopic visualization, computer-assisted motion scaling, and articulating robotic arms that rotate 360 degrees, our surgeons perform intricate operations with unmatched accuracy.'}
               </p>
               <p>
                 {isHindi

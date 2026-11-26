@@ -77,8 +77,8 @@ export default function GeneralSurgeryTypesSection() {
       icon: AppendixSurgeryIcon,
       titleEn: 'Appendectomy & Acute Abdomen',
       titleHi: 'अपेंडिक्स एवं एक्यूट एब्डोमेन सर्जरी',
-      descEn: 'Urgent keyhole laparoscopic and open appendectomy for acute appendicitis, preventing rupture and peritonitis with rapid pain resolution.',
-      descHi: 'तीव्र अपेंडिसाइटिस के लिए आपातकालीन कीहोल और ओपन सर्जरी, जिससे अपेंडिक्स फटने और संक्रमण के खतरे को तुरंत टाला जाता है।'
+      descEn: 'Keyhole laparoscopic and open appendectomy for acute appendicitis, preventing rupture and peritonitis with rapid pain resolution.',
+      descHi: 'तीव्र अपेंडिसाइटिस के लिए कीहोल और ओपन सर्जरी, जिससे अपेंडिक्स फटने और संक्रमण के खतरे को तुरंत टाला जाता है।'
     },
     {
       id: 'cholecystectomy',

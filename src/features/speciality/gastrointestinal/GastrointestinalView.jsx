@@ -35,8 +35,8 @@ export default function GastrointestinalView() {
     },
     {
       num: '06',
-      textEn: 'Zero-Infection Operating Suites & 24/7 Dedicated Critical Care Support For Acute GI Emergencies',
-      textHi: 'तीव्र जीआई आपात स्थितियों के लिए शून्य-संक्रमण ऑपरेटिंग सुइट्स और 24/7 समर्पित क्रिटिकल केयर आईसीयू'
+      textEn: 'Zero-Infection Operating Suites & 24/7 Dedicated Critical Care ICU Support',
+      textHi: 'शून्य-संक्रमण ऑपरेटिंग सुइट्स और 24/7 समर्पित क्रिटिकल केयर आईसीयू'
     }
   ]
 

@@ -3,7 +3,7 @@
     "badge": "NABH Accredited • Premier Surgical & Healthcare Centre",
     "titleLine1": "Advancing Healthcare,",
     "titleHighlight": "Care Beyond Treatment",
-    "subtitle": "Ejaz Clinic & Advanced Surgical Hospital, Patna — delivering world-class surgical precision, cutting-edge laparoscopic technology, and ethical healing for over 35 years.",
+    "subtitle": "Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre — delivering world-class surgical precision, cutting-edge laparoscopic technology, and ethical healing for over 35 years.",
     "btnPrimary": "Book an Appointment",
     "btnSecondary": "Explore Specialties",
     "stats": [
@@ -44,7 +44,7 @@
     "locateUs": "Hospital Location & Directions"
   },
   "about": {
-    "title": "Ejaz Clinic & Advanced Surgical Hospital, Patna",
+    "title": "Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre",
     "paragraphs": [
       "At Ejaz Clinic, our main goal is to bring advanced medical and surgical care to all our patients. Our team of very competent and compassionate doctors dedicate their expertise in diagnosing and treating patients ailments.",
       "We utterly understand the financial burden of healthcare and strive to make the care as affordable as feasible. We can proudly yet humbly proclaim that at Ejaz Clinic, no patient has ever been refused care due to their inability to pay for their treatment.",
@@ -86,19 +86,19 @@
     "filterMedicine": "Medicine & Critical Care",
     "filterWellness": "Women & Rehab",
     "ctaCardTitle": "Need help choosing the right specialist?",
-    "ctaCardDesc": "Speak directly with our 24/7 patient triage and care coordinators for immediate guidance.",
-    "ctaCall": "Call 24/7 Helpline",
+    "ctaCardDesc": "Speak directly with our patient care coordinators for guidance on appointments and admissions.",
+    "ctaCall": "Call Helpline",
     "ctaBook": "Book Consultation",
     "exploreDetails": "Explore Speciality",
     "bookDoctor": "Consult Specialist",
     "items": [
       {
-        "id": "gynaecology",
-        "name": "Gynaecology & Obstetrics",
-        "category": "Women & Rehab",
-        "categoryId": "wellness",
-        "desc": "Holistic women's healthcare encompassing safe maternity, laparoscopic gynaecological surgery, PCOS management, and fertility support.",
-        "tags": ["Safe Motherhood", "Lap Hysterectomy", "PCOS Care"]
+        "id": "gastroenterology",
+        "name": "Gastroenterology",
+        "category": "Medicine & Critical Care",
+        "categoryId": "medicine",
+        "desc": "Diagnosis and medical treatment of stomach, liver, pancreas, and bowel disorders, including diagnostic and therapeutic endoscopy.",
+        "tags": ["Endoscopy", "Liver Care", "Acidity & IBS"]
       },
       {
         "id": "gastrointestinal",
@@ -145,8 +145,8 @@
         "name": "Plastic Surgery",
         "category": "Surgical Care",
         "categoryId": "surgical",
-        "desc": "Pioneering aesthetic, cosmetic enhancements, reconstructive microsurgery for burn victims, trauma restoration, and scar reduction.",
-        "tags": ["Reconstructive Surgery", "Aesthetic Contouring", "Burn & Trauma Care"]
+        "desc": "Pioneering aesthetic, cosmetic enhancements, reconstructive microsurgery for burn victims, post-injury restoration, and scar reduction.",
+        "tags": ["Reconstructive Surgery", "Aesthetic Contouring", "Burn & Scar Reconstruction"]
       },
       {
         "id": "anaesthesia",
@@ -202,7 +202,7 @@
       {
         "id": "support",
         "title": "Patient Support",
-        "desc": "24/7 assistance",
+        "desc": "Dedicated assistance",
         "icon": "support"
       }
     ]
@@ -214,10 +214,10 @@
     "subtitle": "Explore modern surgical techniques performed by our expert medical team, combining precision, advanced technology, and patient-focused care.",
     "suiteTitle": "Advanced Modular Surgical Suites",
     "suiteSubtitle": "Equipped for Complex Tertiary Interventions",
-    "suiteStatus": "Operational 24×7",
+    "suiteStatus": "Fully Operational",
     "ctaText": "Have Questions? Consult With Our Senior Specialists",
     "ctaBtn": "Book Consultation",
-    "emergencyBadge": "24×7 Emergency & Trauma Helpline",
+    "emergencyBadge": "Patient Helpline",
     "emergencyPhone": "+91 6203 770 070 / +91 7362 004 545",
     "stats": [
       { "value": "50,000+", "label": "Treated Patients" },
@@ -245,9 +245,9 @@
         "icon": "comprehensive"
       },
       {
-        "id": "emergency",
-        "title": "Emergency & Critical Care",
-        "description": "Round-the-clock emergency support with dedicated critical-care facilities for patients who need immediate attention.",
+        "id": "critical-care",
+        "title": "ICU & Critical Care",
+        "description": "A dedicated intensive care unit with round-the-clock monitoring for critically ill and post-surgical patients.",
         "icon": "emergency"
       },
       {
@@ -271,10 +271,10 @@
   },
   "topProcedures": {
     "title": "Our Facilities",
-    "subtitle": "At Ejaz Hospital, we provide world-class medical infrastructure, advanced diagnostic imaging, modern intensive care units, and 24/7 emergency response dedicated to patient safety and recovery.",
+    "subtitle": "At Ejaz Hospital, we provide world-class medical infrastructure, advanced diagnostic imaging, and modern intensive care units dedicated to patient safety and recovery.",
     "knowMore": "Know More",
     "bookConsultation": "Book Consultation",
-    "callHelpline": "Call 24/7 Helpline",
+    "callHelpline": "Call Helpline",
     "items": [
       {
         "id": "operation-theatres",
@@ -289,13 +289,6 @@
         "category": "Comfortable Patient Care",
         "desc": "Comfortable, hygienic private rooms and general inpatient wards supported by attentive nursing and round-the-clock medical care.",
         "href": "/contact"
-      },
-      {
-        "id": "emergency",
-        "title": "Emergency & Critical Care",
-        "category": "Immediate Trauma Response",
-        "desc": "Round-the-clock emergency triage, trauma care, advanced life support, and rapid surgical interventions.",
-        "href": "/facilities/24-7-service"
       },
       {
         "id": "icu",
@@ -352,13 +345,13 @@
       },
       {
         "id": "story-2",
-        "quote": "When my brother met with a severe accident, the emergency ICU team acted immediately. Dr. Ejaz Ali performed life-saving surgery with great expertise. Forever thankful.",
-        "headline": "When my brother met with a severe accident, the emergency ICU team acted immediately. Dr. Ejaz Ali performed life-saving surgery with great expertise. Forever thankful.",
+        "quote": "When my brother needed major abdominal surgery, Dr. Ejaz Ali operated with great expertise and the ICU team cared for him round the clock. Forever thankful.",
+        "headline": "When my brother needed major abdominal surgery, Dr. Ejaz Ali operated with great expertise and the ICU team cared for him round the clock. Forever thankful.",
         "name": "Vikramaditya Singh",
         "location": "Gaya, Bihar",
-        "procedure": "Emergency Trauma & Critical Care",
+        "procedure": "Major Abdominal Surgery & ICU Care",
         "doctor": "Dr. Ejaz Ali",
-        "fullStory": "Following a highway collision near Gaya, my brother was brought to Ejaz Hospital past midnight in critical condition. The emergency trauma team stabilized him instantly and Dr. Ejaz Ali led a complex emergency abdominal surgery that saved his life. Their swift action and round-the-clock ICU care were truly heroic."
+        "fullStory": "My brother was diagnosed with a serious abdominal condition and was admitted to Ejaz Hospital for surgery. Dr. Ejaz Ali led a complex abdominal operation with great skill, and the critical care team monitored him round the clock in the ICU until he recovered. Their care and attention were truly remarkable."
       },
       {
         "id": "story-3",
@@ -426,7 +419,7 @@
       "address": "Shareef Colony, Chak Musallahpur, Koiritola, Patna, Bihar 800004",
       "getDirections": "Get Directions",
       "emergencyCall": "Call Helpline",
-      "timings": "OPD: Mon – Sat (9 AM – 8 PM) • Emergency: 24×7"
+      "timings": "OPD: Mon – Sat (9 AM – 8 PM)"
     }
   }
 }

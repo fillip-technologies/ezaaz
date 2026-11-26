@@ -77,7 +77,7 @@ export default function GeneralInternalAboutSection() {
               <p>
                 {isHindi
                   ? 'अत्याधुनिक इन-हाउस डायग्नोस्टिक लैब, डिजिटल ईसीजी, बायोमार्कर टेस्टिंग और 24/7 आईसीयू सपोर्ट के साथ, हम तीव्र संक्रामक बीमारियों से लेकर दीर्घकालिक जीवनशैली संबंधी रोगों (डायबिटीज, बीपी, थायरॉयड) तक सभी का सुरक्षित और सटीक समाधान सुनिश्चित करते हैं। हमारा उद्देश्य मरीज को दवाइयों के अनावश्यक बोझ से बचाकर स्वस्थ जीवन प्रदान करना है।'
-                  : 'Supported by advanced in-house diagnostic laboratory analyzers, digital point-of-care diagnostics, and round-the-clock intensive care backup, we seamlessly handle acute emergency infections as well as long-standing metabolic disorders. Our multidisciplinary focus prevents organ complications and empowers patients with preventive wellness.'}
+                  : 'Supported by advanced in-house diagnostic laboratory analyzers, digital point-of-care diagnostics, and round-the-clock intensive care backup, we seamlessly handle acute infections as well as long-standing metabolic disorders. Our multidisciplinary focus prevents organ complications and empowers patients with preventive wellness.'}
               </p>
             </div>
 

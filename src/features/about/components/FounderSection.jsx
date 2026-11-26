@@ -121,7 +121,7 @@ export default function FounderSection() {
             <p className="text-xs sm:text-sm text-[#003a70] font-semibold mt-1">
               {isHindi
                 ? 'निदेशक एवं वरिष्ठ सलाहकार सर्जन • एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल'
-                : 'Director & Senior Consultant Surgeon • Ejaz Clinic & Advanced Surgical Hospital'}
+                : 'Director & Senior Consultant Surgeon • Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre'}
             </p>
 
             {/* Orange Accent Underline */}
@@ -132,7 +132,7 @@ export default function FounderSection() {
               <p>
                 {isHindi
                   ? 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल के निदेशक के रूप में, डॉ. शहज़ाद मरग़ूब अली अंतरराष्ट्रीय मानकों, सर्जिकल सटीकता और मानवीय संवेदना के साथ मरीजों को सुलभ एवं सुरक्षित उपचार प्रदान कर रहे हैं।'
-                  : 'As Director of Ejaz Clinic & Advanced Surgical Hospital, Dr. Shahzad Marghoob Ali leads our surgical institution with international standards, clinical precision, and patient-first ethics, ensuring advanced medical care is accessible across Eastern India.'}
+                  : 'As Director of Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre, Dr. Shahzad Marghoob Ali leads our surgical institution with international standards, clinical precision, and patient-first ethics, ensuring advanced medical care is accessible across Eastern India.'}
               </p>
 
               {/* Compact Callout Quote Box */}

@@ -14,8 +14,8 @@ export default function IcuHighlightsSection() {
     },
     {
       num: '03',
-      textEn: 'Round-the-Clock 24/7 Intensivist & Critical Care Specialist Presence for Immediate Triage',
-      textHi: 'तत्काल ट्राइएज और उपचार के लिए 24/7 वरिष्ठ इंटेंसिविस्ट एवं क्रिटिकल केयर विशेषज्ञों की उपस्थिति'
+      textEn: 'Round-the-Clock 24/7 Intensivist & Critical Care Specialist Presence for Admitted Patients',
+      textHi: 'भर्ती मरीजों के लिए 24/7 वरिष्ठ इंटेंसिविस्ट एवं क्रिटिकल केयर विशेषज्ञों की उपस्थिति'
     },
     {
       num: '04',

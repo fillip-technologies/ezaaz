@@ -40,7 +40,7 @@ export default function IcuFaqSection() {
       id: '05',
       qEn: 'How do families receive daily medical updates and treatment plans?',
       qHi: 'मरीज के स्वास्थ्य की दैनिक प्रगति और इलाज की जानकारी परिजनों को कैसे दी जाती है?',
-      aEn: 'Our primary treating consultants and lead intensivists hold daily structured family counseling sessions every evening to explain vital signs, laboratory progress, imaging results, and the road to recovery with complete transparency. In emergency situations, immediate communication is initiated around the clock.',
+      aEn: 'Our primary treating consultants and lead intensivists hold daily structured family counseling sessions every evening to explain vital signs, laboratory progress, imaging results, and the road to recovery with complete transparency. If a patient’s condition changes, immediate communication is initiated around the clock.',
       aHi: 'मुख्य कंसल्टेंट और इंटेंसिविस्ट प्रतिदिन शाम को परिजनों के साथ विस्तृत काउंसलिंग सत्र आयोजित करते हैं, जिसमें वाइटल्स, जांच रिपोर्ट और आगे की उपचार योजना की पूरी पारदर्शिता के साथ जानकारी दी जाती है।'
     }
   ]

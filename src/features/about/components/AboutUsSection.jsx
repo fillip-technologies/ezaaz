@@ -39,7 +39,7 @@ export default function AboutUsSection() {
     {
       value: '100+',
       label: isHindi ? 'अनुभवी स्टाफ' : 'Experienced Staff',
-      sub: isHindi ? '24×7 समर्पित देखभाल' : 'Dedicated clinical & nursing team',
+      sub: isHindi ? 'समर्पित क्लिनिकल एवं नर्सिंग टीम' : 'Dedicated clinical & nursing team',
       icon: Activity
     },
     {
@@ -145,8 +145,8 @@ export default function AboutUsSection() {
                 </>
               ) : (
                 <>
-                  Ejaz Clinic &{' '}
-                  <span className="text-[#ea580c]">Advanced Surgical Hospital</span>, Patna
+                  Ejaz Clinic, Patna –{' '}
+                  <span className="text-[#ea580c]">Advanced Robotic & Laparoscopic Surgery Centre</span>
                 </>
               )}
             </h2>

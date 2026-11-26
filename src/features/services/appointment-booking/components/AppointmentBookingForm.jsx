@@ -251,7 +251,7 @@ export default function AppointmentBookingForm() {
 
               <div className="pt-2 text-[11.5px] text-slate-500 flex items-center gap-1.5">
                 <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                <span>{isHindi ? 'स्थान: एजाज हॉस्पिटल, कंकड़बाग, पटना' : 'Location: Ejaz Clinic & Advanced Surgical Hospital, Patna'}</span>
+                <span>{isHindi ? 'स्थान: एजाज हॉस्पिटल, कंकड़बाग, पटना' : 'Location: Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre'}</span>
               </div>
               <div className="text-[11.5px] text-emerald-700 flex items-center gap-1.5">
                 <MessageCircle className="w-3.5 h-3.5 text-[#25d366] shrink-0" aria-hidden="true" />
@@ -746,7 +746,7 @@ export default function AppointmentBookingForm() {
 
                 <div className="mt-5 pt-4 border-t border-white/10 text-center">
                   <span className="text-[11px] text-slate-300 block mb-1">
-                    {isHindi ? 'आपातकालीन सहायता के लिए:' : 'Need Immediate Help?'}
+                    {isHindi ? 'तुरंत जानकारी के लिए:' : 'Need Quick Help?'}
                   </span>
                   <a
                     href="tel:+916203770070"

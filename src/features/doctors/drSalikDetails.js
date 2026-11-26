@@ -1,6 +1,6 @@
 /**
  * Detailed Professional Dossier for Dr. Abdul Salik
- * Consultant – Internal Medicine at Ejaz Clinic & Advanced Surgical Hospital.
+ * Consultant – Internal Medicine at Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre.
  * MD (Internal Medicine) — PMCH, Patna.
  * Ex Senior Resident — All India Institute of Medical Sciences (AIIMS).
  * Associate Professor — RDJM Medical College.
@@ -32,7 +32,7 @@ export const DR_SALIK_DETAILS = {
   languages: 'English, Hindi, Urdu',
   timing: '09:00 - 13:00 • Mon - Sat',
   timingHi: '09:00 - 13:00 • सोम - शनि',
-  hospital: 'Ejaz Clinic & Advanced Surgical Hospital, Patna',
+  hospital: 'Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre',
   hospitalHi: 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना',
 
   currentPosition: {
@@ -42,7 +42,7 @@ export const DR_SALIK_DETAILS = {
     academicRoleHi: 'एसोसिएट प्रोफेसर – मेडिसिन विभाग',
     period: 'Consultant & Academic Faculty',
     periodHi: 'कंसल्टेंट एवं शैक्षणिक संकाय',
-    organization: 'Ejaz Clinic & Advanced Surgical Hospital, Patna',
+    organization: 'Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre',
     organizationHi: 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना',
   },
 
@@ -61,15 +61,15 @@ export const DR_SALIK_DETAILS = {
     addressHi: 'एजाज क्लिनिक, अशोक राजपथ, पीएमसीएच के पास, पटना, बिहार 800006',
   },
 
-  aboutEn: `Dr. Abdul Salik is an esteemed Consultant in Internal Medicine at Ejaz Clinic & Advanced Surgical Hospital, Patna, with more than 10 years of clinical experience in practicing medicine. Having completed his MD in Internal Medicine from the premier Patna Medical College and Hospital (PMCH) and served as a Senior Resident at the prestigious All India Institute of Medical Sciences (AIIMS), Dr. Salik brings profound diagnostic acumen and rigorous evidence-based therapeutic protocols to patient care.
+  aboutEn: `Dr. Abdul Salik is an esteemed Consultant in Internal Medicine at Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre, with more than 10 years of clinical experience in practicing medicine. Having completed his MD in Internal Medicine from the premier Patna Medical College and Hospital (PMCH) and served as a Senior Resident at the prestigious All India Institute of Medical Sciences (AIIMS), Dr. Salik brings profound diagnostic acumen and rigorous evidence-based therapeutic protocols to patient care.
 
-In addition to his clinical practice at Ejaz Clinic, Dr. Salik serves as an Associate Professor at RDJM Medical College, where he actively guides medical residents, teaches clinical medicine, and fosters academic excellence. He specializes in the comprehensive management of complex multi-organ illnesses, resistant diabetes, refractory hypertension, respiratory and infectious diseases, and critical medical emergencies.
+In addition to his clinical practice at Ejaz Clinic, Dr. Salik serves as an Associate Professor at RDJM Medical College, where he actively guides medical residents, teaches clinical medicine, and fosters academic excellence. He specializes in the comprehensive management of complex multi-organ illnesses, resistant diabetes, refractory hypertension, respiratory and infectious diseases, and critical medical illnesses.
 
 With over a decade of dedicated medical practice across premier healthcare institutions, Dr. Salik is widely recognized for his thorough diagnostic approach, personalized care regimens, and compassionate commitment to patient recovery and well-being.`,
 
   aboutHi: `डॉ. अब्दुल सालिक, एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना में इंटरनल मेडिसिन के प्रतिष्ठित सलाहकार (Consultant – Internal Medicine) हैं। उनके पास चिकित्सा क्षेत्र में 10 से अधिक वर्षों का गहन नैदानिक एवं चिकित्सीय अनुभव है। उन्होंने प्रतिष्ठित पटना मेडिकल कॉलेज एवं अस्पताल (PMCH) से इंटरनल मेडिसिन में एमडी (MD) की उपाधि प्राप्त की और अखिल भारतीय आयुर्विज्ञान संस्थान (AIIMS) में सीनियर रेजिडेंट के रूप में अपनी सेवाएं दी हैं।
 
-एजाज क्लिनिक में अपनी समर्पित सेवाओं के साथ-साथ, डॉ. सालिक आरडीजेएम मेडिकल कॉलेज (RDJM Medical College) में एसोसिएट प्रोफेसर के पद पर कार्यरत हैं, जहाँ वे मेडिकल छात्रों का मार्गदर्शन और अकादमिक अनुसंधान का नेतृत्व करते हैं। वे जटिल मल्टी-सिस्टम बीमारियों, अनियंत्रित डायबिटीज, गंभीर उच्च रक्तचाप, श्वसन रोगों और आपातकालीन क्रिटिकल केयर के सटीक प्रबंधन में विशेष दक्षता रखते हैं।
+एजाज क्लिनिक में अपनी समर्पित सेवाओं के साथ-साथ, डॉ. सालिक आरडीजेएम मेडिकल कॉलेज (RDJM Medical College) में एसोसिएट प्रोफेसर के पद पर कार्यरत हैं, जहाँ वे मेडिकल छात्रों का मार्गदर्शन और अकादमिक अनुसंधान का नेतृत्व करते हैं। वे जटिल मल्टी-सिस्टम बीमारियों, अनियंत्रित डायबिटीज, गंभीर उच्च रक्तचाप, श्वसन रोगों और गंभीर बीमारियों की क्रिटिकल केयर के सटीक प्रबंधन में विशेष दक्षता रखते हैं।
 
 10 से अधिक वर्षों के अपने अनुभव में, डॉ. सालिक अपने प्रमाण-आधारित उपचार, सटीक नैदानिक दृष्टिकोण और मरीजों के प्रति आत्मीय देखभाल के लिए जाने जाते हैं।`,
 
@@ -131,7 +131,7 @@ With over a decade of dedicated medical practice across premier healthcare insti
     {
       role: 'Consultant – Internal Medicine',
       roleHi: 'सलाहकार – इंटरनल मेडिसिन',
-      organization: 'Ejaz Clinic & Advanced Surgical Hospital, Patna',
+      organization: 'Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre',
       organizationHi: 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना',
       period: 'Present',
       periodHi: 'वर्तमान',

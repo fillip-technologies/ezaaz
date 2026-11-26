@@ -379,7 +379,7 @@ export default function BlogDetailsView() {
               <p className="text-xs text-slate-300 mt-1">
                 {isHindi
                   ? 'एजाज अस्पताल में व्यक्तिगत जांच एवं उच्चस्तरीय परामर्श के लिए अपना स्लॉट बुक करें।'
-                  : 'Book a priority OPD slot at Ejaz Clinic & Advanced Surgical Hospital, Patna.'}
+                  : 'Book a priority OPD slot at Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre.'}
               </p>
             </div>
           </div>

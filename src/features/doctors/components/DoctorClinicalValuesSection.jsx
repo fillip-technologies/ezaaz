@@ -24,8 +24,8 @@ export default function DoctorClinicalValuesSection() {
     },
     {
       num: '05',
-      textEn: '24/7 Senior Inpatient Supervision, Critical Care Intensivists & Rapid Response Teams',
-      textHi: '24/7 वरिष्ठ चिकित्सकों की निगरानी, आईसीयू इंटेंसिविस्ट्स एवं त्वरित आपातकालीन दल'
+      textEn: 'Senior Inpatient Supervision & 24/7 Critical Care Intensivists in the ICU',
+      textHi: 'वरिष्ठ चिकित्सकों द्वारा भर्ती मरीजों की निगरानी एवं आईसीयू में 24/7 इंटेंसिविस्ट्स'
     },
     {
       num: '06',

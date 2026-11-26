@@ -48,7 +48,6 @@ import orthoImg48 from '../../assets/Orthopaedic-images/DSC00048.JPG'
 import orthoImg75 from '../../assets/Orthopaedic-images/DSC00075.JPG'
 import icuImg from '../../assets/home/procedures/icu.png'
 import radiologyImg from '../../assets/home/procedures/radiology-image.png'
-import emergencyImg from '../../assets/home/procedures/emergency-image.png'
 import generalWardImg from '../../assets/home/procedures/general-ward.png'
 import whyChooseImg from '../../assets/home/why-choose-ejaz.jpg'
 import { DUMP_GALLERY_PHOTOS } from './dumpImagesData'
@@ -129,7 +128,7 @@ const GALLERY_PHOTOS = [
   {
     id: 'ortho-8',
     category: 'orthopedic',
-    categoryLabel: 'Trauma & Reconstruction',
+    categoryLabel: 'Fracture & Reconstruction',
     title: 'Dual Orthopedic Surgeons Performing Lower Limb Reconstruction',
     image: orthoImg39,
     position: 'center center'
@@ -348,14 +347,6 @@ const GALLERY_PHOTOS = [
     categoryLabel: 'Infrastructure',
     title: 'Hospital Central Facilities & Patient Care',
     image: whyChooseImg,
-    position: 'center center'
-  },
-  {
-    id: 'infra-2',
-    category: 'facilities',
-    categoryLabel: 'Emergency Care',
-    title: '24×7 Emergency & Trauma Resuscitation Bay',
-    image: emergencyImg,
     position: 'center center'
   }
 ]

@@ -33,31 +33,31 @@ export default function RadiologyServicesSection() {
       tagEn: 'Sub-Second Cross-Sectional Scan',
       tagHi: 'अल्ट्रा-फास्ट क्रॉस-सेक्शनल स्कैन',
       descEn:
-        'Detailed cross-sectional 3D anatomical imaging for rapid emergency triage, trauma assessment, internal pathology, and accurate surgical guidance.',
+        'Detailed cross-sectional 3D anatomical imaging for rapid diagnosis, internal pathology assessment, and accurate surgical guidance.',
       descHi:
-        'आपातकालीन ट्रॉमा, आंतरिक पैथोलॉजी और सटीक सर्जिकल मार्गदर्शन के लिए विस्तृत क्रॉस-अनुभागीय 3D इमेजिंग।',
+        'त्वरित निदान, आंतरिक पैथोलॉजी और सटीक सर्जिकल मार्गदर्शन के लिए विस्तृत क्रॉस-अनुभागीय 3D इमेजिंग।',
       image: ctScanImg,
       specsEn: [
         'High-Speed Multi-Slice Reconstruction',
         'Smart ALARA Low-Radiation Protocol',
         '3D Vascular & Skeletal Modeling',
-        '24/7 Dedicated Emergency Triage'
+        'Pre-Operative Surgical Planning'
       ],
       specsHi: [
         'हाई-स्पीड मल्टी-स्लाइस रीकंस्ट्रक्शन',
         'स्मार्ट ALARA कम-विकिरण प्रोटोकॉल',
         '3D संवहनी एवं अस्थि मॉडलिंग',
-        '24/7 समर्पित आपातकालीन ट्राइएज'
+        'ऑपरेशन पूर्व सर्जिकल प्लानिंग'
       ],
       metricsEn: [
         { label: 'Slice Speed', val: '< 0.5 Seconds' },
         { label: 'Dose', val: 'Ultra-Low Dose' },
-        { label: 'Availability', val: '24×7 Instant' }
+        { label: 'Reporting', val: 'Same Day' }
       ],
       metricsHi: [
         { label: 'स्लाइस गति', val: '< 0.5 सेकंड' },
         { label: 'डोज़', val: 'अल्ट्रा-लो रेडिएशन' },
-        { label: 'उपलब्धता', val: '24×7 त्वरित' }
+        { label: 'रिपोर्टिंग', val: 'उसी दिन' }
       ]
     },
     {

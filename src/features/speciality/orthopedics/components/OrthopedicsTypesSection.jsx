@@ -92,10 +92,10 @@ export default function OrthopedicsTypesSection() {
     {
       id: 'trauma-fracture',
       icon: FractureTraumaIcon,
-      titleEn: 'Complex Trauma & Fracture Fixation',
-      titleHi: 'जटिल फ्रैक्चर एवं ट्रॉमा फिक्सेशन',
-      descEn: 'Emergency polytrauma management with advanced titanium locked plating, intramedullary nailing, and external fixation systems.',
-      descHi: 'सड़क दुर्घटनाओं और गंभीर चोटों के लिए उन्नत टाइटेनियम प्लेटिंग, नेलिंग और त्वरित आपातकालीन फ्रैक्चर स्थिरीकरण।'
+      titleEn: 'Complex Fracture Fixation',
+      titleHi: 'जटिल फ्रैक्चर फिक्सेशन',
+      descEn: 'Fracture management with advanced titanium locked plating, intramedullary nailing, and external fixation systems.',
+      descHi: 'जटिल फ्रैक्चर के लिए उन्नत टाइटेनियम प्लेटिंग, नेलिंग और एक्सटर्नल फिक्सेशन सिस्टम द्वारा उपचार।'
     },
     {
       id: 'spine-surgery',

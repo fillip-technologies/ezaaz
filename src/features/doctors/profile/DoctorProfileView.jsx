@@ -1062,7 +1062,7 @@ export default function DoctorProfileView({ doctorId = '' }) {
 
             </div>
 
-            {/* RIGHT COLUMN (4 cols): Useful Clinic OPD Desk, Emergency & Facilities Sidebar */}
+            {/* RIGHT COLUMN (4 cols): Useful Clinic OPD Desk, Helpline & Facilities Sidebar */}
             <div className="lg:col-span-4 lg:pt-20 space-y-5">
               
               {/* OPD Consultation Chamber & Helpdesk Card */}
@@ -1123,27 +1123,27 @@ export default function DoctorProfileView({ doctorId = '' }) {
                 </div>
               </div>
 
-              {/* Emergency & Critical Care Callout */}
+              {/* Helpline Callout */}
               <div className="bg-gradient-to-br from-[#00284d] to-[#003a70] text-white rounded-2xl p-5 sm:p-6 shadow-sm">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/20 border border-red-400/30 text-red-200 text-[10.5px] font-bold uppercase tracking-wider mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-200 text-[10.5px] font-bold uppercase tracking-wider mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-orange-400" />
                   <span>
                     {isHindi
-                      ? (doctor.emergency?.badgeHi || doctor.emergency?.badge || '24/7 आपातकालीन सेवा')
-                      : (doctor.emergency?.badge || '24/7 Surgical Emergency')}
+                      ? (doctor.emergency?.badgeHi || doctor.emergency?.badge || 'हेल्पलाइन')
+                      : (doctor.emergency?.badge || 'Helpline')}
                   </span>
                 </div>
 
                 <h4 className="text-base font-bold text-white tracking-tight mb-2">
                   {isHindi
-                    ? (doctor.emergency?.headingHi || doctor.emergency?.heading || 'तत्काल सर्जिकल सहायता चाहिए?')
-                    : (doctor.emergency?.heading || 'Need Urgent Surgical Care?')}
+                    ? (doctor.emergency?.headingHi || doctor.emergency?.heading || 'हमारी टीम से बात करें')
+                    : (doctor.emergency?.heading || 'Need to Speak with Our Team?')}
                 </h4>
                 
                 <p className="text-xs text-white/80 leading-relaxed mb-4">
                   {isHindi
-                    ? (doctor.emergency?.textHi || doctor.emergency?.text || 'हमारी आपातकालीन एवं गहन चिकित्सा इकाई 24 घंटे सक्रिय है।')
-                    : (doctor.emergency?.text || 'Our critical care and emergency surgical team is available round the clock.')}
+                    ? (doctor.emergency?.textHi || doctor.emergency?.text || 'अपॉइंटमेंट, भर्ती एवं आईसीयू देखभाल से जुड़ी जानकारी के लिए हमें कॉल करें।')
+                    : (doctor.emergency?.text || 'Call us for appointments, admissions, and ICU care.')}
                 </p>
 
                 <a
@@ -1151,7 +1151,7 @@ export default function DoctorProfileView({ doctorId = '' }) {
                   className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-[#003a70] font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Phone className="w-3.5 h-3.5 fill-current" />
-                  <span>{isHindi ? 'आपातकालीन कॉल: +91 6203 770 070' : 'Emergency: +91 6203 770 070'}</span>
+                  <span>{isHindi ? 'कॉल करें: +91 6203 770 070' : 'Call: +91 6203 770 070'}</span>
                 </a>
                 {/* Opens the hospital's WhatsApp with this doctor's name filled in */}
                 <a

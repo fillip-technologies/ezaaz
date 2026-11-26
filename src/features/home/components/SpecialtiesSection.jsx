@@ -46,6 +46,7 @@ export default function SpecialtiesSection() {
       case 'gastrointestinal':
       case 'gastro':
       case 'gastrointestinal-surgery':
+      case 'gastroenterology':
         return '/speciality/gastrointestinal'
       case 'physiotherapist':
       case 'physiotherapy':

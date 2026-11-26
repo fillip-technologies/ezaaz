@@ -30,7 +30,7 @@ export const DR_SHIVANI_DETAILS = {
   languages: 'Hindi, English',
   timing: '14:00 - 18:00 • Tue, Thu, Sat',
   timingHi: '14:00 - 18:00 • मंगल, गुरु, शनि',
-  hospital: 'Ejaz Clinic & Advanced Surgical Hospital, Patna',
+  hospital: 'Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre',
   hospitalHi: 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना',
 
   currentPosition: {
@@ -38,7 +38,7 @@ export const DR_SHIVANI_DETAILS = {
     roleHi: 'सलाहकार – स्त्री एवं प्रसूति रोग',
     period: 'Consultant Practice',
     periodHi: 'कंसल्टेंट प्रैक्टिस',
-    organization: 'Ejaz Clinic & Advanced Surgical Hospital, Patna',
+    organization: 'Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre',
     organizationHi: 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना',
   },
 
@@ -57,7 +57,7 @@ export const DR_SHIVANI_DETAILS = {
     addressHi: 'पी.सी. कॉलोनी, कंकड़बाग एवं एजाज क्लिनिक, अशोक राजपथ, पटना, बिहार',
   },
 
-  aboutEn: `Dr. Shivani is an experienced and compassionate Consultant in Obstetrics and Gynaecology at Ejaz Clinic & Advanced Surgical Hospital, Patna. With formal MD training and Senior Residency experience at premier government tertiary institutes including RIMS Ranchi and Shahid Nirmal Mahto Medical College & Hospital (PMCH Dhanbad), Dr. Shivani offers specialized, patient-first care across women's reproductive health, high-risk pregnancies, and complex gynaecological procedures.
+  aboutEn: `Dr. Shivani is an experienced and compassionate Consultant in Obstetrics and Gynaecology at Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre. With formal MD training and Senior Residency experience at premier government tertiary institutes including RIMS Ranchi and Shahid Nirmal Mahto Medical College & Hospital (PMCH Dhanbad), Dr. Shivani offers specialized, patient-first care across women's reproductive health, high-risk pregnancies, and complex gynaecological procedures.
 
 Dr. Shivani earned her MBBS (First Class in all subjects) and MD in Obstetrics & Gynaecology (First Class, First Attempt) from the prestigious Rajendra Institute of Medical Sciences (RIMS), Ranchi. She brings extensive surgical experience in abdominal and vaginal hysterectomies, caesarean sections, laparotomy for ectopic pregnancy, diagnostic and therapeutic D&C/D&E, and adolescent as well as menopausal gynaecological care.
 
@@ -75,8 +75,8 @@ Her clinical approach centers around gentle, ethical counseling, meticulous pre-
       hi: 'सुरक्षित प्रसव एवं उच्च जोखिम गर्भावस्था देखभाल',
     },
     {
-      en: 'Caesarean Section & Emergency Obstetric Interventions',
-      hi: 'सिजेरियन डिलीवरी एवं आपातकालीन प्रसूति सेवाएं',
+      en: 'Caesarean Section & High-Risk Obstetric Interventions',
+      hi: 'सिजेरियन डिलीवरी एवं उच्च जोखिम प्रसूति सेवाएं',
     },
     {
       en: 'Abdominal & Vaginal Hysterectomy (Uterus Removal)',

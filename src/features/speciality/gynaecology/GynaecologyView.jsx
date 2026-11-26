@@ -15,8 +15,8 @@ export default function GynaecologyView() {
     },
     {
       num: '02',
-      textEn: '24/7 Dedicated Labour Delivery Suites & Emergency Caesarean Section (LSCS) Operating Theatres',
-      textHi: '24 घंटे समर्पित लेबर डिलीवरी सुइट्स एवं तत्काल आपातकालीन सिजेरियन ऑपरेशन की सुविधा'
+      textEn: 'Dedicated Labour Delivery Suites & Caesarean Section (LSCS) Operating Theatres',
+      textHi: 'समर्पित लेबर डिलीवरी सुइट्स एवं सिजेरियन ऑपरेशन की सुविधा'
     },
     {
       num: '03',

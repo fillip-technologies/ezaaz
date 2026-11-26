@@ -31,7 +31,7 @@ export const DR_SAMAN_WASI_DETAILS = {
   languages: 'English, Hindi, Urdu',
   timing: '12:00 - 16:00 • Mon - Sat',
   timingHi: '12:00 - 16:00 • सोम - शनि',
-  hospital: 'Ejaz Clinic & Advanced Surgical Hospital, Patna',
+  hospital: 'Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre',
   hospitalHi: 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना',
 
   currentPosition: {
@@ -39,7 +39,7 @@ export const DR_SAMAN_WASI_DETAILS = {
     roleHi: 'कंसल्टेंट गैस्ट्रोएंटेरोलॉजिस्ट एवं इंटरवेंशनल एंडोस्कोपिस्ट',
     period: 'Consultant Practice',
     periodHi: 'कंसल्टेंट प्रैक्टिस',
-    organization: 'Ejaz Clinic & Advanced Surgical Hospital, Patna',
+    organization: 'Ejaz Clinic, Patna – Advanced Robotic & Laparoscopic Surgery Centre',
     organizationHi: 'एजाज क्लिनिक एवं एडवांस्ड सर्जिकल हॉस्पिटल, पटना',
   },
 
@@ -59,12 +59,12 @@ export const DR_SAMAN_WASI_DETAILS = {
   },
 
   emergency: {
-    badge: 'GI Emergency',
-    badgeHi: 'जीआई आपातकालीन सेवा',
-    heading: 'Vomiting Blood or Black Stools?',
-    headingHi: 'उल्टी में खून या काला मल?',
-    text: 'GI bleeding needs urgent endoscopy. Our gastroenterology team provides prompt emergency care.',
-    textHi: 'गैस्ट्रोइंटेस्टाइनल ब्लीडिंग में तत्काल एंडोस्कोपी की आवश्यकता होती है। हमारी गैस्ट्रो टीम त्वरित आपातकालीन सेवा प्रदान करती है।',
+    badge: 'Gastro Care',
+    badgeHi: 'गैस्ट्रो देखभाल',
+    heading: 'Persistent Acidity, Pain or Bleeding?',
+    headingHi: 'लगातार एसिडिटी, पेट दर्द या ब्लीडिंग?',
+    text: 'Do not ignore digestive symptoms. Book a consultation with our gastroenterology team for a timely endoscopic evaluation.',
+    textHi: 'पाचन संबंधी लक्षणों को नज़रअंदाज़ न करें। समय पर एंडोस्कोपिक जांच के लिए हमारी गैस्ट्रो टीम से परामर्श बुक करें।',
   },
 
   aboutEn: `Dr. Saman Wasi is a Consultant Gastroenterologist and Interventional Endoscopist at Ejaz Clinic, Patna. She treats diseases of the oesophagus, stomach, intestines, liver, pancreas, gallbladder and bile ducts, and performs advanced endoscopic procedures that often avoid the need for surgery.
@@ -89,8 +89,8 @@ She returns to Ejaz Clinic, where she previously worked as a Junior Consultant i
       hi: 'थेरेप्यूटिक ERCP: पित्त नली की पथरी, रुकावटें एवं अग्नाशय विकार',
     },
     {
-      en: 'Emergency GI Bleed Management: Banding, Glue, EST, Clips & APC',
-      hi: 'आपातकालीन जीआई ब्लीडिंग प्रबंधन: बैंडिंग, ग्लू, ईएसटी, क्लिप्स एवं एपीसी',
+      en: 'GI Bleed Management: Banding, Glue, EST, Clips & APC',
+      hi: 'जीआई ब्लीडिंग प्रबंधन: बैंडिंग, ग्लू, ईएसटी, क्लिप्स एवं एपीसी',
     },
     {
       en: 'Advanced Endoscopy & Colonoscopy: Simple and Complex Polypectomy, including EMR',

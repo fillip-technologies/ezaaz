@@ -23,7 +23,6 @@ import PhotosPage from './pages/PhotosPage'
 import VideosPage from './pages/VideosPage'
 import ContactPage from './pages/ContactPage'
 import AboutPage from './pages/AboutPage'
-import Emergency247Page from './pages/Emergency247Page'
 import RadiologyPage from './pages/RadiologyPage'
 import DiagnosisPage from './pages/DiagnosisPage'
 import IcuPage from './pages/IcuPage'
@@ -94,14 +93,6 @@ const getRouteFromUrl = () => {
   }
   if (target.includes('radiology')) {
     return 'radiology'
-  }
-  if (
-    target.includes('24-7') ||
-    target.includes('24x7') ||
-    target.includes('emergency') ||
-    target.includes('ambulance')
-  ) {
-    return '24-7-service'
   }
   if (target.includes('profile')) return 'doctor-profile'
   if (target.includes('doctor')) return 'doctors'
@@ -213,7 +204,6 @@ export default function App() {
         {currentRoute === 'gallery-videos' && <VideosPage />}
         {currentRoute === 'contact' && <ContactPage />}
         {currentRoute === 'about' && <AboutPage />}
-        {currentRoute === '24-7-service' && <Emergency247Page />}
         {currentRoute === 'radiology' && <RadiologyPage />}
         {currentRoute === 'diagnosis' && <DiagnosisPage />}
         {currentRoute === 'icu' && <IcuPage />}

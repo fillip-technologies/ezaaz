@@ -29,8 +29,8 @@ export default function DiagnosisHighlightsSection() {
     },
     {
       num: '06',
-      textEn: '24/7 Dedicated Emergency Stat Lab Facilities Providing Critical Triage & Pre-Operative Bloodwork',
-      textHi: 'क्रिटिकल ट्रायज एवं प्री-ऑपरेटिव जांच प्रदान करने वाली 24/7 समर्पित आपातकालीन स्टैट लैब सेवाएं'
+      textEn: 'Dedicated Stat Lab Facilities Providing Priority ICU & Pre-Operative Bloodwork',
+      textHi: 'आईसीयू एवं प्री-ऑपरेटिव मरीजों के लिए प्राथमिकता जांच प्रदान करने वाली समर्पित स्टैट लैब सेवाएं'
     }
   ]
 

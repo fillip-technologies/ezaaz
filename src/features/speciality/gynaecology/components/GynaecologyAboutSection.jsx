@@ -11,8 +11,8 @@ export default function GynaecologyAboutSection() {
     {
       title: isHindi ? 'सुरक्षित मातृत्व एवं प्रसव देखभाल' : 'Safe Motherhood & Maternity Care',
       desc: isHindi
-        ? 'नियमित प्रसव पूर्व जांच, दर्द-मुक्त सामान्य प्रसव और उच्च जोखिम गर्भावस्था का 24/7 विशेषज्ञ प्रबंधन।'
-        : 'Dedicated antenatal screening, painless normal deliveries, and round-the-clock emergency obstetric care.'
+        ? 'नियमित प्रसव पूर्व जांच, दर्द-मुक्त सामान्य प्रसव और उच्च जोखिम गर्भावस्था का विशेषज्ञ प्रबंधन।'
+        : 'Dedicated antenatal screening, painless normal deliveries, and expert high-risk pregnancy care.'
     },
     {
       title: isHindi ? 'उन्नत लैप्रोस्कोपिक गायनेक सर्जरी' : 'Advanced Laparoscopic Gynae Surgery',
@@ -76,8 +76,8 @@ export default function GynaecologyAboutSection() {
               </p>
               <p>
                 {isHindi
-                  ? 'आधुनिक लेबर डिलीवरी रूम, 24/7 आपातकालीन सिजेरियन ऑपरेशन थिएटर, हाई-डेफिनिशन 4D फीटल अल्ट्रासाउंड और उन्नत लैप्रोस्कोपिक सर्जिकल सुइट्स के साथ हम जटिल से जटिल मातृत्व और स्त्री रोग विकारों का सुरक्षित समाधान करते हैं। यहाँ माँ और बच्चे दोनों की पूर्ण सुरक्षा और स्वास्थ्य हमारी सर्वोच्च प्राथमिकता है।'
-                  : 'Outfitted with modern labor delivery suites, 24/7 emergency LSCS operating facilities, high-definition 4D fetal ultrasound, and advanced laparoscopic towers, we manage high-risk pregnancies as well as complex gynaecological disorders with minimal pain, minimal hospital stay, and uncompromising patient privacy.'}
+                  ? 'आधुनिक लेबर डिलीवरी रूम, समर्पित सिजेरियन ऑपरेशन थिएटर, हाई-डेफिनिशन 4D फीटल अल्ट्रासाउंड और उन्नत लैप्रोस्कोपिक सर्जिकल सुइट्स के साथ हम जटिल से जटिल मातृत्व और स्त्री रोग विकारों का सुरक्षित समाधान करते हैं। यहाँ माँ और बच्चे दोनों की पूर्ण सुरक्षा और स्वास्थ्य हमारी सर्वोच्च प्राथमिकता है।'
+                  : 'Outfitted with modern labor delivery suites, dedicated LSCS (caesarean) operating facilities, high-definition 4D fetal ultrasound, and advanced laparoscopic towers, we manage high-risk pregnancies as well as complex gynaecological disorders with minimal pain, minimal hospital stay, and uncompromising patient privacy.'}
               </p>
             </div>
 

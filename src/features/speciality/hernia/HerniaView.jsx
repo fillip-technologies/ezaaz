@@ -35,8 +35,8 @@ export default function HerniaView() {
     },
     {
       num: '06',
-      textEn: 'Zero-Infection Operating Suites & 24/7 Dedicated Emergency Surgical Response For Obstructed Hernias',
-      textHi: 'अवरुद्ध हर्निया के लिए शून्य-संक्रमण ऑपरेटिंग सुइट्स और 24/7 समर्पित आपातकालीन सर्जिकल प्रतिक्रिया'
+      textEn: 'Zero-Infection Operating Suites & Expert Surgical Care For Complex & Recurrent Hernias',
+      textHi: 'जटिल एवं बार-बार होने वाले हर्निया के लिए शून्य-संक्रमण ऑपरेटिंग सुइट्स और विशेषज्ञ सर्जिकल देखभाल'
     }
   ]
 

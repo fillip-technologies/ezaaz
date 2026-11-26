@@ -278,7 +278,7 @@ export const DUMP_GALLERY_PHOTOS = [
     id: 'dump-541',
     category: 'icu',
     categoryLabel: 'ICU & Critical Care',
-    title: 'Bedside Intensive Care Station with Rapid Emergency Response',
+    title: 'Bedside Intensive Care Station with Continuous Monitoring',
     image: img00541,
     position: 'center center'
   },
