@@ -27,6 +27,7 @@ import SpecialityVideosView from './views/SpecialityVideosView'
 import SpecialityEquipmentView from './views/SpecialityEquipmentView'
 import HomeStatsView from './views/HomeStatsView'
 import ProceduresView from './views/ProceduresView'
+import TestimonialsView from './views/TestimonialsView'
 import PageBannersView from './views/PageBannersView'
 import WhatsAppInboxView from './views/WhatsAppInboxView'
 import PatientsView from './views/PatientsView'
@@ -62,6 +63,7 @@ const PRIVATE_VIEWS = {
   [ADMIN_PATHS.specialityEquipment]: SpecialityEquipmentView,
   [ADMIN_PATHS.homeStats]: HomeStatsView,
   [ADMIN_PATHS.procedures]: ProceduresView,
+  [ADMIN_PATHS.testimonials]: TestimonialsView,
   [ADMIN_PATHS.pageBanners]: PageBannersView,
   [ADMIN_PATHS.account]: AccountView,
 }

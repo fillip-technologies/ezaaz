@@ -72,7 +72,7 @@ export default function GeneralInternalView() {
       <SpecialtyEquipmentSection pageKey="generalInternal" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection pageKey="generalInternal" />
     </div>
   )
 }

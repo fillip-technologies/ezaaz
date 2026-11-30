@@ -5,6 +5,7 @@ import defaultIntroVideo from '../../assets/intro-videos.mp4'
 import defaultHeroVideo from '../../assets/home/ejaz-home.mp4'
 import { DEFAULT_PAGE_BANNERS } from './pageBanners'
 import { SPECIALITY_EQUIPMENT_CONFIG, equipmentPresetImage } from './specialityEquipment'
+import { BUILT_IN_TESTIMONIALS, BUILT_IN_TESTIMONIALS_HEADING } from './testimonialPages'
 import { BUILT_IN_PROCEDURES, presetImage } from '../home/procedureCards'
 
 // Site settings managed in the admin panel: the welcome intro and home header videos
@@ -153,6 +154,38 @@ export function useSpecialityEquipment(key) {
       name: pick(m.name),
       description: pick(m.description),
       specs: (m.specs || []).map(pick).filter(Boolean),
+    })),
+  }
+}
+
+// "Patients' Stories" section for `pageKey` ('home' or a speciality page key in testimonialPages.js).
+// When custom stories exist in DB, only stories ticked for `pageKey` are returned; before customization,
+// all built-in stories are shown on every page. null until the settings have loaded.
+export function useTestimonials(pageKey = 'home') {
+  const settings = useSettings()
+  const { i18n } = useTranslation()
+  if (settings === undefined) return null
+
+  const isHindi = i18n.language === 'hi'
+  const pick = (field) => (isHindi && field?.hi) || field?.en || ''
+  const saved = settings?.testimonials
+  const hasCustomStories = (saved?.stories || []).length > 0
+  const sourceStories = hasCustomStories
+    ? saved.stories.filter((s) => (Array.isArray(s.pages) ? s.pages : ['home']).includes(pageKey))
+    : BUILT_IN_TESTIMONIALS
+
+  return {
+    title: pick(saved?.title) || pick(BUILT_IN_TESTIMONIALS_HEADING.title),
+    subtitle: pick(saved?.subtitle) || pick(BUILT_IN_TESTIMONIALS_HEADING.subtitle),
+    stories: sourceStories.map((s, i) => ({
+      id: s.id || `story-${i}`,
+      image: s.image ? assetUrl(s.image) : '',
+      quote: pick(s.quote),
+      name: pick(s.name),
+      location: pick(s.location),
+      procedure: pick(s.procedure),
+      doctor: pick(s.doctor),
+      fullStory: pick(s.fullStory) || pick(s.quote),
     })),
   }
 }

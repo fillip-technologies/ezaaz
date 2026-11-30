@@ -23,8 +23,8 @@ export default function LaparoscopicView() {
       {/* Advanced Technology & Equipment We Use */}
       <SpecialtyEquipmentSection pageKey="laparoscopic" />
 
-      {/* Real Patient Recovery Stories & Testimonials from Home */}
-      <TestimonialsSection />
+      {/* Real Patient Recovery Stories & Testimonials */}
+      <TestimonialsSection pageKey="laparoscopic" />
     </div>
   )
 }

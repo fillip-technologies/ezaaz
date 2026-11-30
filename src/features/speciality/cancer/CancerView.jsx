@@ -72,7 +72,7 @@ export default function CancerView() {
       <SpecialtyEquipmentSection pageKey="cancer" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection pageKey="cancer" />
     </div>
   )
 }

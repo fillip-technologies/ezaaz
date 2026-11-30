@@ -1,6 +1,6 @@
 import { http } from './client'
 
-// Website: { introVideo, heroVideo, heroStats, pageBanners, specialityVideos, specialityEquipment, procedures } — '' / [] = use the built-in content bundled with the website
+// Website: { introVideo, heroVideo, heroStats, pageBanners, specialityVideos, specialityEquipment, procedures, testimonials } — '' / [] = use built-in defaults
 export const siteApi = {
   get: () => http.get('/site-settings', { auth: false }).then((res) => res.data),
 }
@@ -50,4 +50,13 @@ export const adminSiteApi = {
   },
   removeSpecialityEquipmentImage: (key, machineId) =>
     http.delete(`/admin/site-settings/speciality-equipment/${key}/machines/${machineId}/image`).then((res) => res.data),
+  // { title: { en, hi }, subtitle: { en, hi }, stories: [{ _id?, quote, name, location, procedure, doctor, fullStory, pages }] }
+  saveTestimonials: (testimonials) => http.put('/admin/site-settings/testimonials', testimonials).then((res) => res.data),
+  uploadTestimonialImage: (storyId, file) => {
+    const form = new FormData()
+    form.append('image', file)
+    return http.post(`/admin/site-settings/testimonials/stories/${storyId}/image`, form).then((res) => res.data)
+  },
+  removeTestimonialImage: (storyId) =>
+    http.delete(`/admin/site-settings/testimonials/stories/${storyId}/image`).then((res) => res.data),
 }

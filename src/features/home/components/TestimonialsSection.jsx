@@ -11,22 +11,39 @@ import {
   BadgeCheck,
   HeartHandshake
 } from 'lucide-react'
+import { useTestimonials } from '../../site/useSiteSettings'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export default function TestimonialsSection() {
+function PatientAvatar({ image, name, sizeClass, iconClass, failed, onError }) {
+  if (image && !failed) {
+    return (
+      <img
+        src={image}
+        alt={name}
+        onError={onError}
+        className={`${sizeClass} rounded-full object-cover border border-slate-200/80 shrink-0 shadow-2xs`}
+      />
+    )
+  }
+  return (
+    <div className={`${sizeClass} rounded-full bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-400 group-hover:bg-[#d9532f]/10 group-hover:text-[#d9532f] group-hover:border-[#d9532f]/30 transition-colors shrink-0 shadow-2xs`}>
+      <User className={iconClass} />
+    </div>
+  )
+}
+
+export default function TestimonialsSection({ pageKey = 'home' }) {
   const { t, i18n } = useTranslation('home')
   const isHindi = i18n?.language === 'hi'
+  const testimonials = useTestimonials(pageKey)
 
   const sectionRef = useRef(null)
   const [currentIndex, setCurrentIndex] = useState(0)
   const [selectedStory, setSelectedStory] = useState(null)
   const [isPaused, setIsPaused] = useState(false)
   const [touchStart, setTouchStart] = useState(null)
-
-  // Localized Stories
-  const rawStories = t('testimonials.stories', { returnObjects: true })
-  const stories = Array.isArray(rawStories) ? rawStories : []
+  const [failedImages, setFailedImages] = useState({})
 
   // Items per view responsive calculation
   const [visibleCount, setVisibleCount] = useState(4)
@@ -49,15 +66,22 @@ export default function TestimonialsSection() {
     return () => window.removeEventListener('resize', updateVisible)
   }, [])
 
+  const stories = testimonials?.stories || []
   const maxIndex = Math.max(0, stories.length - visibleCount)
+  const safeIndex = Math.min(currentIndex, maxIndex)
 
-  // Carousel Controls
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : maxIndex))
+    setCurrentIndex((prev) => {
+      const curr = Math.min(prev, maxIndex)
+      return curr > 0 ? curr - 1 : maxIndex
+    })
   }
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev < maxIndex ? prev + 1 : 0))
+    setCurrentIndex((prev) => {
+      const curr = Math.min(prev, maxIndex)
+      return curr < maxIndex ? curr + 1 : 0
+    })
   }
 
   // Touch Swipe for mobile devices
@@ -78,10 +102,13 @@ export default function TestimonialsSection() {
   useEffect(() => {
     if (isPaused || stories.length <= visibleCount) return
     const timer = setInterval(() => {
-      handleNext()
+      setCurrentIndex((prev) => {
+        const curr = Math.min(prev, maxIndex)
+        return curr < maxIndex ? curr + 1 : 0
+      })
     }, 6000)
     return () => clearInterval(timer)
-  }, [currentIndex, isPaused, visibleCount, stories.length])
+  }, [isPaused, maxIndex, visibleCount, stories.length])
 
   // Close modal on Escape
   useEffect(() => {
@@ -102,7 +129,7 @@ export default function TestimonialsSection() {
 
   // GSAP Smooth Scroll Entrance
   useGSAP(() => {
-    if (!sectionRef.current) return
+    if (!sectionRef.current || !stories.length) return
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -123,7 +150,35 @@ export default function TestimonialsSection() {
       { y: 0, opacity: 1, duration: 0.65, stagger: 0.08, ease: 'power2.out', clearProps: 'all' },
       '-=0.3'
     )
-  }, { scope: sectionRef })
+  }, { scope: sectionRef, dependencies: [stories.length] })
+
+  if (testimonials === null) {
+    return (
+      <section
+        id="testimonials"
+        className="relative w-full bg-white text-slate-800 py-16 sm:py-20 lg:py-24 border-t border-slate-200/80"
+        aria-hidden="true"
+      >
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="h-10 w-64 mx-auto rounded-lg bg-slate-100 mb-4" />
+          <div className="h-4 w-full max-w-xl mx-auto rounded bg-slate-100 mb-10" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="h-48 rounded-2xl bg-slate-100 animate-pulse" />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  if (!stories.length) return null
+
+  const imageKey = (story) => `${story.id}:${story.image}`
+  const markFailed = (story) => {
+    const key = imageKey(story)
+    setFailedImages((prev) => (prev[key] ? prev : { ...prev, [key]: true }))
+  }
 
   return (
     <section
@@ -132,15 +187,13 @@ export default function TestimonialsSection() {
       className="relative w-full bg-white text-slate-800 py-16 sm:py-20 lg:py-24 border-t border-slate-200/80 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-
-        {/* Section Header matching Screenshot */}
+        {/* Section Header */}
         <div className="testimonials-header text-center max-w-4xl mx-auto mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#d9532f] tracking-tight leading-tight">
-            {t('testimonials.title') || "Patients’ Stories"}
+            {testimonials.title || t('testimonials.title') || "Patients’ Stories"}
           </h2>
           <p className="mt-3.5 text-slate-600 text-xs sm:text-sm lg:text-[14.5px] leading-relaxed max-w-3xl mx-auto font-normal">
-            {t('testimonials.subtitle') ||
-              "Our patients' voices echo the heart of our dedication. From heartfelt gratitude to stories of transformation, their words speak volumes about our commitment to personalized care and a seamless travel experience."}
+            {testimonials.subtitle || t('testimonials.subtitle')}
           </p>
         </div>
 
@@ -183,7 +236,7 @@ export default function TestimonialsSection() {
             <div
               className="flex transition-transform duration-500 ease-out gap-4 sm:gap-5 lg:gap-6"
               style={{
-                transform: `translateX(-${currentIndex * (100 / visibleCount + (visibleCount > 1 ? 0.35 : 0))}%)`
+                transform: `translateX(-${safeIndex * (100 / visibleCount + (visibleCount > 1 ? 0.35 : 0))}%)`
               }}
             >
               {stories.map((story) => (
@@ -195,35 +248,37 @@ export default function TestimonialsSection() {
                   {/* Testimonial Quote */}
                   <div className="flex-1">
                     <p className="text-slate-700 text-[13.5px] sm:text-[14px] leading-relaxed font-normal">
-                      &ldquo;{story.quote || story.headline}&rdquo;
+                      &ldquo;{story.quote}&rdquo;
                     </p>
                   </div>
 
-                  {/* Bottom: Patient Profile with Icon Avatar */}
+                  {/* Bottom: Patient Profile with Photo or Icon Avatar */}
                   <div className="pt-4 mt-4 border-t border-slate-100 flex items-center gap-3">
-                    {/* User Icon Avatar */}
-                    <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-400 group-hover:bg-[#d9532f]/10 group-hover:text-[#d9532f] group-hover:border-[#d9532f]/30 transition-colors shrink-0 shadow-2xs">
-                      <User className="w-5 h-5 stroke-[1.8]" />
-                    </div>
+                    <PatientAvatar
+                      image={story.image}
+                      name={story.name}
+                      sizeClass="w-10 h-10"
+                      iconClass="w-5 h-5 stroke-[1.8]"
+                      failed={Boolean(failedImages[imageKey(story)])}
+                      onError={() => markFailed(story)}
+                    />
 
-                    {/* Name & Indian City/State */}
                     <div className="min-w-0">
                       <h4 className="font-heading font-bold text-slate-900 text-sm leading-snug truncate">
                         {story.name}
                       </h4>
-                      <p className="text-xs text-slate-500 font-normal leading-tight truncate mt-0.5">
-                        {story.location}
-                      </p>
+                      {story.location && (
+                        <p className="text-xs text-slate-500 font-normal leading-tight truncate mt-0.5">
+                          {story.location}
+                        </p>
+                      )}
                     </div>
                   </div>
-
                 </div>
               ))}
             </div>
           </div>
-
         </div>
-
       </div>
 
       {/* Full Patient Story Modal */}
@@ -241,9 +296,14 @@ export default function TestimonialsSection() {
             {/* Modal Header */}
             <div className="p-5 sm:p-6 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center text-[#d9532f]">
-                  <User className="w-6 h-6" />
-                </div>
+                <PatientAvatar
+                  image={selectedStory.image}
+                  name={selectedStory.name}
+                  sizeClass="w-12 h-12"
+                  iconClass="w-6 h-6 text-[#d9532f]"
+                  failed={Boolean(failedImages[imageKey(selectedStory)])}
+                  onError={() => markFailed(selectedStory)}
+                />
                 <div>
                   <div className="flex items-center gap-1.5">
                     <h3 className="font-heading font-bold text-slate-900 text-base sm:text-lg">
@@ -251,9 +311,11 @@ export default function TestimonialsSection() {
                     </h3>
                     <BadgeCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                   </div>
-                  <p className="text-xs text-slate-500">
-                    {selectedStory.location} {selectedStory.procedure ? `• ${selectedStory.procedure}` : ''}
-                  </p>
+                  {(selectedStory.location || selectedStory.procedure) && (
+                    <p className="text-xs text-slate-500">
+                      {[selectedStory.location, selectedStory.procedure].filter(Boolean).join(' • ')}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -276,11 +338,11 @@ export default function TestimonialsSection() {
               </div>
 
               <h4 className="font-heading font-bold text-slate-900 text-lg leading-snug">
-                &ldquo;{selectedStory.quote || selectedStory.headline}&rdquo;
+                &ldquo;{selectedStory.quote}&rdquo;
               </h4>
 
               <p className="text-slate-700 text-sm sm:text-[15px] leading-relaxed font-normal whitespace-pre-line">
-                {selectedStory.fullStory || selectedStory.quote || selectedStory.headline}
+                {selectedStory.fullStory || selectedStory.quote}
               </p>
 
               {selectedStory.doctor && (
@@ -301,11 +363,9 @@ export default function TestimonialsSection() {
                 {t('testimonials.close') || 'Close'}
               </button>
             </div>
-
           </div>
         </div>
       )}
-
     </section>
   )
 }

@@ -72,7 +72,7 @@ export default function GynaecologyView() {
       <SpecialtyEquipmentSection pageKey="gynaecology" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection pageKey="gynaecology" />
     </div>
   )
 }

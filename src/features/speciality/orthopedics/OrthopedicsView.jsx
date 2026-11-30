@@ -72,7 +72,7 @@ export default function OrthopedicsView() {
       <SpecialtyEquipmentSection pageKey="orthopaedics" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection pageKey="orthopaedics" />
     </div>
   )
 }

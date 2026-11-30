@@ -72,7 +72,7 @@ export default function HerniaView() {
       <SpecialtyEquipmentSection pageKey="hernia" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection pageKey="hernia" />
     </div>
   )
 }

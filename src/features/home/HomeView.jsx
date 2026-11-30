@@ -45,7 +45,7 @@ export default function HomeView() {
       <BlogSection />
 
       {/* Real Patient Recovery Stories & Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection pageKey="home" />
 
       {/* We're Here to Help: Left Contact Form & Right Hospital Map */}
       <HelpContactSection />

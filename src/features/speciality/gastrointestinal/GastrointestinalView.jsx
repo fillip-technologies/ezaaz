@@ -72,7 +72,7 @@ export default function GastrointestinalView() {
       <SpecialtyEquipmentSection pageKey="gastrointestinal" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection pageKey="gastrointestinal" />
     </div>
   )
 }

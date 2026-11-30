@@ -72,7 +72,7 @@ export default function AnaesthesiaView() {
       <SpecialtyEquipmentSection pageKey="anaesthesia" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection pageKey="anaesthesia" />
     </div>
   )
 }

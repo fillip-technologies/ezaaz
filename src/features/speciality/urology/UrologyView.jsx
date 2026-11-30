@@ -72,7 +72,7 @@ export default function UrologyView() {
       <SpecialtyEquipmentSection pageKey="urology" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection pageKey="urology" />
     </div>
   )
 }

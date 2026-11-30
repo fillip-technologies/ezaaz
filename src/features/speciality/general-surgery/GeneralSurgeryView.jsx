@@ -72,7 +72,7 @@ export default function GeneralSurgeryView() {
       <SpecialtyEquipmentSection pageKey="generalSurgery" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection pageKey="generalSurgery" />
     </div>
   )
 }

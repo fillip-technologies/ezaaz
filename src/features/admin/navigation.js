@@ -27,6 +27,7 @@ export const ADMIN_PATHS = {
   specialityEquipment: '/master/settings/speciality-equipment',
   homeStats: '/master/settings/home-stats',
   procedures: '/master/settings/procedures',
+  testimonials: '/master/settings/testimonials',
   pageBanners: '/master/settings/page-banners',
   account: '/master/account',
 }

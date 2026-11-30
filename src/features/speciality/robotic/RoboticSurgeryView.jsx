@@ -71,7 +71,7 @@ export default function RoboticSurgeryView() {
       <SpecialtyEquipmentSection pageKey="roboticSurgery" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection pageKey="roboticSurgery" />
     </div>
   )
 }
