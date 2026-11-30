@@ -29,6 +29,8 @@ export const BUILT_IN_TESTIMONIALS = (enHome.testimonials?.stories || []).map((e
     procedure: { en: enStory.procedure || '', hi: hiStory.procedure || '' },
     doctor: { en: enStory.doctor || '', hi: hiStory.doctor || '' },
     fullStory: { en: enStory.fullStory || '', hi: hiStory.fullStory || '' },
-    pages: ['home'],
+    // The built-in stories show on every page that has the section, so the admin form starts with all
+    // pages ticked. Otherwise the first save would remove the stories from every speciality page.
+    pages: ALL_TESTIMONIAL_PAGE_KEYS,
   }
 })
