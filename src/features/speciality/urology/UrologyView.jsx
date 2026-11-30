@@ -68,15 +68,8 @@ export default function UrologyView() {
         highlights={urologyHighlights}
       />
 
-      {/* Advanced Technology & Equipment We Use (Machines 1 to 4) */}
-      <SpecialtyEquipmentSection
-        titlePrefixEn="Modern Endourology Suites &"
-        titleHighlightEn="Equipment We Use"
-        titlePrefixHi="आधुनिक एंडोयूरोलॉजी सुइट्स एवं"
-        titleHighlightHi="उपकरण"
-        descEn="At Ejaz Clinic, our dedicated urology operating theatres are equipped with high-power Holmium lasers, flexible digital video ureteroscopes, HD C-arm fluoroscopy, and advanced bipolar resectoscopes."
-        descHi="एजाज क्लिनिक में, हमारे समर्पित यूरोलॉजी ऑपरेशन थिएटर उच्च-शक्ति होल्मियम लेजर, फ्लेक्सिबल डिजिटल वीडियो यूरेट्रोस्कोप, एचडी सी-आर्म फ्लोरोस्कोपी और बाइपोलर रिसेक्टोस्कोप से सुसज्जित हैं।"
-      />
+      {/* Advanced Technology & Equipment We Use */}
+      <SpecialtyEquipmentSection pageKey="urology" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
       <TestimonialsSection />

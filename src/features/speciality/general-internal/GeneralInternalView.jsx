@@ -68,15 +68,8 @@ export default function GeneralInternalView() {
         highlights={internalHighlights}
       />
 
-      {/* Advanced Technology & Equipment We Use (Machines 1 to 4) */}
-      <SpecialtyEquipmentSection
-        titlePrefixEn="Advanced Diagnostic Suites &"
-        titleHighlightEn="Equipment We Use"
-        titlePrefixHi="उन्नत डायग्नोस्टिक सुइट्स एवं"
-        titleHighlightHi="उपकरण"
-        descEn="At Ejaz Clinic, our Internal Medicine center is backed by high-precision automated laboratory analyzers, digital ECG, 24/7 multiparameter patient monitoring, and bedside ultrasonography."
-        descHi="एजाज क्लिनिक में, हमारा इंटरनल मेडिसिन केंद्र उच्च-सटीक स्वचालित प्रयोगशाला विश्लेषक, डिजिटल ईसीजी, 24/7 मल्टीपैरामीटर मॉनिटर और बेडसाइड अल्ट्रासोनोग्राफी द्वारा समर्थित है।"
-      />
+      {/* Advanced Technology & Equipment We Use */}
+      <SpecialtyEquipmentSection pageKey="generalInternal" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
       <TestimonialsSection />

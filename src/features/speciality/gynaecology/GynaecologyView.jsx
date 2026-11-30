@@ -68,15 +68,8 @@ export default function GynaecologyView() {
         highlights={gynaeHighlights}
       />
 
-      {/* Advanced Technology & Equipment We Use (Machines 1 to 4) */}
-      <SpecialtyEquipmentSection
-        titlePrefixEn="Modern Maternity Suites &"
-        titleHighlightEn="Equipment We Use"
-        titlePrefixHi="आधुनिक प्रसूति सुइट्स एवं"
-        titleHighlightHi="उपकरण"
-        descEn="At Ejaz Clinic, our maternity and gynaecology suites are equipped with computerized fetal monitors, 4D ultrasound, endoscopic visualization towers, and specialized neonatal warmers."
-        descHi="एजाज क्लिनिक में, हमारे मातृत्व और स्त्री रोग सुइट्स कम्प्यूटरीकृत फीटल मॉनिटर, 4D अल्ट्रासाउंड, एंडोस्कोपिक विज़ुअलाइज़ेशन टावर और समर्पित नवजात वार्मर से सुसज्जित हैं।"
-      />
+      {/* Advanced Technology & Equipment We Use */}
+      <SpecialtyEquipmentSection pageKey="gynaecology" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
       <TestimonialsSection />

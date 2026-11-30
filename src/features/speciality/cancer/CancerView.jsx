@@ -68,15 +68,8 @@ export default function CancerView() {
         highlights={cancerHighlights}
       />
 
-      {/* Advanced Technology & Equipment We Use (Machines 1 to 4) */}
-      <SpecialtyEquipmentSection
-        titlePrefixEn="Advanced Onco-Surgical &"
-        titleHighlightEn="Equipment We Use"
-        titlePrefixHi="उन्नत ऑन्को-सर्जिकल एवं"
-        titleHighlightHi="उपकरण"
-        descEn="At Ejaz Clinic, cancer surgery suites are backed by high-precision modular towers, digital fluoroscopy, and real-time radiologic guidance for complete tumor clearance."
-        descHi="एजाज क्लिनिक में, कैंसर सर्जरी सुइट उच्च-सटीक मॉड्यूलर टावर, डिजिटल फ्लोरोस्कोपी और पूर्ण ट्यूमर क्लीयरेंस के लिए वास्तविक समय मार्गदर्शन से सुसज्जित हैं।"
-      />
+      {/* Advanced Technology & Equipment We Use */}
+      <SpecialtyEquipmentSection pageKey="cancer" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
       <TestimonialsSection />

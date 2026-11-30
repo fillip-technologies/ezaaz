@@ -2,7 +2,7 @@ import LaparoscopicHero from './components/LaparoscopicHero'
 import LaparoscopicAboutSection from './components/LaparoscopicAboutSection'
 import LaparoscopicTypesSection from './components/LaparoscopicTypesSection'
 import LaparoscopicHighlightsSection from './components/LaparoscopicHighlightsSection'
-import LaparoscopicEquipmentSection from './components/LaparoscopicEquipmentSection'
+import SpecialtyEquipmentSection from '../common/SpecialtyEquipmentSection'
 import TestimonialsSection from '../../home/components/TestimonialsSection'
 
 export default function LaparoscopicView() {
@@ -21,7 +21,7 @@ export default function LaparoscopicView() {
       <LaparoscopicHighlightsSection />
 
       {/* Advanced Technology & Equipment We Use */}
-      <LaparoscopicEquipmentSection />
+      <SpecialtyEquipmentSection pageKey="laparoscopic" />
 
       {/* Real Patient Recovery Stories & Testimonials from Home */}
       <TestimonialsSection />

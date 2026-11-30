@@ -68,15 +68,8 @@ export default function HerniaView() {
         highlights={herniaHighlights}
       />
 
-      {/* Advanced Technology & Equipment We Use (Machines 1 to 4) */}
-      <SpecialtyEquipmentSection
-        titlePrefixEn="Advanced Laparo-Surgical &"
-        titleHighlightEn="Equipment We Use"
-        titlePrefixHi="उन्नत लैपरो-सर्जिकल एवं"
-        titleHighlightHi="उपकरण"
-        descEn="At Ejaz Clinic, hernia surgery suites feature modular 4K endoscopy towers, digital fluoroscopic units, and specialized mesh fixation instruments for lifelong structural repair."
-        descHi="एजाज क्लिनिक में, हर्निया सर्जरी सुइट 4K एंडोस्कोपी टावर, डिजिटल फ्लोरोस्कोपिक यूनिट और आजीवन संरचनात्मक मरम्मत के लिए विशेष उपकरणों से सुसज्जित हैं।"
-      />
+      {/* Advanced Technology & Equipment We Use */}
+      <SpecialtyEquipmentSection pageKey="hernia" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
       <TestimonialsSection />

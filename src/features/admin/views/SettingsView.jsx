@@ -1,4 +1,4 @@
-import { BarChart3, Building2, Film, LayoutGrid, CalendarClock, CalendarOff, ChevronRight, Clapperboard, Image as ImageIcon } from 'lucide-react'
+import { BarChart3, Building2, Cpu, Film, LayoutGrid, CalendarClock, CalendarOff, ChevronRight, Clapperboard, Image as ImageIcon } from 'lucide-react'
 import AdminLayout from '../components/AdminLayout'
 import { Link } from '../components/ui'
 import { ADMIN_PATHS } from '../navigation'
@@ -16,6 +16,12 @@ const SETTINGS = [
     icon: Film,
     title: 'Speciality videos',
     description: 'The video on each speciality page, e.g. Hernia, Laparoscopic surgery, Urology',
+  },
+  {
+    to: ADMIN_PATHS.specialityEquipment,
+    icon: Cpu,
+    title: 'Speciality equipment',
+    description: 'The "Equipment We Use" section heading and machines on each speciality page',
   },
   {
     to: ADMIN_PATHS.homeStats,

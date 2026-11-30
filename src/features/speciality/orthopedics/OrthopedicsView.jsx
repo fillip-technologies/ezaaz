@@ -68,15 +68,8 @@ export default function OrthopedicsView() {
         highlights={orthopedicsHighlights}
       />
 
-      {/* Advanced Technology & Equipment We Use (Machines 1 to 4) */}
-      <SpecialtyEquipmentSection
-        titlePrefixEn="Advanced Ortho-Surgical &"
-        titleHighlightEn="Equipment We Use"
-        titlePrefixHi="उन्नत ऑर्थो-सर्जिकल एवं"
-        titleHighlightHi="उपकरण"
-        descEn="At Ejaz Clinic, our orthopaedic operating theaters are equipped with digital fluoroscopy C-arms, HD arthroscopy towers, and specialized surgical positioning tables."
-        descHi="एजाज क्लिनिक में, हमारे ऑर्थोपेडिक ऑपरेशन थिएटर डिजिटल फ्लोरोस्कोपी सी-आर्म, एचडी आर्थ्रोस्कोपी टावर और विशेष सर्जिकल टेबल से सुसज्जित हैं।"
-      />
+      {/* Advanced Technology & Equipment We Use */}
+      <SpecialtyEquipmentSection pageKey="orthopaedics" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
       <TestimonialsSection />

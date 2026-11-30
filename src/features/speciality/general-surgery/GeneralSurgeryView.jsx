@@ -68,15 +68,8 @@ export default function GeneralSurgeryView() {
         highlights={generalSurgeryHighlights}
       />
 
-      {/* Advanced Technology & Equipment We Use (Machines 1 to 4) */}
-      <SpecialtyEquipmentSection
-        titlePrefixEn="Advanced Surgical Suites &"
-        titleHighlightEn="Equipment We Use"
-        titlePrefixHi="उन्नत सर्जिकल सुइट्स एवं"
-        titleHighlightHi="उपकरण"
-        descEn="At Ejaz Clinic, general surgical procedures are supported by modular operating theatres, digital C-arm fluoroscopy, and specialized surgical energy platforms."
-        descHi="एजाज क्लिनिक में, सामान्य सर्जिकल प्रक्रियाएं मॉड्यूलर ऑपरेशन थिएटर, डिजिटल सी-आर्म फ्लोरोस्कोपी और उन्नत सर्जिकल एनर्जी प्लेटफॉर्म द्वारा समर्थित हैं।"
-      />
+      {/* Advanced Technology & Equipment We Use */}
+      <SpecialtyEquipmentSection pageKey="generalSurgery" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
       <TestimonialsSection />

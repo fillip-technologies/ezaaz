@@ -4,6 +4,7 @@ import { assetUrl, siteApi } from '../../api'
 import defaultIntroVideo from '../../assets/intro-videos.mp4'
 import defaultHeroVideo from '../../assets/home/ejaz-home.mp4'
 import { DEFAULT_PAGE_BANNERS } from './pageBanners'
+import { SPECIALITY_EQUIPMENT_CONFIG, equipmentPresetImage } from './specialityEquipment'
 import { BUILT_IN_PROCEDURES, presetImage } from '../home/procedureCards'
 
 // Site settings managed in the admin panel: the welcome intro and home header videos
@@ -115,6 +116,43 @@ export function useProcedures() {
       subtitle: pick(card.subtitle),
       description: pick(card.description),
       href: card.href || '',
+    })),
+  }
+}
+
+// "Advanced Technology & Equipment We Use" section for a speciality page (`key` from
+// specialityEquipment.js) in the current language. Falls back from the page's own saved values
+// to the shared `default` machines (when the page uses shared equipment), then to built-in data.
+// null until the settings have loaded.
+export function useSpecialityEquipment(key) {
+  const settings = useSettings()
+  const { i18n } = useTranslation()
+  if (settings === undefined) return null
+
+  const isHindi = i18n.language === 'hi'
+  const pick = (field) => (isHindi && field?.hi) || field?.en || ''
+  const builtIn = SPECIALITY_EQUIPMENT_CONFIG[key] || SPECIALITY_EQUIPMENT_CONFIG.default
+  const savedPage = settings?.specialityEquipment?.[key]
+  const savedDefault = settings?.specialityEquipment?.default
+
+  const rawMachines = savedPage?.machines?.length
+    ? savedPage.machines
+    : !builtIn.ownBuiltInMachines && savedDefault?.machines?.length
+      ? savedDefault.machines
+      : builtIn.machines
+
+  return {
+    titlePrefix: pick(savedPage?.titlePrefix) || pick(builtIn.titlePrefix),
+    titleHighlight: pick(savedPage?.titleHighlight) || pick(builtIn.titleHighlight),
+    description: pick(savedPage?.description) || pick(builtIn.description),
+    machines: rawMachines.map((m, i) => ({
+      id: m.id || `${m.preset || 'machine'}-${i}`,
+      image: m.image ? assetUrl(m.image) : equipmentPresetImage(m.preset),
+      fallbackImage: equipmentPresetImage(m.preset),
+      tag: pick(m.tag),
+      name: pick(m.name),
+      description: pick(m.description),
+      specs: (m.specs || []).map(pick).filter(Boolean),
     })),
   }
 }

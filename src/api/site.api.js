@@ -1,6 +1,6 @@
 import { http } from './client'
 
-// Website: { introVideo, heroVideo, heroStats, pageBanners, specialityVideos, procedures } — '' / [] = use the built-in video / numbers / image bundled with the website
+// Website: { introVideo, heroVideo, heroStats, pageBanners, specialityVideos, specialityEquipment, procedures } — '' / [] = use the built-in content bundled with the website
 export const siteApi = {
   get: () => http.get('/site-settings', { auth: false }).then((res) => res.data),
 }
@@ -40,4 +40,14 @@ export const adminSiteApi = {
   },
   removeProcedureImage: (cardId) =>
     http.delete(`/admin/site-settings/procedures/cards/${cardId}/image`).then((res) => res.data),
+  // `key` = 'default' or a speciality page key from features/site/specialityEquipment.js
+  saveSpecialityEquipment: (key, equipment) =>
+    http.put(`/admin/site-settings/speciality-equipment/${key}`, equipment).then((res) => res.data),
+  uploadSpecialityEquipmentImage: (key, machineId, file) => {
+    const form = new FormData()
+    form.append('image', file)
+    return http.post(`/admin/site-settings/speciality-equipment/${key}/machines/${machineId}/image`, form).then((res) => res.data)
+  },
+  removeSpecialityEquipmentImage: (key, machineId) =>
+    http.delete(`/admin/site-settings/speciality-equipment/${key}/machines/${machineId}/image`).then((res) => res.data),
 }

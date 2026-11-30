@@ -68,15 +68,8 @@ export default function PlasticSurgeryView() {
         highlights={plasticHighlights}
       />
 
-      {/* Advanced Technology & Equipment We Use (Machines 1 to 4) */}
-      <SpecialtyEquipmentSection
-        titlePrefixEn="Modern Plastic Surgery Theatres &"
-        titleHighlightEn="Equipment We Use"
-        titlePrefixHi="आधुनिक प्लास्टिक सर्जरी थिएटर्स एवं"
-        titleHighlightHi="उपकरण"
-        descEn="At Ejaz Clinic, our dedicated cosmetic and reconstructive theaters are equipped with high-precision microsurgical microscopes, ultrasonic liposuction, specialized electrocautery, and advanced sterile monitoring suites."
-        descHi="एजाज क्लिनिक में, हमारे समर्पित कॉस्मेटिक और पुनर्निर्माण ऑपरेशन थिएटर उच्च-सटीक माइक्रोसर्जिकल माइक्रोस्कोप, अल्ट्रासोनिक लाइपोसुक्शन और उन्नत स्टेराइल मॉनिटरिंग सुइट्स से सुसज्जित हैं।"
-      />
+      {/* Advanced Technology & Equipment We Use */}
+      <SpecialtyEquipmentSection pageKey="plasticSurgery" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
       <TestimonialsSection />

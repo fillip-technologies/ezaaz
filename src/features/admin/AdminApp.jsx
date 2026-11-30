@@ -24,6 +24,7 @@ import SlotPlansView from './views/SlotPlansView'
 import SlotPlanFormView from './views/SlotPlanFormView'
 import SiteVideosView from './views/SiteVideosView'
 import SpecialityVideosView from './views/SpecialityVideosView'
+import SpecialityEquipmentView from './views/SpecialityEquipmentView'
 import HomeStatsView from './views/HomeStatsView'
 import ProceduresView from './views/ProceduresView'
 import PageBannersView from './views/PageBannersView'
@@ -58,6 +59,7 @@ const PRIVATE_VIEWS = {
   [ADMIN_PATHS.departments]: DepartmentsView,
   [ADMIN_PATHS.siteVideos]: SiteVideosView,
   [ADMIN_PATHS.specialityVideos]: SpecialityVideosView,
+  [ADMIN_PATHS.specialityEquipment]: SpecialityEquipmentView,
   [ADMIN_PATHS.homeStats]: HomeStatsView,
   [ADMIN_PATHS.procedures]: ProceduresView,
   [ADMIN_PATHS.pageBanners]: PageBannersView,

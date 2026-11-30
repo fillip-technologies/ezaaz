@@ -68,15 +68,8 @@ export default function AnaesthesiaView() {
         highlights={anaesthesiaHighlights}
       />
 
-      {/* Advanced Technology & Equipment We Use (Machines 1 to 4) */}
-      <SpecialtyEquipmentSection
-        titlePrefixEn="Advanced Anaesthesia Suites &"
-        titleHighlightEn="Equipment We Use"
-        titlePrefixHi="उन्नत एनेस्थीसिया सुइट्स एवं"
-        titleHighlightHi="उपकरण"
-        descEn="At Ejaz Clinic, anaesthesia operating suites and critical care units are powered by digital ventilator workstations, multi-gas analyzers, and real-time hemodynamic monitors."
-        descHi="एजाज क्लिनिक में, एनेस्थीसिया ऑपरेटिंग सुइट और क्रिटिकल केयर यूनिट डिजिटल वेंटिलेटर वर्कस्टेशन, मल्टी-गैस एनालाइज़र और रीयल-टाइम मॉनिटर द्वारा संचालित हैं।"
-      />
+      {/* Advanced Technology & Equipment We Use */}
+      <SpecialtyEquipmentSection pageKey="anaesthesia" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
       <TestimonialsSection />

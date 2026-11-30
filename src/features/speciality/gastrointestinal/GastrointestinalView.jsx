@@ -68,15 +68,8 @@ export default function GastrointestinalView() {
         highlights={gastroHighlights}
       />
 
-      {/* Advanced Technology & Equipment We Use (Machines 1 to 4) */}
-      <SpecialtyEquipmentSection
-        titlePrefixEn="Advanced GI Surgical &"
-        titleHighlightEn="Equipment We Use"
-        titlePrefixHi="उन्नत जीआई सर्जिकल एवं"
-        titleHighlightHi="उपकरण"
-        descEn="At Ejaz Clinic, gastrointestinal surgical theaters are supported by 4K laparoscopic endoscopy stacks, digital fluoroscopic units, and ultrasonic energy dissection systems."
-        descHi="एजाज क्लिनिक में, गैस्ट्रोइंटेस्टाइनल सर्जिकल थिएटर 4K लेप्रोस्कोपिक एंडोस्कोपी स्टैक, डिजिटल फ्लोरोस्कोपिक यूनिट और अल्ट्रासोनिक एनर्जी सिस्टम द्वारा संचालित हैं।"
-      />
+      {/* Advanced Technology & Equipment We Use */}
+      <SpecialtyEquipmentSection pageKey="gastrointestinal" />
 
       {/* Real Patient Recovery Stories & Testimonials */}
       <TestimonialsSection />
