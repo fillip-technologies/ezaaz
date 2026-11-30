@@ -14,7 +14,6 @@ export const adminSiteApi = {
     return http.post(`/admin/site-settings/videos/${key}`, form).then((res) => res.data)
   },
   resetVideo: (key) => http.delete(`/admin/site-settings/videos/${key}`).then((res) => res.data),
-  // [{ icon, value, label: { en, hi } }]; [] = back to the built-in numbers
   // `key` = a page key from features/site/pageBanners.js
   uploadPageBanner: (key, file) => {
     const form = new FormData()
@@ -22,5 +21,6 @@ export const adminSiteApi = {
     return http.post(`/admin/site-settings/banners/${key}`, form).then((res) => res.data)
   },
   resetPageBanner: (key) => http.delete(`/admin/site-settings/banners/${key}`).then((res) => res.data),
+  // [{ icon, value, label: { en, hi } }]; [] = back to the built-in numbers
   saveHeroStats: (heroStats) => http.put('/admin/site-settings/hero-stats', { heroStats }).then((res) => res.data),
 }
