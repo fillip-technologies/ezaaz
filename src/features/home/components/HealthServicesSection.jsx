@@ -8,7 +8,8 @@ import {
   HeartHandshake,
   ArrowRight
 } from 'lucide-react'
-import serviceBgImage from '../../../assets/home/service-bg-image.png'
+// Real Ejaz Hospital photo: robotic-assisted surgery team in the modular OT
+import serviceBgImage from '../../../assets/dumps-images/DSC00788.JPG'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -124,15 +125,21 @@ export default function HealthServicesSection() {
       ref={sectionRef}
       className="relative w-full overflow-hidden min-h-[400px] lg:min-h-[450px] flex items-center border-y border-teal-900/20 shadow-md scroll-mt-24"
     >
-      {/* Full width background image: service-bg-image.png */}
-      <div className="absolute inset-0 pointer-events-none select-none">
+      {/* Full width background image: real Ejaz Hospital OT photo */}
+      <div className="absolute inset-0 pointer-events-none select-none bg-[#013741]">
         <img
           src={serviceBgImage}
-          alt="Ejaz Hospital Advanced Care"
-          className="w-full h-full object-cover object-right lg:object-center"
+          alt="Ejaz Hospital surgical team performing robotic-assisted surgery"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-[70%_40%]"
         />
-        {/* Subtle mobile overlay to guarantee crystal clear readability when cards wrap */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#013741] via-[#013741]/90 to-transparent lg:hidden" />
+        {/* Brand teal tint so the real photo blends with the site palette */}
+        <div className="absolute inset-0 bg-[#013741]/35 mix-blend-multiply" />
+        {/* Mobile/tablet: strong overlay for readability when cards wrap over the photo */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#013741] via-[#013741]/90 to-[#013741]/70 lg:hidden" />
+        {/* Desktop: solid teal on the text side, fading out to reveal the surgical team on the right */}
+        <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-[#013741] from-30% via-[#013741]/85 via-55% to-transparent" />
       </div>
 
       {/* Banner Content Container */}
