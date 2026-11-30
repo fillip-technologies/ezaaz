@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Check } from 'lucide-react'
-import expertDoctorImg from '../../../../assets/radiology/expert-doctor.jpg'
+import expertDoctorImg from '../../../../assets/dumps-images/DSC00466.JPG'
 
 export default function RadiologyExpertSection() {
   const { i18n } = useTranslation()
@@ -34,7 +34,7 @@ export default function RadiologyExpertSection() {
           <div className="lg:col-span-6 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-slate-200/90 group bg-slate-900">
             <img
               src={expertDoctorImg}
-              alt={isHindi ? 'विशेषज्ञ रेडियोलॉजिस्ट परामर्श' : 'Expert Radiology Interpretation'}
+              alt={isHindi ? 'लाइव इमेजिंग मॉनिटर के मार्गदर्शन में एजाज क्लिनिक के विशेषज्ञ' : 'Ejaz Clinic specialists working with live imaging on a high-definition monitor'}
               className="w-full h-full max-h-[440px] object-cover object-top block group-hover:scale-[1.02] transition-transform duration-500"
               loading="lazy"
             />

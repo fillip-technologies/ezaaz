@@ -1,38 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { CheckCircle2 } from 'lucide-react'
 import EnquiryForm from '../../common/EnquiryForm'
+import SpecialityVideo from '../../common/SpecialityVideo'
 
 export default function UrologyAboutSection() {
   const { i18n } = useTranslation()
   const isHindi = i18n.language === 'hi'
 
-  // Key Clinical Highlights for Urology
-  const keyBenefits = [
-    {
-      title: isHindi ? 'उन्नत लेजर लिथोट्रिप्सी (RIRS/PCNL)' : 'Advanced Laser Lithotripsy (RIRS/PCNL)',
-      desc: isHindi
-        ? 'बिना बड़े चीरे के किडनी और मूत्र मार्ग के जटिल से जटिल पत्थरों को बारीक धूल बनाकर निकालने की आधुनिक लेजर तकनीक।'
-        : 'High-power Holmium laser stone dusting and suction evacuation through natural urinary tracts without cuts.'
-    },
-    {
-      title: isHindi ? 'प्रोस्टेट का आधुनिक लेजर एवं बाइपोलर उपचार' : 'BPH & Prostate Laser Management',
-      desc: isHindi
-        ? 'बढ़े हुए प्रोस्टेट (BPH) के लिए उन्नत बाइपोलर TURP और लेजर एन्यूक्लिएशन द्वारा त्वरित पेशाब प्रवाह बहाली।'
-        : 'Minimally invasive bipolar TURP and laser enucleation ensuring minimal bleeding and rapid normal urination.'
-    },
-    {
-      title: isHindi ? 'पुनर्निर्माण एवं लैप्रोस्कोपिक यूरोलॉजी' : 'Reconstructive & Laparoscopic Urology',
-      desc: isHindi
-        ? 'यूरेथ्रल स्ट्रिक्चर, हाइड्रोसील, वैरिकोसील और पेल्विक-यूरेटेरिक जंक्शन अवरोध के लिए सूक्ष्म सर्जिकल समाधान।'
-        : 'Keyhole corrective surgeries for PUJ obstruction (pyeloplasty), urethroplasty, and complex urinary tract repair.'
-    },
-    {
-      title: isHindi ? 'विशिष्ट यूरो-ऑन्कोलॉजी कैंसर देखभाल' : 'Dedicated Uro-Oncology Care',
-      desc: isHindi
-        ? 'किडनी, मूत्राशय (ब्लैडर), प्रोस्टेट और टेस्टिकुलर ट्यूमर के लिए प्रारंभिक निदान और सटीक सर्जिकल निष्कासन।'
-        : 'Comprehensive early detection, radical curative resections, and bladder-sparing oncological interventions.'
-    }
-  ]
 
   return (
     <section className="relative w-full bg-[#f8f9fc] py-16 sm:py-20 lg:py-24 border-b border-slate-200/80">
@@ -81,25 +54,8 @@ export default function UrologyAboutSection() {
               </p>
             </div>
 
-            {/* Clinical Highlights 2x2 Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-slate-200">
-              {keyBenefits.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl p-4.5 sm:p-5 border border-slate-200/80 shadow-xs hover:border-orange-500/30 hover:shadow-sm transition-all"
-                >
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                    <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-[13px] text-slate-500 leading-relaxed pl-7.5">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
+            {/* Clinical Highlights Video */}
+            <SpecialityVideo />
 
           </div>
 

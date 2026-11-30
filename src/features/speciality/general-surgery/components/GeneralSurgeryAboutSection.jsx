@@ -1,38 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { CheckCircle2 } from 'lucide-react'
 import EnquiryForm from '../../common/EnquiryForm'
+import SpecialityVideo from '../../common/SpecialityVideo'
 
 export default function GeneralSurgeryAboutSection() {
   const { i18n } = useTranslation()
   const isHindi = i18n.language === 'hi'
 
-  // Key Clinical Highlights
-  const keyBenefits = [
-    {
-      title: isHindi ? 'उन्नत मिनिमली इनवेसिव एवं ओपन सर्जरी' : 'Advanced Keyhole & Open Procedures',
-      desc: isHindi
-        ? 'पेट के रोगों, पित्त, अपेंडिक्स और आंतों के विकारों के लिए आधुनिक सुरक्षित सर्जिकल तकनीकें।'
-        : 'State-of-the-art operative solutions tailored for gastrointestinal, abdominal, and soft tissue pathologies.'
-    },
-    {
-      title: isHindi ? 'पेट के तीव्र रोगों का उपचार' : 'Acute Abdominal Conditions',
-      desc: isHindi
-        ? 'एक्यूट एब्डोमेन, अपेंडिसाइटिस और आंतों में रुकावट का समय पर सर्जिकल उपचार।'
-        : 'Timely surgical treatment for acute abdomen, appendicitis, and intestinal obstruction.'
-    },
-    {
-      title: isHindi ? 'उन्नत लेजर प्रोक्टोलॉजी समाधान' : 'Laser Daycare Proctology',
-      desc: isHindi
-        ? 'बवासीर (Piles), फिशर और फिस्टुला का दर्द-मुक्त लेजर तकनीक द्वारा उसी दिन डिस्चार्ज वाला उपचार।'
-        : 'Painless, stitch-free laser treatments for piles, fissure, and fistula with same-day return home.'
-    },
-    {
-      title: isHindi ? 'शून्य-संक्रमण मॉड्यूलर वातावरण' : 'Zero-Infection Modular OT Suites',
-      desc: isHindi
-        ? 'HEPA-फ़िल्टर युक्त लैमिनार एयर फ्लो थिएटर्स और कठोर स्टरलाइजेशन मानकों के साथ सुरक्षित देखभाल।'
-        : 'Ultra-clean laminar air flow surgical environments minimizing infection risks to negligible levels.'
-    }
-  ]
 
   return (
     <section className="relative w-full bg-[#f8f9fc] py-16 sm:py-20 lg:py-24 border-b border-slate-200/80">
@@ -81,25 +54,8 @@ export default function GeneralSurgeryAboutSection() {
               </p>
             </div>
 
-            {/* Clinical Highlights 2x2 Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-slate-200">
-              {keyBenefits.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl p-4.5 sm:p-5 border border-slate-200/80 shadow-xs hover:border-orange-500/30 hover:shadow-sm transition-all"
-                >
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                    <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-[13px] text-slate-500 leading-relaxed pl-7.5">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
+            {/* Clinical Highlights Video */}
+            <SpecialityVideo />
 
           </div>
 

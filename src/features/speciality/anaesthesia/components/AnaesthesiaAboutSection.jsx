@@ -1,38 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { CheckCircle2 } from 'lucide-react'
 import EnquiryForm from '../../common/EnquiryForm'
+import SpecialityVideo from '../../common/SpecialityVideo'
 
 export default function AnaesthesiaAboutSection() {
   const { i18n } = useTranslation()
   const isHindi = i18n.language === 'hi'
 
-  // Key Clinical Highlights
-  const keyBenefits = [
-    {
-      title: isHindi ? 'व्यापक पेरिऑपरेटिव सुरक्षा' : 'Comprehensive Perioperative Safety',
-      desc: isHindi
-        ? 'प्रत्येक सर्जरी से पहले संपूर्ण प्री-एनेस्थेटिक जांच (PAC) और व्यक्तिगत जोखिम मूल्यांकन।'
-        : 'Thorough Pre-Anesthetic Checkup (PAC) and tailored risk-stratification for all surgical candidates.'
-    },
-    {
-      title: isHindi ? 'उन्नत मल्टीपैरामीटर वाइटल मॉनिटरिंग' : 'Multiparameter Real-Time Monitoring',
-      desc: isHindi
-        ? 'हृदय गति, रक्तचाप, ऑक्सीजन, ईसीजी और एंड-टाइडल CO2 की निरंतर डिजिटल निगरानी।'
-        : 'Continuous hemodynamic monitoring safeguarding cerebral, cardiac, and pulmonary functions.'
-    },
-    {
-      title: isHindi ? 'अल्ट्रासाउंड-गाइडेड रीजनल नर्व ब्लॉक' : 'Ultrasound-Guided Nerve Blocks',
-      desc: isHindi
-        ? 'हाई-रिज़ॉल्यूशन सोनोग्राफी द्वारा नसों को सुरक्षित रखते हुए सटीक दर्द-मुक्त स्थानीय सुन्नता।'
-        : 'Sub-millimeter sonographic needle guidance for targeted, prolonged post-operative analgesia.'
-    },
-    {
-      title: isHindi ? '24/7 समर्पित क्रिटिकल केयर आईसीयू' : '24/7 Critical Care ICU',
-      desc: isHindi
-        ? 'गंभीर मरीजों के लिए समर्पित इंटेंसिविस्ट्स, वेंटिलेटर सपोर्ट और उन्नत हेमोडायनामिक सहायता।'
-        : 'Round-the-clock intensivist coverage, mechanical ventilation, and advanced hemodynamic support.'
-    }
-  ]
 
   return (
     <section className="relative w-full bg-[#f8f9fc] py-16 sm:py-20 lg:py-24 border-b border-slate-200/80">
@@ -81,25 +54,8 @@ export default function AnaesthesiaAboutSection() {
               </p>
             </div>
 
-            {/* Clinical Highlights 2x2 Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-slate-200">
-              {keyBenefits.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl p-4.5 sm:p-5 border border-slate-200/80 shadow-xs hover:border-orange-500/30 hover:shadow-sm transition-all"
-                >
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                    <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-[13px] text-slate-500 leading-relaxed pl-7.5">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
+            {/* Clinical Highlights Video */}
+            <SpecialityVideo />
 
           </div>
 

@@ -11,7 +11,7 @@ import {
   Building2,
   Quote
 } from 'lucide-react'
-import hospitalImg from '../../../assets/home/why-choose-ejaz.jpg'
+import hospitalImg from '../../../assets/dumps-images/DSC00786.JPG'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -194,7 +194,7 @@ export default function AboutUsSection() {
             <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 shadow-md group">
               <img
                 src={hospitalImg}
-                alt={isHindi ? 'एजाज क्लिनिक परिसर' : 'Ejaz Clinic Campus & Facility'}
+                alt={isHindi ? 'एजाज क्लिनिक का रोबोटिक ऑपरेशन थिएटर' : 'Ejaz Clinic surgical team in the robotic operation theatre'}
                 className="w-full h-[260px] sm:h-[320px] object-cover object-center group-hover:scale-105 transition-transform duration-500 block"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />

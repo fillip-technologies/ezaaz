@@ -11,7 +11,7 @@ import {
   Sparkles
 } from 'lucide-react'
 
-import ctScanImg from '../../../../assets/radiology/ct-scan.jpg'
+import ultrasoundImg from '../../../../assets/radiology/radiology.png'
 import xrayImg from '../../../../assets/radiology/x-ray.jpg'
 
 export default function RadiologyServicesSection() {
@@ -24,39 +24,40 @@ export default function RadiologyServicesSection() {
 
   const services = [
     {
-      id: 'ct-scan',
+      id: 'ultrasound',
       num: '01',
-      titleEn: 'CT Scan',
-      titleHi: 'सीटी स्कैन (CT Scan)',
-      fullTitleEn: 'Multi-Slice Computerized Tomography',
-      fullTitleHi: 'मल्टी-स्लाइस कम्प्यूटरीकृत टोमोग्राफी',
-      tagEn: 'Sub-Second Cross-Sectional Scan',
-      tagHi: 'अल्ट्रा-फास्ट क्रॉस-सेक्शनल स्कैन',
+      titleEn: 'Ultrasound',
+      titleHi: 'अल्ट्रासाउंड (Ultrasound)',
+      fullTitleEn: 'High-Resolution Ultrasound & Colour Doppler',
+      fullTitleHi: 'हाई-रेज़ोल्यूशन अल्ट्रासाउंड एवं कलर डॉप्लर',
+      tagEn: 'Real-Time Radiation-Free Imaging',
+      tagHi: 'रियल-टाइम विकिरण-मुक्त इमेजिंग',
       descEn:
-        'Detailed cross-sectional 3D anatomical imaging for rapid diagnosis, internal pathology assessment, and accurate surgical guidance.',
+        'Safe, painless, radiation-free real-time imaging of the abdomen, pelvis, pregnancy, and blood vessels for fast and accurate diagnosis.',
       descHi:
-        'त्वरित निदान, आंतरिक पैथोलॉजी और सटीक सर्जिकल मार्गदर्शन के लिए विस्तृत क्रॉस-अनुभागीय 3D इमेजिंग।',
-      image: ctScanImg,
+        'पेट, पेल्विस, गर्भावस्था और रक्त वाहिकाओं की सुरक्षित, दर्द-रहित और विकिरण-मुक्त रियल-टाइम जांच, त्वरित और सटीक निदान के लिए।',
+      image: ultrasoundImg,
+      imagePos: 'object-[32%_center]',
       specsEn: [
-        'High-Speed Multi-Slice Reconstruction',
-        'Smart ALARA Low-Radiation Protocol',
-        '3D Vascular & Skeletal Modeling',
-        'Pre-Operative Surgical Planning'
+        'Whole Abdomen & Pelvis Scans',
+        'Obstetric & Pregnancy Scans',
+        'Colour Doppler Vascular Studies',
+        'Ultrasound-Guided Procedures'
       ],
       specsHi: [
-        'हाई-स्पीड मल्टी-स्लाइस रीकंस्ट्रक्शन',
-        'स्मार्ट ALARA कम-विकिरण प्रोटोकॉल',
-        '3D संवहनी एवं अस्थि मॉडलिंग',
-        'ऑपरेशन पूर्व सर्जिकल प्लानिंग'
+        'संपूर्ण पेट एवं पेल्विस स्कैन',
+        'गर्भावस्था (ऑब्स्टेट्रिक) स्कैन',
+        'कलर डॉप्लर रक्त वाहिका जांच',
+        'अल्ट्रासाउंड-निर्देशित प्रक्रियाएं'
       ],
       metricsEn: [
-        { label: 'Slice Speed', val: '< 0.5 Seconds' },
-        { label: 'Dose', val: 'Ultra-Low Dose' },
+        { label: 'Radiation', val: 'Zero' },
+        { label: 'Imaging', val: 'Real-Time' },
         { label: 'Reporting', val: 'Same Day' }
       ],
       metricsHi: [
-        { label: 'स्लाइस गति', val: '< 0.5 सेकंड' },
-        { label: 'डोज़', val: 'अल्ट्रा-लो रेडिएशन' },
+        { label: 'विकिरण', val: 'शून्य' },
+        { label: 'इमेजिंग', val: 'रियल-टाइम' },
         { label: 'रिपोर्टिंग', val: 'उसी दिन' }
       ]
     },
@@ -74,6 +75,7 @@ export default function RadiologyServicesSection() {
       descHi:
         'त्वरित, न्यूनतम विकिरण और उच्च गुणवत्ता वाली डिजिटल रेडियोग्राफी जो हड्डियों और छाती का तत्काल स्पष्ट मूल्यांकन करती है।',
       image: xrayImg,
+      imagePos: 'object-center',
       specsEn: [
         'Direct Flat-Panel Digital Detectors',
         'Up to 75% Lower Radiation Exposure',
@@ -244,7 +246,7 @@ export default function RadiologyServicesSection() {
                 key={current.id}
                 src={current.image}
                 alt={isHindi ? current.titleHi : current.titleEn}
-                className="w-full h-full object-cover object-center animate-in fade-in zoom-in-95 duration-400 block"
+                className={`w-full h-full object-cover ${current.imagePos} animate-in fade-in zoom-in-95 duration-400 block`}
               />
 
               {/* Gradient Vignettes */}
@@ -347,7 +349,7 @@ export default function RadiologyServicesSection() {
                     <img
                       src={item.image}
                       alt={isHindi ? item.titleHi : item.titleEn}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 block"
+                      className={`w-full h-full object-cover ${item.imagePos} group-hover:scale-105 transition-transform duration-500 block`}
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent pointer-events-none" />

@@ -1,38 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { CheckCircle2 } from 'lucide-react'
 import EnquiryForm from '../../common/EnquiryForm'
+import SpecialityVideo from '../../common/SpecialityVideo'
 
 export default function RoboticAboutSection() {
   const { i18n } = useTranslation()
   const isHindi = i18n.language === 'hi'
 
-  // Key Clinical Highlights
-  const keyBenefits = [
-    {
-      title: isHindi ? 'सब-मिलीमीटर सर्जिकल सटीकता' : 'Sub-Millimeter Surgical Precision',
-      desc: isHindi
-        ? '360-डिग्री घूमने वाले माइक्रो-रिस्ट उपकरण जो मानव हाथ की तुलना में कहीं अधिक सूक्ष्मता से काम करते हैं।'
-        : 'Articulated EndoWrist micro-instruments offering 7 degrees of freedom and greater dexterity than the human hand.'
-    },
-    {
-      title: isHindi ? '3D हाई-डेफिनिशन ऑप्टिकल विज़न' : '3D High-Definition Visualization',
-      desc: isHindi
-        ? '10x से 15x आवर्धन के साथ संवेदनशील नसों और रक्त वाहिकाओं की स्पष्ट त्रि-आयामी गहराई।'
-        : '10x–15x true 3D stereoscopic magnification providing crystal-clear depth perception of delicate tissues and nerves.'
-    },
-    {
-      title: isHindi ? 'कंपन-मुक्त मोशन स्केलिंग' : 'Tremor Filtration & Motion Scaling',
-      desc: isHindi
-        ? 'सर्जन के हाथों के सूक्ष्म कंपनों को पूरी तरह समाप्त कर मिलीमीटर स्तर पर स्थिर और सुरक्षित चीरे।'
-        : 'Active high-frequency tremor suppression translating surgeon hand motions into ultra-precise microscopic gestures.'
-    },
-    {
-      title: isHindi ? 'न्यूनतम रक्तस्राव एवं त्वरित रिकवरी' : 'Minimal Blood Loss & Faster Discharge',
-      desc: isHindi
-        ? 'छोटे कीहोल चीरों के कारण न्यूनतम दर्द, नगण्य संक्रमण जोखिम और 24 से 48 घंटे में घर वापसी।'
-        : 'Significantly less tissue trauma, negligible blood loss, and minimal post-op pain enabling discharge in 24–48 hours.'
-    }
-  ]
 
   return (
     <section className="relative w-full bg-[#f8f9fc] py-16 sm:py-20 lg:py-24 border-b border-slate-200/80">
@@ -81,25 +54,8 @@ export default function RoboticAboutSection() {
               </p>
             </div>
 
-            {/* Clinical Highlights 2x2 Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-slate-200">
-              {keyBenefits.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl p-4.5 sm:p-5 border border-slate-200/80 shadow-xs hover:border-orange-500/30 hover:shadow-sm transition-all"
-                >
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                    <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-[13px] text-slate-500 leading-relaxed pl-7.5">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
+            {/* Clinical Highlights Video */}
+            <SpecialityVideo />
 
           </div>
 
