@@ -24,6 +24,8 @@ function loadSettings() {
 }
 
 export const DEFAULT_VIDEOS = { intro: defaultIntroVideo, hero: defaultHeroVideo }
+// Built-in video of the speciality pages (the same clip as the home header)
+export const DEFAULT_SPECIALITY_VIDEO = defaultHeroVideo
 
 // If the API is slow, show the built-in content rather than leave the page waiting
 const SETTINGS_TIMEOUT_MS = 3000
@@ -54,6 +56,15 @@ export function useSiteVideo(key) {
   if (settings === undefined) return ''
   const uploaded = settings?.[`${key}Video`]
   return uploaded ? assetUrl(uploaded) : DEFAULT_VIDEOS[key]
+}
+
+// Video for speciality page `key` (see specialityVideos.js): its own upload, else the admin's default
+// speciality video, else the built-in home header video. '' until the settings have loaded.
+export function useSpecialityVideo(key) {
+  const settings = useSettings()
+  if (settings === undefined) return ''
+  const uploaded = settings?.specialityVideos?.[key] || settings?.specialityVideos?.default
+  return uploaded ? assetUrl(uploaded) : DEFAULT_SPECIALITY_VIDEO
 }
 
 // Top banner image URL of page `key` (see pageBanners.js): the uploaded one, else the built-in image.

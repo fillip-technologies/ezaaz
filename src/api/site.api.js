@@ -1,6 +1,6 @@
 import { http } from './client'
 
-// Website: { introVideo, heroVideo, heroStats, pageBanners, procedures } — '' / [] = use the built-in video / numbers / image bundled with the website
+// Website: { introVideo, heroVideo, heroStats, pageBanners, specialityVideos, procedures } — '' / [] = use the built-in video / numbers / image bundled with the website
 export const siteApi = {
   get: () => http.get('/site-settings', { auth: false }).then((res) => res.data),
 }
@@ -22,6 +22,13 @@ export const adminSiteApi = {
   },
   resetPageBanner: (key) => http.delete(`/admin/site-settings/banners/${key}`).then((res) => res.data),
   // [{ icon, value, label: { en, hi } }]; [] = back to the built-in numbers
+  // `key` = 'default' or a speciality page key from features/site/specialityVideos.js
+  uploadSpecialityVideo: (key, file) => {
+    const form = new FormData()
+    form.append('video', file)
+    return http.post(`/admin/site-settings/speciality-videos/${key}`, form).then((res) => res.data)
+  },
+  resetSpecialityVideo: (key) => http.delete(`/admin/site-settings/speciality-videos/${key}`).then((res) => res.data),
   saveHeroStats: (heroStats) => http.put('/admin/site-settings/hero-stats', { heroStats }).then((res) => res.data),
   // { title: { en, hi }, subtitle: { en, hi }, cards: [{ _id?, preset, title, subtitle, description, href }] };
   // no cards = back to the built-in section. Card images are set separately, after the card is saved.

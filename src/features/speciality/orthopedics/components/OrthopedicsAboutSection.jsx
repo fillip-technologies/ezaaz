@@ -55,7 +55,7 @@ export default function OrthopedicsAboutSection() {
             </div>
 
             {/* Clinical Highlights Video */}
-            <SpecialityVideo />
+            <SpecialityVideo pageKey="orthopaedics" />
 
           </div>
 

@@ -55,7 +55,7 @@ export default function AnaesthesiaAboutSection() {
             </div>
 
             {/* Clinical Highlights Video */}
-            <SpecialityVideo />
+            <SpecialityVideo pageKey="anaesthesia" />
 
           </div>
 

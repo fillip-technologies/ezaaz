@@ -55,7 +55,7 @@ export default function GeneralInternalAboutSection() {
             </div>
 
             {/* Clinical Highlights Video */}
-            <SpecialityVideo />
+            <SpecialityVideo pageKey="generalInternal" />
 
           </div>
 

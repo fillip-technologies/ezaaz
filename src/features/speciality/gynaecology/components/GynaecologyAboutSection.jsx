@@ -55,7 +55,7 @@ export default function GynaecologyAboutSection() {
             </div>
 
             {/* Clinical Highlights Video */}
-            <SpecialityVideo />
+            <SpecialityVideo pageKey="gynaecology" />
 
           </div>
 

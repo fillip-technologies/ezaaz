@@ -55,7 +55,7 @@ export default function PhysiotherapyAboutSection() {
             </div>
 
             {/* Clinical Highlights Video */}
-            <SpecialityVideo />
+            <SpecialityVideo pageKey="physiotherapy" />
 
           </div>
 

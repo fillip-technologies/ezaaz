@@ -23,6 +23,7 @@ export const ADMIN_PATHS = {
   slotPlans: '/master/settings/slot-plans',
   newSlotPlan: '/master/settings/slot-plans/new',
   siteVideos: '/master/settings/videos',
+  specialityVideos: '/master/settings/speciality-videos',
   homeStats: '/master/settings/home-stats',
   procedures: '/master/settings/procedures',
   pageBanners: '/master/settings/page-banners',

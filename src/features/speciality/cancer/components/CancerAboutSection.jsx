@@ -55,7 +55,7 @@ export default function CancerAboutSection() {
             </div>
 
             {/* Clinical Highlights Video */}
-            <SpecialityVideo />
+            <SpecialityVideo pageKey="cancer" />
 
           </div>
 

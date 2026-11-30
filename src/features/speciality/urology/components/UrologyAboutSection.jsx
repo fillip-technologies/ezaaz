@@ -55,7 +55,7 @@ export default function UrologyAboutSection() {
             </div>
 
             {/* Clinical Highlights Video */}
-            <SpecialityVideo />
+            <SpecialityVideo pageKey="urology" />
 
           </div>
 

@@ -55,7 +55,7 @@ export default function RoboticAboutSection() {
             </div>
 
             {/* Clinical Highlights Video */}
-            <SpecialityVideo />
+            <SpecialityVideo pageKey="roboticSurgery" />
 
           </div>
 

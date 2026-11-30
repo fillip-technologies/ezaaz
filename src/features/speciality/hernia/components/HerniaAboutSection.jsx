@@ -55,7 +55,7 @@ export default function HerniaAboutSection() {
             </div>
 
             {/* Clinical Highlights Video */}
-            <SpecialityVideo />
+            <SpecialityVideo pageKey="hernia" />
 
           </div>
 

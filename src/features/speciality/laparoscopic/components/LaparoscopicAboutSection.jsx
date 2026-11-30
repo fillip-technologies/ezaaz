@@ -58,7 +58,7 @@ export default function LaparoscopicAboutSection() {
             </div>
 
             {/* Clinical Highlights Video */}
-            <SpecialityVideo />
+            <SpecialityVideo pageKey="laparoscopic" />
 
 
           </div>

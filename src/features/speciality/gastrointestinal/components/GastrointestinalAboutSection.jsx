@@ -55,7 +55,7 @@ export default function GastrointestinalAboutSection() {
             </div>
 
             {/* Clinical Highlights Video */}
-            <SpecialityVideo />
+            <SpecialityVideo pageKey="gastrointestinal" />
 
           </div>
 
