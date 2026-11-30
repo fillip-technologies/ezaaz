@@ -4,10 +4,12 @@ import { assetUrl, siteApi } from '../../api'
 import defaultIntroVideo from '../../assets/intro-videos.mp4'
 import defaultHeroVideo from '../../assets/home/ejaz-home.mp4'
 import { DEFAULT_PAGE_BANNERS } from './pageBanners'
+import { BUILT_IN_PROCEDURES, presetImage } from '../home/procedureCards'
 
 // Site settings managed in the admin panel: the welcome intro and home header videos
-// (/master/settings/videos), the home header stats (/master/settings/home-stats) and the
-// inner pages' top banners (/master/settings/page-banners).
+// (/master/settings/videos), the home header stats (/master/settings/home-stats), the home
+// "Advanced Surgical Procedures" section (/master/settings/procedures) and the inner pages' top
+// banners (/master/settings/page-banners).
 // Fetched once per page load and shared by every component below.
 let settingsPromise = null
 
@@ -77,4 +79,31 @@ export function useHeroStats() {
   }
   const builtIn = t('hero.stats', { returnObjects: true })
   return (Array.isArray(builtIn) ? builtIn : []).map((s) => ({ icon: s.id, value: s.value, label: s.label }))
+}
+
+// Home page "Advanced Surgical Procedures" section in the current language:
+// { title, subtitle, cards: [{ id, image, title, subtitle, description, href }] }. Heading and cards each
+// fall back to the built-in content while the admin hasn't saved their own. null until loaded.
+export function useProcedures() {
+  const settings = useSettings()
+  const { t, i18n } = useTranslation('home')
+  if (settings === undefined) return null
+
+  const isHindi = i18n.language === 'hi'
+  const pick = (field) => (isHindi && field?.hi) || field?.en || ''
+  const saved = settings?.procedures
+  const cards = saved?.cards?.length ? saved.cards : BUILT_IN_PROCEDURES
+
+  return {
+    title: pick(saved?.title) || t('whyChoose.title'),
+    subtitle: pick(saved?.subtitle) || t('whyChoose.subtitle'),
+    cards: cards.map((card, i) => ({
+      id: card.id || card.preset || String(i),
+      image: card.image ? assetUrl(card.image) : presetImage(card.preset),
+      title: pick(card.title),
+      subtitle: pick(card.subtitle),
+      description: pick(card.description),
+      href: card.href || '',
+    })),
+  }
 }

@@ -4,73 +4,9 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 
-// Images from assets/home/top-prcodecures
-import laparoscopicSurgeryImg from '../../../assets/DSC00771.JPG'
-import roboticSurgeryImg from '../../../assets/robotic-surgery.JPG'
-import generalSurgeryImg from '../../../assets/home/top-prcodecures/general-surgery.jpg'
-import orthopedicSurgeryImg from '../../../assets/Orthopaedic-images/DSC00038.JPG'
-import gynaecologyImg from '../../../assets/speciality/gyanelogy-hero.png'
+import { useProcedures } from '../../site/useSiteSettings'
 
 gsap.registerPlugin(ScrollTrigger)
-
-// 5 Featured Advanced Surgical Procedures matching layout
-const WHY_CHOOSE_CARDS = [
-  {
-    id: 'laparoscopic',
-    image: laparoscopicSurgeryImg,
-    titleEn: 'Laparoscopic Surgery',
-    titleHi: 'लैप्रोस्कोपिक सर्जरी',
-    subtitleEn: 'Minimally Invasive Precision Procedures',
-    subtitleHi: 'न्यूनतम चीरा एवं त्वरित रिकवरी',
-    descriptionEn: 'Advanced keyhole surgeries with HD camera guidance, minimal blood loss, minimal scarring, and rapid recovery.',
-    descriptionHi: 'एचडी कैमरा तकनीक एवं न्यूनतम चीरे द्वारा सटीक सर्जरी, जिससे कम दर्द और अतिशीघ्र अस्पताल से छुट्टी मिलती है।',
-    href: '/speciality/laparoscopic'
-  },
-  {
-    id: 'robotic',
-    image: roboticSurgeryImg,
-    titleEn: 'Robotic Surgery',
-    titleHi: 'रोबोटिक सर्जरी',
-    subtitleEn: 'Next-Gen Surgical Robotics & Accuracy',
-    subtitleHi: 'अत्याधुनिक रोबोटिक तकनीक एवं सटीकता',
-    descriptionEn: 'Sub-millimeter surgical precision with 3D high-magnification visualization for complex, delicate interventions.',
-    descriptionHi: 'जटिल और संवेदनशील ऑपरेशनों में 3D विज़ुअलाइज़ेशन और मिलीमीटर स्तर के नियंत्रण के साथ रोबोटिक सटीकता।',
-    href: '/speciality/robotic-surgery'
-  },
-  {
-    id: 'general-surgery',
-    image: generalSurgeryImg,
-    titleEn: 'General Surgery',
-    titleHi: 'जनरल सर्जरी',
-    subtitleEn: 'Comprehensive Operative Care',
-    subtitleHi: 'व्यापक एवं सुरक्षित ऑपरेशनल देखभाल',
-    descriptionEn: 'Expert operative management for hernia, gallstones, appendicitis, and acute abdominal conditions.',
-    descriptionHi: 'हर्निया, पित्त की थैली की पथरी, अपेंडिक्स और पेट की गंभीर बीमारियों का अनुभवी सर्जनों द्वारा सुरक्षित उपचार।',
-    href: '/speciality/general-surgery'
-  },
-  {
-    id: 'orthopedic',
-    image: orthopedicSurgeryImg,
-    titleEn: 'Orthopedic Surgery',
-    titleHi: 'ऑर्थोपेडिक सर्जरी',
-    subtitleEn: 'Joint Replacement & Bone Reconstruction',
-    subtitleHi: 'जोड़ प्रत्यारोपण एवं अस्थि पुनर्निर्माण',
-    descriptionEn: 'Advanced knee and hip replacements, arthroscopic sports injury treatments, and complex fracture repairs.',
-    descriptionHi: 'घुटना एवं कूल्हा प्रत्यारोपण, आर्थ्रोस्कोपिक लिगामेंट सर्जरी और जटिल हड्डी फ्रैक्चर का अत्याधुनिक पुनर्निर्माण।',
-    href: '/speciality/orthopaedics'
-  },
-  {
-    id: 'gynaecology',
-    image: gynaecologyImg,
-    titleEn: 'Gynaecology',
-    titleHi: 'स्त्री रोग',
-    subtitleEn: "Women's Health & Gynaecological Surgery",
-    subtitleHi: 'महिला स्वास्थ्य एवं स्त्री रोग सर्जरी',
-    descriptionEn: 'Expert care for fibroids, ovarian cysts, hysterectomy, high-risk pregnancy, and laparoscopic gynaecological procedures.',
-    descriptionHi: 'फाइब्रॉइड, ओवेरियन सिस्ट, हिस्टेरेक्टॉमी, उच्च जोखिम गर्भावस्था और लैप्रोस्कोपिक स्त्री रोग सर्जरी का विशेषज्ञ उपचार।',
-    href: '/speciality/gynaecology'
-  }
-]
 
 // Vector Icons for bottom Trust Metrics
 function DoctorCardIcon({ className = "w-16 h-16 text-[#003a70]" }) {
@@ -185,9 +121,11 @@ const TRUST_CARDS = [
 ]
 
 export default function WhyChooseSection() {
-  const { t, i18n } = useTranslation('home')
-  const isHindi = i18n?.language === 'hi'
+  const { t } = useTranslation('home')
   const sectionRef = useRef(null)
+  // Heading and cards managed in the admin panel (Settings → Home procedures); built-in content otherwise
+  const procedures = useProcedures()
+  const cards = procedures?.cards || []
 
   // GSAP Smooth Scroll Entrance Animation
   useGSAP(() => {
@@ -222,7 +160,7 @@ export default function WhyChooseSection() {
       '-=0.2'
     )
     */
-  }, { scope: sectionRef })
+  }, { scope: sectionRef, dependencies: [cards.length] })
 
   const handleCardClick = (e, href) => {
     if (!href) return
@@ -261,34 +199,37 @@ export default function WhyChooseSection() {
           {/* Cell 1 (Row 1, Col 1): Header / Narrative / CTA Pill Button */}
           <div className="why-intro-card flex flex-col justify-center items-start pr-0 md:pr-4 lg:pr-6 text-left py-2">
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-slate-900 tracking-tight leading-[1.18]">
-              {t('whyChoose.title') || 'Advanced Surgical Procedures'}
+              {procedures?.title || t('whyChoose.title')}
             </h2>
 
             <p className="mt-4 sm:mt-5 text-slate-600 text-sm sm:text-[15px] leading-relaxed max-w-sm font-normal">
-              {t('whyChoose.subtitle') ||
-                'Explore modern surgical techniques performed by our expert medical team, combining precision, advanced technology, and patient-focused care.'}
+              {procedures?.subtitle || t('whyChoose.subtitle')}
             </p>
           </div>
 
           {/* Cells 2 to 6: 5 Image Cards with Bottom Dark Gradient, Title >, Subtitle, and Smooth Hover Paragraph */}
-          {WHY_CHOOSE_CARDS.map((card) => {
-            const title = isHindi ? card.titleHi : card.titleEn
-            const subtitle = isHindi ? card.subtitleHi : card.subtitleEn
-            const description = isHindi ? card.descriptionHi : card.descriptionEn
+          {cards.map((card) => {
+            const { title, subtitle, description } = card
 
             return (
               <a
                 key={card.id}
-                href={card.href}
+                href={card.href || undefined}
+                {...(/^https?:\/\//i.test(card.href) && { target: '_blank', rel: 'noopener noreferrer' })}
                 onClick={(e) => handleCardClick(e, card.href)}
                 className="why-image-card group relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[4/3] lg:aspect-[16/11] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 block text-left cursor-pointer"
               >
                 {/* Background Hospital Image */}
-                <img
-                  src={card.image}
-                  alt={title}
-                  className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-500 ease-out"
-                />
+                {card.image ? (
+                  <img
+                    src={card.image}
+                    alt={title}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-500 ease-out"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-[#003a70] to-[#00284d]" aria-hidden="true" />
+                )}
 
                 {/* Bottom Contrast Dark Gradient Overlay - Deepens smoothly on hover */}
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-transparent group-hover:from-slate-950/98 group-hover:via-slate-950/65 pointer-events-none transition-all duration-300" />
@@ -300,18 +241,20 @@ export default function WhyChooseSection() {
                     <span className="font-sans text-base transition-transform duration-200 group-hover:translate-x-1.5 text-orange-400">›</span>
                   </h3>
                   
-                  <p className="mt-1 text-white/90 text-xs sm:text-sm font-medium leading-snug drop-shadow-xs">
-                    {subtitle}
-                  </p>
+                  {subtitle && (
+                    <p className="mt-1 text-white/90 text-xs sm:text-sm font-medium leading-snug drop-shadow-xs">
+                      {subtitle}
+                    </p>
+                  )}
 
                   {/* Smooth Hover Description Paragraph */}
-                  <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-350 ease-out">
+                  {description && <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-350 ease-out">
                     <div className="overflow-hidden">
                       <p className="mt-2 pt-2 border-t border-white/20 text-xs sm:text-[13px] text-slate-200/95 font-normal leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">
                         {description}
                       </p>
                     </div>
-                  </div>
+                  </div>}
                 </div>
               </a>
             )

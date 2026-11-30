@@ -1,4 +1,4 @@
-import { BarChart3, Building2, CalendarClock, CalendarOff, ChevronRight, Clapperboard, Image as ImageIcon } from 'lucide-react'
+import { BarChart3, Building2, LayoutGrid, CalendarClock, CalendarOff, ChevronRight, Clapperboard, Image as ImageIcon } from 'lucide-react'
 import AdminLayout from '../components/AdminLayout'
 import { Link } from '../components/ui'
 import { ADMIN_PATHS } from '../navigation'
@@ -16,6 +16,12 @@ const SETTINGS = [
     icon: BarChart3,
     title: 'Home page stats',
     description: 'The numbers in the home page header, e.g. "15,000+ Total Successful Operations"',
+  },
+  {
+    to: ADMIN_PATHS.procedures,
+    icon: LayoutGrid,
+    title: 'Home procedures',
+    description: 'The "Advanced Surgical Procedures" cards on the home page: images, text and links',
   },
   {
     to: ADMIN_PATHS.pageBanners,
