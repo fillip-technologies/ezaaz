@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, Plus, RotateCcw, Trash2 } from 'lucide-react'
+import { ArrowLeft, RotateCcw } from 'lucide-react'
 import { adminDoctorsApi, adminSlotPlansApi } from '../../../api'
 import placeholderPhoto from '../../../assets/doctor-placeholder.svg'
 import AdminLayout from '../components/AdminLayout'
 import { Alert, Button, Field, Link, Spinner, Switch } from '../components/ui'
 import { ImagePicker, LocalizedField, LocalizedListEditor, Section } from '../components/formParts'
 import ScheduleEditor from '../components/ScheduleEditor'
+import { FieldGrid, RecordListEditor } from '../components/RecordListEditor'
+import { emptyRecord, recordToForm, recordToPayload } from '../components/recordForm'
+import { PROFILE_LISTS, PROFILE_RECORDS } from '../doctorProfileFields'
 import { EMPTY_SCHEDULE, describeSchedule, sameSchedule, scheduleToForm, scheduleToPayload, validateSchedule } from '../scheduleOptions'
 import { CATEGORY_OPTIONS, GENDER_OPTIONS } from '../doctorOptions'
 import { ADMIN_PATHS, navigate, setFlash } from '../navigation'
@@ -34,7 +37,10 @@ const EMPTY_FORM = {
   bio: emptyLocalized(),
   about: emptyLocalized(),
   specializations: [],
-  education: [],
+  aliasSlugs: '',
+  // Profile page sections (see doctorProfileFields.js)
+  ...Object.fromEntries(Object.keys(PROFILE_LISTS).map((key) => [key, []])),
+  ...Object.fromEntries(Object.entries(PROFILE_RECORDS).map(([key, fields]) => [key, emptyRecord(fields)])),
   schedule: EMPTY_SCHEDULE,
   schedulePlan: '',
   isActive: true,
@@ -58,7 +64,11 @@ function toForm(doctor) {
     experienceYears: doctor.experienceYears ? String(doctor.experienceYears) : '',
     languages: doctor.languages || '',
     specializations: (doctor.specializations || []).map((s) => ({ en: s.en || '', hi: s.hi || '' })),
-    education: (doctor.education || []).map((e) => ({ degree: e.degree || '', institution: e.institution || '' })),
+    aliasSlugs: (doctor.aliasSlugs || []).join(', '),
+    ...Object.fromEntries(
+      Object.entries(PROFILE_LISTS).map(([key, { fields }]) => [key, (doctor[key] || []).map((row) => recordToForm(fields, row))]),
+    ),
+    ...Object.fromEntries(Object.entries(PROFILE_RECORDS).map(([key, fields]) => [key, recordToForm(fields, doctor[key])])),
     schedule: scheduleToForm(doctor.schedule),
     schedulePlan: doctor.schedulePlan || '',
     isActive: doctor.isActive,
@@ -79,13 +89,18 @@ function toPayload(form) {
     languages: form.languages.trim(),
     isActive: form.isActive,
     specializations: form.specializations.map(trimLocalized).filter((s) => s.en),
-    education: form.education
-      .map((e) => ({ degree: e.degree.trim(), institution: e.institution.trim() }))
-      .filter((e) => e.degree),
+    aliasSlugs: form.aliasSlugs.split(/[\s,]+/).map((s) => slugify(s)).filter(Boolean),
     schedule: scheduleToPayload(form.schedule),
     schedulePlan: form.schedulePlan || null,
   }
   for (const key of LOCALIZED) payload[key] = trimLocalized(form[key])
+  // Rows whose required fields are empty are dropped; single records are always sent (blank = hidden)
+  for (const [key, { fields }] of Object.entries(PROFILE_LISTS)) {
+    payload[key] = form[key].map((row) => recordToPayload(fields, row)).filter(Boolean)
+  }
+  for (const [key, fields] of Object.entries(PROFILE_RECORDS)) {
+    payload[key] = recordToPayload(fields, form[key]) || emptyRecord(fields)
+  }
   if (form.order !== '') payload.order = Number(form.order)
   if (!payload.slug) delete payload.slug
   return payload
@@ -102,6 +117,11 @@ function validate(form) {
   if (form.experienceYears !== '' && (!Number.isFinite(years) || years < 0 || years > 80)) {
     errors.experienceYears = 'Enter a number between 0 and 80'
   }
+  const email = form.contact.email.trim()
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors['contact.email'] = 'Enter a valid email address'
+  form.publications.forEach((p, i) => {
+    if (p.url.trim() && !/^https?:\/\/\S+$/i.test(p.url.trim())) errors[`publications.${i}.url`] = 'Use a full link starting with http:// or https://'
+  })
   return { ...errors, ...validateSchedule(form.schedule) }
 }
 
@@ -182,10 +202,22 @@ export default function DoctorFormView({ path, id }) {
     clearError(`${key}.${lang}`)
   }
 
-  const updateRow = (key, index, field, value) =>
-    setForm((f) => ({ ...f, [key]: f[key].map((row, i) => (i === index ? { ...row, [field]: value } : row)) }))
-  const addRow = (key, row) => setForm((f) => ({ ...f, [key]: [...f[key], row] }))
-  const removeRow = (key, index) => setForm((f) => ({ ...f, [key]: f[key].filter((_, i) => i !== index) }))
+  // Props for a profile list editor bound to form[key]
+  const listProps = (key) => ({
+    fields: PROFILE_LISTS[key].fields,
+    max: PROFILE_LISTS[key].max,
+    items: form[key],
+    onChange: (items) => setValue(key, items),
+    errors,
+    errorKey: key,
+  })
+  const recordProps = (key) => ({
+    fields: PROFILE_RECORDS[key],
+    value: form[key],
+    onChange: (value) => setValue(key, value),
+    errors,
+    errorPrefix: key,
+  })
 
   const onSubmit = async (e) => {
     e.preventDefault()
@@ -291,6 +323,14 @@ export default function DoctorFormView({ path, id }) {
               />
               <Field label="Registration number" value={form.regNo} onChange={(e) => setValue('regNo', e.target.value)} placeholder="BMC-12345" />
             </div>
+            <Field
+              label="Old profile URLs"
+              value={form.aliasSlugs}
+              onChange={(e) => setValue('aliasSlugs', e.target.value.toLowerCase())}
+              error={errors.aliasSlugs}
+              placeholder="dr-shivani, shivani"
+              hint="Optional. Comma-separated; links like /doctor-profile?id=dr-shivani keep opening this doctor."
+            />
             <div className="grid gap-4 sm:grid-cols-3">
               <Field as="select" label="Gender" value={form.gender} onChange={(e) => setValue('gender', e.target.value)}>
                 {GENDER_OPTIONS.map((o) => (
@@ -467,34 +507,83 @@ export default function DoctorFormView({ path, id }) {
             />
           </Section>
 
+          <Section
+            title="Profile badges"
+            description="Coloured highlight pills under the doctor's name on the profile page, e.g. “Mayo Clinic Trained”. Leave empty for none."
+          >
+            <RecordListEditor
+              {...listProps('highlights')}
+              itemLabel="Badge"
+              addLabel="Add badge"
+              emptyText="No badges added yet."
+              summary={(r) => r.label}
+            />
+          </Section>
+
+          <Section title="Current appointment" description="Highlighted banner above the About section. Leave the role empty to hide it.">
+            <FieldGrid {...recordProps('currentPosition')} />
+          </Section>
+
+          <Section title="Clinical experience" description="Previous and current hospital posts, newest first.">
+            <RecordListEditor
+              {...listProps('experienceList')}
+              itemLabel="Position"
+              addLabel="Add position"
+              emptyText="No positions added yet. The section is hidden on the website while empty."
+              summary={(r) => [r.role, r.period].filter(Boolean).join(' · ')}
+            />
+          </Section>
+
           <Section title="Education & fellowships">
-            {form.education.length === 0 && <p className="text-sm text-slate-500">No qualifications added yet.</p>}
-            {form.education.map((row, index) => (
-              <div key={index} className="flex items-start gap-2">
-                <div className="grid flex-1 gap-2 sm:grid-cols-2">
-                  <input
-                    aria-label={`Qualification ${index + 1}`}
-                    value={row.degree}
-                    onChange={(e) => updateRow('education', index, 'degree', e.target.value)}
-                    placeholder="Degree or fellowship, e.g. MS (General Surgery)"
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#0091da] focus:outline-none focus:ring-2 focus:ring-[#0091da]/40"
-                  />
-                  <input
-                    aria-label={`Institution ${index + 1}`}
-                    value={row.institution}
-                    onChange={(e) => updateRow('education', index, 'institution', e.target.value)}
-                    placeholder="Institution"
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#0091da] focus:outline-none focus:ring-2 focus:ring-[#0091da]/40"
-                  />
-                </div>
-                <Button variant="dangerGhost" size="icon" onClick={() => removeRow('education', index)} aria-label={`Remove qualification ${index + 1}`}>
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </div>
-            ))}
-            <Button variant="secondary" size="sm" onClick={() => addRow('education', { degree: '', institution: '' })}>
-              <Plus className="h-4 w-4" aria-hidden="true" /> Add qualification
-            </Button>
+            <RecordListEditor
+              {...listProps('education')}
+              itemLabel="Qualification"
+              addLabel="Add qualification"
+              emptyText="No qualifications added yet."
+              summary={(r) => [r.degree, r.period].filter(Boolean).join(' · ')}
+            />
+          </Section>
+
+          <Section title="Licences & accreditations" description="Medical council registration, board certifications, licensing exams.">
+            <RecordListEditor
+              {...listProps('licensure')}
+              itemLabel="Licence"
+              addLabel="Add licence"
+              emptyText="No licences added yet. The section is hidden on the website while empty."
+              summary={(r) => r.name}
+            />
+          </Section>
+
+          <Section title="Awards & honours">
+            <RecordListEditor
+              {...listProps('awards')}
+              itemLabel="Award"
+              addLabel="Add award"
+              emptyText="No awards added yet. The section is hidden on the website while empty."
+              summary={(r) => r.title}
+            />
+          </Section>
+
+          <Section title="Publications" description="The first 6 are shown, with a “View all” button for the rest.">
+            <RecordListEditor
+              {...listProps('publications')}
+              itemLabel="Publication"
+              addLabel="Add publication"
+              emptyText="No publications added yet. The section is hidden on the website while empty."
+              summary={(r) => [r.journal, r.year].filter(Boolean).join(' · ') || r.title}
+            />
+          </Section>
+
+          <Section title="Contact" description="Shown in the OPD desk card beside the profile. Empty phone = the hospital helpline.">
+            <FieldGrid {...recordProps('contact')} />
+          </Section>
+
+          <Section title="Sidebar callout" description="The dark card in the profile sidebar. Leave empty to show the standard hospital helpline text.">
+            <FieldGrid {...recordProps('emergency')} />
+          </Section>
+
+          <Section title="Section headings" description="Optional. Replace the default heading of a profile section for this doctor.">
+            <FieldGrid {...recordProps('sectionTitles')} />
           </Section>
 
           <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur lg:left-64">

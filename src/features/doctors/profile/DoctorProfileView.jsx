@@ -10,21 +10,26 @@ import {
   GraduationCap,
   Award,
   ChevronLeft,
-  Sparkles,
   Check,
-  Calendar,
   Loader2,
   Trophy,
   ShieldCheck,
   BookOpen,
   Briefcase,
   Mail,
-  FileText,
   ChevronDown,
   MessageCircle
 } from 'lucide-react'
 import { pageMessage, whatsappLink } from '../../../components/layout/whatsappLink'
-import { useDoctors, toDoctorProfile, checkIsShahzad, checkIsShivani, checkIsSalik, checkIsSamanWasi } from '../useDoctors'
+import { useDoctors, toDoctorProfile, findDoctorBySlug } from '../useDoctors'
+import { PROFILE_SECTIONS, highlightColor, highlightIcon } from '../profileOptions'
+
+// Hospital helpline, used when a doctor has no direct phone number
+const HELPLINE = '+91 6203 770 070'
+const telHref = (phone) => `tel:${String(phone).replace(/[^\d+]/g, '')}`
+
+// Text in the current language: `obj[key + 'Hi']` in Hindi when filled, else `obj[key]`
+const tr = (obj, key, isHindi) => (isHindi && obj?.[`${key}Hi`]) || obj?.[key] || ''
 
 // Doctor slug from ?id=... (or /doctor-profile/<slug>)
 const getDoctorIdFromUrl = () => {
@@ -58,31 +63,18 @@ export default function DoctorProfileView({ doctorId = '' }) {
     return () => window.removeEventListener('popstate', handleUrlChange)
   }, [])
 
-  // Doctor details object (null while loading or if no doctors exist)
+  // Doctor details object (null while loading, or when the URL names a doctor that doesn't exist)
   const doctor = useMemo(() => {
     if (!doctors || doctors.length === 0) return null
     if (!currentDoctorId) return toDoctorProfile(doctors[0])
-    const normalized = currentDoctorId.trim().toLowerCase()
-    const found = doctors.find((d) => {
-      const slug = (d.slug || '').toLowerCase()
-      const id = (d._id || '').toLowerCase()
-      if (slug === normalized || id === normalized) return true
-      if (normalized === 'dr-shivani' || normalized === 'shivani' || normalized === 'dr-ortho-specialist') {
-        return checkIsShivani(d)
-      }
-      if (normalized === 'dr-shahzad' || normalized === 'shahzad') {
-        return checkIsShahzad(d)
-      }
-      if (normalized === 'dr-salik' || normalized === 'salik' || normalized === 'dr-abdul-salik' || normalized === 'dr-internal-med' || normalized === 'abdul-salik') {
-        return checkIsSalik(d)
-      }
-      if (normalized === 'dr-saman-wasi' || normalized === 'dr-saman' || normalized === 'saman-wasi' || normalized === 'saman') {
-        return checkIsSamanWasi(d)
-      }
-      return false
-    })
-    return found ? toDoctorProfile(found) : toDoctorProfile(doctors[0])
+    return toDoctorProfile(findDoctorBySlug(doctors, currentDoctorId))
   }, [doctors, currentDoctorId])
+
+  // Heading of a profile section: the admin's override for this doctor, else the default
+  const sectionTitle = (key) => {
+    const fallback = PROFILE_SECTIONS.find((s) => s.key === key)
+    return tr(doctor?.sectionTitles, key, isHindi) || (isHindi ? fallback.hi : fallback.en)
+  }
 
   // Booking Form State
   const [formData, setFormData] = useState({
@@ -136,7 +128,7 @@ export default function DoctorProfileView({ doctorId = '' }) {
           text: `Consult with ${doctor.name} (${doctor.specialty}) at Ejaz Clinic.`,
           url: window.location.href
         })
-      } catch (err) {
+      } catch {
         // User cancelled or share failed
       }
     } else {
@@ -181,14 +173,7 @@ export default function DoctorProfileView({ doctorId = '' }) {
 
   const otherDoctors = useMemo(() => {
     return doctors
-      .filter((d) => {
-        if (!doctor) return true
-        const isCurrentShahzad = (doctor.isShahzad || doctor.id === 'dr-shahzad') && checkIsShahzad(d)
-        const isCurrentShivani = (doctor.isShivani || doctor.id === 'dr-ortho-specialist' || doctor.id === 'dr-shivani') && checkIsShivani(d)
-        const isCurrentSalik = (doctor.isSalik || doctor.id === 'dr-internal-med' || doctor.id === 'dr-salik' || doctor.id === 'dr-abdul-salik') && checkIsSalik(d)
-        const isCurrentSamanWasi = (doctor.isSamanWasi || doctor.id === 'dr-saman-wasi' || doctor.id === 'saman-wasi') && checkIsSamanWasi(d)
-        return !isCurrentShahzad && !isCurrentShivani && !isCurrentSalik && !isCurrentSamanWasi && d.slug !== doctor.id && d._id !== doctor.id
-      })
+      .filter((d) => !doctor || (d.slug !== doctor.id && d._id !== doctor.mongoId))
       .map(toDoctorProfile)
   }, [doctors, doctor])
 
@@ -302,64 +287,25 @@ export default function DoctorProfileView({ doctorId = '' }) {
                   {/* Primary Info beside portrait */}
                   <div className="flex-1 min-w-0 flex flex-col justify-start space-y-1.5 pt-0.5">
                     {/* Reg No */}
-                    <p className="text-[11px] font-normal tracking-wide text-white/80">
-                      {isHindi ? 'पंजीकरण: ' : 'Reg. No: '}
-                      <span className="text-white font-semibold">{doctor.regNo}</span>
-                    </p>
-
-                    {(doctor.id === 'dr-shahzad' || doctor.isShahzad) && (
-                      <div className="flex flex-wrap items-center gap-1 pt-0.5">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[9.5px] font-bold">
-                          <Award className="w-2.5 h-2.5 text-amber-300" />
-                          <span>Mayo Clinic Trained</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-400/20 text-blue-200 border border-blue-300/30 text-[9.5px] font-bold">
-                          <GraduationCap className="w-2.5 h-2.5 text-blue-300" />
-                          <span>Summa Cum Laude</span>
-                        </span>
-                      </div>
+                    {doctor.regNo && (
+                      <p className="text-[11px] font-normal tracking-wide text-white/80">
+                        {isHindi ? 'पंजीकरण: ' : 'Reg. No: '}
+                        <span className="text-white font-semibold">{doctor.regNo}</span>
+                      </p>
                     )}
 
-                    {(doctor.id === 'dr-ortho-specialist' || doctor.id === 'dr-shivani' || doctor.isShivani) && (
+                    {doctor.highlights.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1 pt-0.5">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-400/20 text-pink-200 border border-pink-300/30 text-[9.5px] font-bold">
-                          <GraduationCap className="w-2.5 h-2.5 text-pink-300" />
-                          <span>MD (Obs & Gynae) — RIMS</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-400/20 text-blue-200 border border-blue-300/30 text-[9.5px] font-bold">
-                          <Award className="w-2.5 h-2.5 text-blue-300" />
-                          <span>Ex-Senior Resident</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 text-[9.5px] font-bold">
-                          <ShieldCheck className="w-2.5 h-2.5 text-emerald-300" />
-                          <span>NMC Recognized</span>
-                        </span>
-                      </div>
-                    )}
-
-                    {(doctor.id === 'dr-internal-med' || doctor.id === 'dr-salik' || doctor.isSalik) && (
-                      <div className="flex flex-wrap items-center gap-1 pt-0.5">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-400/20 text-blue-200 border border-blue-300/30 text-[9.5px] font-bold">
-                          <GraduationCap className="w-2.5 h-2.5 text-blue-300" />
-                          <span>MD (PMCH) • Ex-AIIMS SR</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[9.5px] font-bold">
-                          <Award className="w-2.5 h-2.5 text-amber-300" />
-                          <span>Assoc. Prof RDJM</span>
-                        </span>
-                      </div>
-                    )}
-
-                    {(doctor.id === 'dr-saman-wasi' || doctor.isSamanWasi) && (
-                      <div className="flex flex-wrap items-center gap-1 pt-0.5">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 text-[9.5px] font-bold">
-                          <Award className="w-2.5 h-2.5 text-emerald-300" />
-                          <span>NBEMS Award 2025</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-400/20 text-blue-200 border border-blue-300/30 text-[9.5px] font-bold">
-                          <GraduationCap className="w-2.5 h-2.5 text-blue-300" />
-                          <span>Medanta Trained</span>
-                        </span>
+                        {doctor.highlights.map((h, i) => {
+                          const Icon = highlightIcon(h.icon)
+                          const color = highlightColor(h.color)
+                          return (
+                            <span key={i} className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[9.5px] font-bold ${color.pill}`}>
+                              <Icon className={`w-2.5 h-2.5 ${color.icon}`} />
+                              <span>{(isHindi && h.labelHi) || h.shortLabel || h.label}</span>
+                            </span>
+                          )
+                        })}
                       </div>
                     )}
 
@@ -390,10 +336,12 @@ export default function DoctorProfileView({ doctorId = '' }) {
                     </p>
 
                     {/* Experience */}
-                    <p className="text-xs text-white/90">
-                      <span className="text-white font-semibold">{isHindi ? 'अनुभव: ' : 'Experience: '}</span>
-                      {isHindi ? doctor.experienceHi : doctor.experience}
-                    </p>
+                    {doctor.experience && (
+                      <p className="text-xs text-white/90">
+                        <span className="text-white font-semibold">{isHindi ? 'अनुभव: ' : 'Experience: '}</span>
+                        {isHindi ? doctor.experienceHi : doctor.experience}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -436,76 +384,25 @@ export default function DoctorProfileView({ doctorId = '' }) {
                 <div className="flex-1 min-w-0 flex flex-col justify-between space-y-2.5">
                   
                   {/* Registration Number */}
-                  <p className="text-xs sm:text-[13px] font-normal tracking-wide text-white/80">
-                    {isHindi ? 'पंजीकरण सं. : ' : 'Reg. No : '}
-                    <span className="text-white font-semibold">{doctor.regNo}</span>
-                  </p>
-
-                  {(doctor.id === 'dr-shahzad' || doctor.isShahzad) && (
-                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <Award className="w-3.5 h-3.5 text-amber-300" />
-                        <span>Mayo Clinic (USA) Trained</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-400/20 text-blue-200 border border-blue-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <GraduationCap className="w-3.5 h-3.5 text-blue-300" />
-                        <span>Charles University (Summa Cum Laude, Rank 1)</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
-                        <span>ECFMG Certified (USA)</span>
-                      </span>
-                    </div>
+                  {doctor.regNo && (
+                    <p className="text-xs sm:text-[13px] font-normal tracking-wide text-white/80">
+                      {isHindi ? 'पंजीकरण सं. : ' : 'Reg. No : '}
+                      <span className="text-white font-semibold">{doctor.regNo}</span>
+                    </p>
                   )}
 
-                  {(doctor.id === 'dr-ortho-specialist' || doctor.id === 'dr-shivani' || doctor.isShivani) && (
+                  {doctor.highlights.length > 0 && (
                     <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-400/20 text-pink-200 border border-pink-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <GraduationCap className="w-3.5 h-3.5 text-pink-300" />
-                        <span>MD (Obstetrics & Gynaecology) — RIMS Ranchi (First Class)</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-400/20 text-blue-200 border border-blue-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <Award className="w-3.5 h-3.5 text-blue-300" />
-                        <span>Senior Resident — SNMMCH (PMCH) Dhanbad & RIMS Ranchi</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
-                        <span>NMC Recognized Specialist</span>
-                      </span>
-                    </div>
-                  )}
-
-                  {(doctor.id === 'dr-internal-med' || doctor.id === 'dr-salik' || doctor.isSalik) && (
-                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-400/20 text-blue-200 border border-blue-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <GraduationCap className="w-3.5 h-3.5 text-blue-300" />
-                        <span>MD (Internal Medicine) — PMCH</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <Award className="w-3.5 h-3.5 text-amber-300" />
-                        <span>Ex Senior Resident — AIIMS</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
-                        <span>Associate Professor — RDJM Medical College</span>
-                      </span>
-                    </div>
-                  )}
-
-                  {(doctor.id === 'dr-saman-wasi' || doctor.isSamanWasi) && (
-                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <Award className="w-3.5 h-3.5 text-emerald-300" />
-                        <span>NBEMS Outstanding Research Award (2025)</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-400/20 text-blue-200 border border-blue-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <GraduationCap className="w-3.5 h-3.5 text-blue-300" />
-                        <span>Fellowship & DrNB (Medanta – The Medicity)</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-bold tracking-wide shadow-xs">
-                        <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
-                        <span>Ex Senior Resident (ILBS, New Delhi)</span>
-                      </span>
+                      {doctor.highlights.map((h, i) => {
+                        const Icon = highlightIcon(h.icon)
+                        const color = highlightColor(h.color)
+                        return (
+                          <span key={i} className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold tracking-wide shadow-xs ${color.pill}`}>
+                            <Icon className={`w-3.5 h-3.5 ${color.icon}`} />
+                            <span>{tr(h, 'label', isHindi)}</span>
+                          </span>
+                        )
+                      })}
                     </div>
                   )}
 
@@ -538,14 +435,18 @@ export default function DoctorProfileView({ doctorId = '' }) {
 
                   {/* Experience & Education */}
                   <div className="space-y-1 text-xs sm:text-[13.5px] text-white/90 pt-1">
-                    <p>
-                      <span className="text-white font-semibold">{isHindi ? 'अनुभव: ' : 'Experience: '}</span>
-                      {isHindi ? doctor.experienceHi : doctor.experience}
-                    </p>
-                    <p>
-                      <span className="text-white font-semibold">{isHindi ? 'शिक्षा: ' : 'Education: '}</span>
-                      {isHindi ? doctor.degreesHi : doctor.degrees}
-                    </p>
+                    {doctor.experience && (
+                      <p>
+                        <span className="text-white font-semibold">{isHindi ? 'अनुभव: ' : 'Experience: '}</span>
+                        {isHindi ? doctor.experienceHi : doctor.experience}
+                      </p>
+                    )}
+                    {doctor.degrees && (
+                      <p>
+                        <span className="text-white font-semibold">{isHindi ? 'शिक्षा: ' : 'Education: '}</span>
+                        {isHindi ? doctor.degreesHi : doctor.degrees}
+                      </p>
+                    )}
                   </div>
 
                   {/* Languages Spoken */}
@@ -712,7 +613,7 @@ export default function DoctorProfileView({ doctorId = '' }) {
 
                         {/* Navy Button: Call Now */}
                         <a
-                          href={`tel:${doctor.contact?.phone ? doctor.contact.phone.replace(/[\s-]/g, '') : '+916203770070'}`}
+                          href={telHref(doctor.contact?.phone || HELPLINE)}
                           className="w-full sm:w-auto py-2.5 sm:py-3 px-4 rounded-xl bg-[#003a70] hover:bg-[#00284d] text-white font-bold text-xs sm:text-[13px] shadow-sm hover:shadow transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
                         >
                           <Phone className="w-3.5 h-3.5 fill-current" />
@@ -755,24 +656,29 @@ export default function DoctorProfileView({ doctorId = '' }) {
                         {isHindi ? 'वर्तमान पदभार' : 'Current Clinical Appointment'}
                       </span>
                       <h3 className="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
-                        {isHindi && doctor.currentPosition.roleHi ? doctor.currentPosition.roleHi : doctor.currentPosition.role}
+                        {tr(doctor.currentPosition, 'role', isHindi)}
                       </h3>
                       <p className="text-xs text-slate-600 mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <span className="font-semibold text-slate-800">
-                          {isHindi && doctor.currentPosition.organizationHi ? doctor.currentPosition.organizationHi : doctor.currentPosition.organization}
-                        </span>
-                        <span>•</span>
-                        <span className="text-[#003a70] font-semibold">
-                          {isHindi && doctor.currentPosition.periodHi ? doctor.currentPosition.periodHi : doctor.currentPosition.period}
-                        </span>
-                        {doctor.currentPosition.chief && (
-                          <>
-                            <span>•</span>
-                            <span className="text-slate-700">
-                              {isHindi ? `चीफ: ${doctor.currentPosition.chiefHi || doctor.currentPosition.chief}` : `Chief: ${doctor.currentPosition.chief}`}
+                        {[
+                          doctor.currentPosition.organization && (
+                            <span key="org" className="font-semibold text-slate-800">
+                              {tr(doctor.currentPosition, 'organization', isHindi)}
                             </span>
-                          </>
-                        )}
+                          ),
+                          doctor.currentPosition.period && (
+                            <span key="period" className="text-[#003a70] font-semibold">
+                              {tr(doctor.currentPosition, 'period', isHindi)}
+                            </span>
+                          ),
+                          doctor.currentPosition.chief && (
+                            <span key="chief" className="text-slate-700">
+                              {isHindi ? 'चीफ: ' : 'Chief: '}
+                              {tr(doctor.currentPosition, 'chief', isHindi)}
+                            </span>
+                          ),
+                        ]
+                          .filter(Boolean)
+                          .flatMap((part, i) => (i ? [<span key={`dot-${i}`}>•</span>, part] : [part]))}
                       </p>
                     </div>
                   </div>
@@ -780,81 +686,41 @@ export default function DoctorProfileView({ doctorId = '' }) {
               )}
 
               {/* About Section Heading & Story */}
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-                  About <span className="text-[#003a70]">{isHindi ? doctor.nameHi : doctor.name}</span>
-                </h2>
+              {(doctor.aboutEn || doctor.aboutHi) && (
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
+                    {isHindi ? 'परिचय: ' : 'About '}
+                    <span className="text-[#003a70]">{isHindi ? doctor.nameHi : doctor.name}</span>
+                  </h2>
 
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line">
-                  {isHindi ? doctor.aboutHi : doctor.aboutEn}
-                </p>
-              </div>
-
-              <div className="w-full h-px bg-slate-200/80" />
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+                    {isHindi ? doctor.aboutHi : doctor.aboutEn}
+                  </p>
+                </div>
+              )}
 
               {/* Specializations List */}
-              <div>
-                <div className="flex items-center gap-2.5 mb-5">
-                  <Award className="w-5 h-5 text-[#ea580c]" />
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                    {isHindi ? 'विशेषज्ञता एवं क्लिनिकल अनुभव' : 'Key Specializations & Clinical Areas'}
-                  </h3>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {doctor.specializations?.map((spec, i) => (
-                    <div
-                      key={i}
-                      className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70 hover:border-orange-500/30 transition-colors"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span className="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
-                        {isHindi && spec.hi ? spec.hi : spec.en}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Clinical Experience & Hospital Appointments (if available) */}
-              {doctor.experienceList && doctor.experienceList.length > 0 && (
+              {doctor.specializations.length > 0 && (
                 <>
                   <div className="w-full h-px bg-slate-200/80" />
                   <div>
                     <div className="flex items-center gap-2.5 mb-5">
-                      <Briefcase className="w-5 h-5 text-[#ea580c]" />
+                      <Award className="w-5 h-5 text-[#ea580c]" />
                       <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                        {isHindi ? 'क्लिनिकल अनुभव एवं अस्पताल पदभार' : 'Clinical Experience & Hospital Appointments'}
+                        {sectionTitle('specializations')}
                       </h3>
                     </div>
 
-                    <div className="space-y-3">
-                      {doctor.experienceList.map((exp, idx) => (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {doctor.specializations.map((spec, i) => (
                         <div
-                          key={idx}
-                          className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-slate-300 transition-colors"
+                          key={i}
+                          className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70 hover:border-orange-500/30 transition-colors"
                         >
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 mb-1">
-                            <div className="flex items-center gap-2.5">
-                              <div className="w-2 h-2 rounded-full bg-[#ea580c] shrink-0" />
-                              <span className="text-xs sm:text-sm font-bold text-slate-900">
-                                {isHindi && exp.roleHi ? exp.roleHi : exp.role}
-                              </span>
-                            </div>
-                            {exp.period && (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200 text-[#ea580c] text-[11px] font-bold w-fit">
-                                {exp.period}
-                              </span>
-                            )}
-                          </div>
-                          <span className="text-xs sm:text-[13px] text-slate-700 font-semibold pl-4.5 block">
-                            {isHindi && exp.organizationHi ? exp.organizationHi : exp.organization}
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                          <span className="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
+                            {isHindi && spec.hi ? spec.hi : spec.en}
                           </span>
-                          {exp.details && (
-                            <p className="text-xs text-slate-500 mt-1 pl-4.5 leading-relaxed">
-                              {exp.details}
-                            </p>
-                          )}
                         </div>
                       ))}
                     </div>
@@ -862,60 +728,73 @@ export default function DoctorProfileView({ doctorId = '' }) {
                 </>
               )}
 
-              <div className="w-full h-px bg-slate-200/80" />
+              {/* Clinical Experience & Hospital Appointments */}
+              {doctor.experienceList.length > 0 && (
+                <>
+                  <div className="w-full h-px bg-slate-200/80" />
+                  <div>
+                    <div className="flex items-center gap-2.5 mb-5">
+                      <Briefcase className="w-5 h-5 text-[#ea580c]" />
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                        {sectionTitle('experience')}
+                      </h3>
+                    </div>
+
+                    <div className="space-y-3">
+                      {doctor.experienceList.map((exp, idx) => (
+                        <TimelineItem
+                          key={idx}
+                          title={tr(exp, 'role', isHindi)}
+                          period={tr(exp, 'period', isHindi)}
+                          subtitle={tr(exp, 'organization', isHindi)}
+                          details={tr(exp, 'details', isHindi)}
+                          periodClassName="bg-orange-50 border-orange-200 text-[#ea580c]"
+                          subtitleClassName="font-semibold"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
 
               {/* Educational Qualifications & Fellowships */}
-              <div>
-                <div className="flex items-center gap-2.5 mb-5">
-                  <GraduationCap className="w-5 h-5 text-[#003a70]" />
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                    {isHindi ? 'शैक्षणिक योग्यता एवं प्रशिक्षण' : 'Education & Clinical Fellowships'}
-                  </h3>
-                </div>
-
-                <div className="space-y-3">
-                  {doctor.education?.map((edu, idx) => (
-                    <div
-                      key={idx}
-                      className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-slate-300 transition-colors"
-                    >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 mb-1">
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-2 h-2 rounded-full bg-[#ea580c] shrink-0" />
-                          <span className="text-xs sm:text-sm font-bold text-slate-900">
-                            {isHindi && edu.degreeHi ? edu.degreeHi : edu.degree}
-                          </span>
-                        </div>
-                        {edu.period && (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#003a70] text-[11px] font-bold w-fit">
-                            {edu.period}
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-xs sm:text-[13px] text-slate-700 font-medium pl-4.5 block">
-                        {isHindi && edu.institutionHi ? edu.institutionHi : edu.institution}
-                      </span>
-                      {edu.details && (
-                        <p className="text-xs text-slate-500 mt-1 pl-4.5 leading-relaxed">
-                          {edu.details}
-                        </p>
-                      )}
+              {doctor.education.length > 0 && (
+                <>
+                  <div className="w-full h-px bg-slate-200/80" />
+                  <div>
+                    <div className="flex items-center gap-2.5 mb-5">
+                      <GraduationCap className="w-5 h-5 text-[#003a70]" />
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                        {sectionTitle('education')}
+                      </h3>
                     </div>
-                  ))}
-                </div>
-              </div>
 
-              {/* Licensure, USMLE & Accreditations (if available) */}
-              {doctor.licensure && doctor.licensure.length > 0 && (
+                    <div className="space-y-3">
+                      {doctor.education.map((edu, idx) => (
+                        <TimelineItem
+                          key={idx}
+                          title={tr(edu, 'degree', isHindi)}
+                          period={tr(edu, 'period', isHindi)}
+                          subtitle={tr(edu, 'institution', isHindi)}
+                          details={tr(edu, 'details', isHindi)}
+                          periodClassName="bg-blue-50 border-blue-200 text-[#003a70]"
+                          subtitleClassName="font-medium"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* Licensure & Accreditations */}
+              {doctor.licensure.length > 0 && (
                 <>
                   <div className="w-full h-px bg-slate-200/80" />
                   <div>
                     <div className="flex items-center gap-2.5 mb-5">
                       <ShieldCheck className="w-5 h-5 text-emerald-600" />
                       <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                        {isHindi
-                          ? ((doctor.isShahzad || doctor.id === 'dr-shahzad') ? 'लाइसेंस, USMLE एवं मान्यताएं' : 'लाइसेंस, NMC रजिस्ट्रेशन एवं मान्यताएं')
-                          : ((doctor.isShahzad || doctor.id === 'dr-shahzad') ? 'Licensure, USMLE & Clinical Accreditations' : 'Medical Registration & Clinical Accreditations')}
+                        {sectionTitle('licensure')}
                       </h3>
                     </div>
 
@@ -927,14 +806,18 @@ export default function DoctorProfileView({ doctorId = '' }) {
                         >
                           <div className="space-y-0.5 min-w-0">
                             <h4 className="text-xs sm:text-[13px] font-bold text-slate-900">
-                              {lic.name}
+                              {tr(lic, 'name', isHindi)}
                             </h4>
-                            <p className="text-[11.5px] text-slate-600 leading-snug">
-                              {lic.authority}
-                            </p>
-                            <span className="text-[11px] text-slate-400 block pt-0.5">
-                              {lic.issued}
-                            </span>
+                            {lic.authority && (
+                              <p className="text-[11.5px] text-slate-600 leading-snug">
+                                {tr(lic, 'authority', isHindi)}
+                              </p>
+                            )}
+                            {lic.issued && (
+                              <span className="text-[11px] text-slate-400 block pt-0.5">
+                                {lic.issued}
+                              </span>
+                            )}
                           </div>
                           {lic.badge && (
                             <span className="shrink-0 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">
@@ -948,15 +831,15 @@ export default function DoctorProfileView({ doctorId = '' }) {
                 </>
               )}
 
-              {/* Awards & Academic Distinctions (if available) */}
-              {doctor.awards && doctor.awards.length > 0 && (
+              {/* Awards & Academic Distinctions */}
+              {doctor.awards.length > 0 && (
                 <>
                   <div className="w-full h-px bg-slate-200/80" />
                   <div>
                     <div className="flex items-center gap-2.5 mb-5">
                       <Trophy className="w-5 h-5 text-amber-500" />
                       <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                        {isHindi ? 'शैक्षणिक पुरस्कार एवं सम्मान' : 'Awards & Academic Honors'}
+                        {sectionTitle('awards')}
                       </h3>
                     </div>
 
@@ -969,20 +852,22 @@ export default function DoctorProfileView({ doctorId = '' }) {
                           <div>
                             <div className="flex items-start justify-between gap-2 mb-1">
                               <h4 className="text-xs sm:text-sm font-bold text-slate-900">
-                                {isHindi && award.titleHi ? award.titleHi : award.title}
+                                {tr(award, 'title', isHindi)}
                               </h4>
-                              {award.badge && (
+                              {(award.badge || award.year) && (
                                 <span className="shrink-0 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase tracking-wide">
-                                  {award.badge}
+                                  {award.badge || award.year}
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs font-semibold text-[#003a70]">
-                              {award.organization}
-                            </p>
+                            {(award.organization || (award.badge && award.year)) && (
+                              <p className="text-xs font-semibold text-[#003a70]">
+                                {[tr(award, 'organization', isHindi), award.badge && award.year].filter(Boolean).join(' • ')}
+                              </p>
+                            )}
                             {award.description && (
                               <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                                {award.description}
+                                {tr(award, 'description', isHindi)}
                               </p>
                             )}
                           </div>
@@ -993,8 +878,8 @@ export default function DoctorProfileView({ doctorId = '' }) {
                 </>
               )}
 
-              {/* Peer-Reviewed Publications & Research (if available) */}
-              {doctor.publications && doctor.publications.length > 0 && (
+              {/* Peer-Reviewed Publications & Research */}
+              {doctor.publications.length > 0 && (
                 <>
                   <div className="w-full h-px bg-slate-200/80" />
                   <div>
@@ -1002,11 +887,11 @@ export default function DoctorProfileView({ doctorId = '' }) {
                       <div className="flex items-center gap-2.5">
                         <BookOpen className="w-5 h-5 text-[#003a70]" />
                         <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                          {isHindi ? 'शोध पत्र एवं प्रकाशन' : 'Selected Peer-Reviewed Publications'}
+                          {sectionTitle('publications')}
                         </h3>
                       </div>
                       <span className="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold shrink-0">
-                        {doctor.publications.length} {isHindi ? 'शोध पत्र' : 'Publications'}
+                        {doctor.publications.length} {isHindi ? 'शोध पत्र' : doctor.publications.length === 1 ? 'Publication' : 'Publications'}
                       </span>
                     </div>
 
@@ -1016,26 +901,43 @@ export default function DoctorProfileView({ doctorId = '' }) {
                           key={idx}
                           className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-[#003a70]/40 transition-all text-xs sm:text-sm"
                         >
-                          <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                            <span className="px-2 py-0.5 rounded-md bg-[#003a70]/10 text-[#003a70] text-[10.5px] font-bold">
-                              {pub.journal}
-                            </span>
-                            <span className="text-slate-400 text-xs">•</span>
-                            <span className="text-slate-500 font-semibold text-xs">{pub.year}</span>
-                            {pub.tag && (
-                              <span className="text-[10px] font-semibold text-slate-500 bg-slate-200/60 px-1.5 py-0.5 rounded ml-auto">
-                                {pub.tag}
-                              </span>
-                            )}
-                          </div>
+                          {(pub.journal || pub.year || pub.tag) && (
+                            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                              {pub.journal && (
+                                <span className="px-2 py-0.5 rounded-md bg-[#003a70]/10 text-[#003a70] text-[10.5px] font-bold">
+                                  {pub.journal}
+                                </span>
+                              )}
+                              {pub.journal && pub.year && <span className="text-slate-400 text-xs">•</span>}
+                              {pub.year && <span className="text-slate-500 font-semibold text-xs">{pub.year}</span>}
+                              {pub.tag && (
+                                <span className="text-[10px] font-semibold text-slate-500 bg-slate-200/60 px-1.5 py-0.5 rounded ml-auto">
+                                  {pub.tag}
+                                </span>
+                              )}
+                            </div>
+                          )}
 
                           <h4 className="font-bold text-slate-900 text-xs sm:text-[13.5px] leading-snug">
-                            {pub.title}
+                            {pub.url ? (
+                              <a
+                                href={pub.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-[#ea580c] hover:underline transition-colors"
+                              >
+                                {pub.title}
+                              </a>
+                            ) : (
+                              pub.title
+                            )}
                           </h4>
 
-                          <p className="text-slate-500 text-[11.5px] mt-1 leading-relaxed">
-                            {pub.citation || pub.authors}
-                          </p>
+                          {(pub.citation || pub.authors) && (
+                            <p className="text-slate-500 text-[11.5px] mt-1 leading-relaxed">
+                              {pub.citation || pub.authors}
+                            </p>
+                          )}
                         </div>
                       ))}
                     </div>
@@ -1089,20 +991,22 @@ export default function DoctorProfileView({ doctorId = '' }) {
                       {isHindi ? 'क्लिनिक पता' : 'Clinic Location'}
                     </span>
                     <p className="font-semibold text-slate-800 mt-0.5">
-                      {isHindi ? (doctor.contact?.addressHi || doctor.hospitalHi || doctor.hospital) : (doctor.contact?.address || doctor.hospital)}
+                      {tr(doctor.contact, 'address', isHindi) || (isHindi ? doctor.hospitalHi || doctor.hospital : doctor.hospital)}
                     </p>
                   </div>
 
                   <div className="pb-2.5 border-b border-slate-200/80">
                     <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
-                      {isHindi ? 'सीधा संपर्क / अपॉइंटमेंट' : 'Direct Doctor Line'}
+                      {doctor.contact?.phone
+                        ? (isHindi ? 'सीधा संपर्क / अपॉइंटमेंट' : 'Direct Doctor Line')
+                        : (isHindi ? 'अपॉइंटमेंट हेल्पलाइन' : 'Appointment Helpline')}
                     </span>
                     <a
-                      href={`tel:${doctor.contact?.phone || '+919431494555'}`}
+                      href={telHref(doctor.contact?.phone || HELPLINE)}
                       className="font-bold text-[#003a70] hover:text-[#ea580c] transition-colors mt-0.5 inline-flex items-center gap-1.5"
                     >
                       <Phone className="w-3.5 h-3.5 text-[#ea580c]" />
-                      <span>{doctor.contact?.phoneDisplay || doctor.contact?.phone || '+91 94314 94555'}</span>
+                      <span>{doctor.contact?.phone || HELPLINE}</span>
                     </a>
                   </div>
 
@@ -1128,30 +1032,24 @@ export default function DoctorProfileView({ doctorId = '' }) {
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-200 text-[10.5px] font-bold uppercase tracking-wider mb-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-400" />
                   <span>
-                    {isHindi
-                      ? (doctor.emergency?.badgeHi || doctor.emergency?.badge || 'हेल्पलाइन')
-                      : (doctor.emergency?.badge || 'Helpline')}
+                    {tr(doctor.emergency, 'badge', isHindi) || (isHindi ? 'हेल्पलाइन' : 'Helpline')}
                   </span>
                 </div>
 
                 <h4 className="text-base font-bold text-white tracking-tight mb-2">
-                  {isHindi
-                    ? (doctor.emergency?.headingHi || doctor.emergency?.heading || 'हमारी टीम से बात करें')
-                    : (doctor.emergency?.heading || 'Need to Speak with Our Team?')}
+                  {tr(doctor.emergency, 'heading', isHindi) || (isHindi ? 'हमारी टीम से बात करें' : 'Need to Speak with Our Team?')}
                 </h4>
                 
                 <p className="text-xs text-white/80 leading-relaxed mb-4">
-                  {isHindi
-                    ? (doctor.emergency?.textHi || doctor.emergency?.text || 'अपॉइंटमेंट, भर्ती एवं आईसीयू देखभाल से जुड़ी जानकारी के लिए हमें कॉल करें।')
-                    : (doctor.emergency?.text || 'Call us for appointments, admissions, and ICU care.')}
+                  {tr(doctor.emergency, 'text', isHindi) || (isHindi ? 'अपॉइंटमेंट, भर्ती एवं आईसीयू देखभाल से जुड़ी जानकारी के लिए हमें कॉल करें।' : 'Call us for appointments, admissions, and ICU care.')}
                 </p>
 
                 <a
-                  href="tel:+916203770070"
+                  href={telHref(HELPLINE)}
                   className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-[#003a70] font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Phone className="w-3.5 h-3.5 fill-current" />
-                  <span>{isHindi ? 'कॉल करें: +91 6203 770 070' : 'Call: +91 6203 770 070'}</span>
+                  <span>{isHindi ? `कॉल करें: ${HELPLINE}` : `Call: ${HELPLINE}`}</span>
                 </a>
                 {/* Opens the hospital's WhatsApp with this doctor's name filled in */}
                 <a
@@ -1249,6 +1147,29 @@ export default function DoctorProfileView({ doctorId = '' }) {
         </div>
       </section>
 
+    </div>
+  )
+}
+
+// One row of the experience / education timeline
+function TimelineItem({ title, period, subtitle, details, periodClassName, subtitleClassName }) {
+  return (
+    <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-slate-300 transition-colors">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 mb-1">
+        <div className="flex items-center gap-2.5">
+          <div className="w-2 h-2 rounded-full bg-[#ea580c] shrink-0" />
+          <span className="text-xs sm:text-sm font-bold text-slate-900">{title}</span>
+        </div>
+        {period && (
+          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-bold w-fit ${periodClassName}`}>
+            {period}
+          </span>
+        )}
+      </div>
+      {subtitle && (
+        <span className={`text-xs sm:text-[13px] text-slate-700 pl-4.5 block ${subtitleClassName}`}>{subtitle}</span>
+      )}
+      {details && <p className="text-xs text-slate-500 mt-1 pl-4.5 leading-relaxed">{details}</p>}
     </div>
   )
 }
