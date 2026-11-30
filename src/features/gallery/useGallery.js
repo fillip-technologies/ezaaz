@@ -5,6 +5,9 @@ import { assetUrl, galleryApi } from '../../api'
 // Fetched once per page load and shared by the home page section and the gallery pages.
 let galleryPromise = null
 
+// If the API is slow or unreachable, show built-in fallback media rather than waiting indefinitely
+const GALLERY_TIMEOUT_MS = 3000
+
 function loadGallery() {
   if (!galleryPromise) {
     galleryPromise = galleryApi.list().catch((err) => {
@@ -25,8 +28,19 @@ export function useGallery() {
 
   useEffect(() => {
     let cancelled = false
-    loadGallery()
-      .then(({ photos, videos, categories }) => !cancelled && setState({ photos, videos, categories, loading: false, error: '' }))
+    const timeout = new Promise((resolve) => setTimeout(resolve, GALLERY_TIMEOUT_MS, null))
+    Promise.race([loadGallery(), timeout])
+      .then((data) => {
+        if (cancelled) return
+        if (!data) return setState({ photos: [], videos: [], categories: [], loading: false, error: '' })
+        setState({
+          photos: Array.isArray(data.photos) ? data.photos : [],
+          videos: Array.isArray(data.videos) ? data.videos : [],
+          categories: Array.isArray(data.categories) ? data.categories : [],
+          loading: false,
+          error: '',
+        })
+      })
       .catch((err) => !cancelled && setState({ photos: [], videos: [], categories: [], loading: false, error: err.message }))
     return () => {
       cancelled = true

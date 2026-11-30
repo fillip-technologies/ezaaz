@@ -119,7 +119,7 @@ function PhotoUploader({ categories, onUploaded }) {
                 ))}
               </select>
             </label>
-            <label className="flex items-center gap-2 py-2.5 text-sm text-slate-700">
+            <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-700">
               <input
                 type="checkbox"
                 checked={showOnHome}
@@ -149,6 +149,7 @@ export default function GalleryAdminView({ path }) {
   const [notice, setNotice] = useState('')
   const [tab, setTab] = useState(() => (new URLSearchParams(window.location.search).get('tab') === 'videos' ? 'video' : 'photo'))
   const [categoryFilter, setCategoryFilter] = useState('all')
+  const [homeOnly, setHomeOnly] = useState(false)
   const [search, setSearch] = useState('')
   const [busyId, setBusyId] = useState('')
   const [editing, setEditing] = useState(null) // { item, type }
@@ -182,6 +183,7 @@ export default function GalleryAdminView({ path }) {
     setTab(next)
     setSearch('')
     setCategoryFilter('all')
+    setHomeOnly(false)
     window.history.replaceState(null, '', next === 'video' ? `${ADMIN_PATHS.gallery}?tab=videos` : ADMIN_PATHS.gallery)
   }
 
@@ -192,6 +194,7 @@ export default function GalleryAdminView({ path }) {
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase()
     return tabItems.filter((i) => {
+      if (tab === 'photo' && homeOnly && !i.showOnHome) return false
       if (tab === 'photo' && categoryFilter !== 'all') {
         const id = i.category?._id || ''
         if (categoryFilter === 'none' ? id : id !== categoryFilter) return false
@@ -199,7 +202,7 @@ export default function GalleryAdminView({ path }) {
       if (!q) return true
       return [i.title?.en, i.title?.hi, i.label?.en, i.category?.name?.en].some((v) => v?.toLowerCase().includes(q))
     })
-  }, [tabItems, tab, categoryFilter, search])
+  }, [tabItems, tab, homeOnly, categoryFilter, search])
 
   const homeCount = photos.filter((p) => p.showOnHome && p.isActive).length
 
@@ -371,20 +374,40 @@ export default function GalleryAdminView({ path }) {
             />
           </label>
           {tab === 'photo' && (
-            <label>
-              <span className="sr-only">Filter by category</span>
-              <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className={`${selectClass} sm:w-60`}>
-                <option value="all">All categories ({photos.length})</option>
-                {categories.map((c) => (
-                  <option key={c._id} value={c._id}>
-                    {c.name.en} ({photos.filter((p) => p.category?._id === c._id).length})
-                  </option>
-                ))}
-                <option value="none">No category ({photos.filter((p) => !p.category).length})</option>
-              </select>
-            </label>
+            <>
+              <button
+                type="button"
+                onClick={() => setHomeOnly((v) => !v)}
+                aria-pressed={homeOnly}
+                className={`inline-flex shrink-0 items-center gap-2 rounded-lg border px-3.5 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
+                  homeOnly
+                    ? 'border-[#003a70] bg-[#003a70] text-white'
+                    : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                <House className="h-4 w-4" aria-hidden="true" />
+                <span>Home page ({photos.filter((p) => p.showOnHome).length})</span>
+              </button>
+              <label>
+                <span className="sr-only">Filter by category</span>
+                <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className={`${selectClass} sm:w-60`}>
+                  <option value="all">All categories ({photos.length})</option>
+                  {categories.map((c) => (
+                    <option key={c._id} value={c._id}>
+                      {c.name.en} ({photos.filter((p) => p.category?._id === c._id).length})
+                    </option>
+                  ))}
+                  <option value="none">No category ({photos.filter((p) => !p.category).length})</option>
+                </select>
+              </label>
+            </>
           )}
         </div>
+        {tab === 'photo' && homeOnly && (
+          <p className="text-xs text-slate-500">
+            Showing photos marked for the home page. Use the left/right arrows on each photo to set what shows first to last (first half on row 1, second half on row 2).
+          </p>
+        )}
 
         {loading ? (
           <div className="rounded-xl border border-slate-200 bg-white shadow-sm">

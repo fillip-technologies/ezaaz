@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   Maximize2,
   X,
@@ -7,6 +8,7 @@ import {
   Filter,
   ArrowLeft
 } from 'lucide-react'
+import { toPhotoCard, useGallery } from './useGallery'
 
 // Real Laboratory Images
 import labImg27 from '../../assets/Laboratory/27.png'
@@ -32,7 +34,6 @@ import otImg453 from '../../assets/OT-PHOTOS/DSC00453.JPG'
 import otImg761 from '../../assets/OT-PHOTOS/DSC00761.JPG'
 import otImg762 from '../../assets/OT-PHOTOS/DSC00762.JPG'
 import otImg1 from '../../assets/OT-PHOTOS/image-1.jpeg'
-import modularOtImg from '../../assets/OT-PHOTOS/DSC00453.JPG'
 
 // Real Orthopedic Images
 import orthoImg1 from '../../assets/Orthopaedic-images/DSC00001.JPG'
@@ -52,7 +53,7 @@ import generalWardImg from '../../assets/home/procedures/general-ward.png'
 import whyChooseImg from '../../assets/home/why-choose-ejaz.jpg'
 import { DUMP_GALLERY_PHOTOS } from './dumpImagesData'
 
-const CATEGORIES = [
+const BUILT_IN_CATEGORIES = [
   { id: 'all', label: 'All Photos' },
   { id: 'surgical', label: 'Modular OT & Surgical' },
 
@@ -351,21 +352,42 @@ const GALLERY_PHOTOS = [
   }
 ]
 
-const ALL_PHOTOS = [...DUMP_GALLERY_PHOTOS, ...GALLERY_PHOTOS]
+const BUILT_IN_PHOTOS = [...DUMP_GALLERY_PHOTOS, ...GALLERY_PHOTOS]
 
 const ITEMS_PER_PAGE = 16 // 4 rows × 4 columns
 
 export default function PhotosView() {
+  const { i18n } = useTranslation('home')
+  const isHindi = i18n?.language === 'hi'
+  const { photos: apiPhotos, categories: apiCategories, loading } = useGallery()
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(null)
   const [activeCategory, setActiveCategory] = useState('all')
   const [currentPage, setCurrentPage] = useState(1)
 
-  const filteredPhotos = activeCategory === 'all'
-    ? ALL_PHOTOS
-    : ALL_PHOTOS.filter((photo) => photo.category === activeCategory)
+  const { allPhotos, categories } = useMemo(() => {
+    if (apiPhotos.length > 0) {
+      const cards = apiPhotos.map((p) => toPhotoCard(p, isHindi))
+      const cats = [
+        { id: 'all', label: isHindi ? 'सभी फोटो' : 'All Photos' },
+        ...apiCategories
+          .map((c) => ({ id: c.slug, label: (isHindi && c.name?.hi) || c.name?.en || c.slug }))
+          .filter((c) => cards.some((p) => p.category === c.id)),
+      ]
+      return { allPhotos: cards, categories: cats }
+    }
+    return { allPhotos: BUILT_IN_PHOTOS, categories: BUILT_IN_CATEGORIES }
+  }, [apiPhotos, apiCategories, isHindi])
 
-  const totalPages = Math.ceil(filteredPhotos.length / ITEMS_PER_PAGE)
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE
+  const validCategory = categories.some((c) => c.id === activeCategory) ? activeCategory : 'all'
+
+  const filteredPhotos = useMemo(
+    () => (validCategory === 'all' ? allPhotos : allPhotos.filter((photo) => photo.category === validCategory)),
+    [allPhotos, validCategory],
+  )
+
+  const totalPages = Math.max(1, Math.ceil(filteredPhotos.length / ITEMS_PER_PAGE))
+  const safePage = Math.min(currentPage, totalPages)
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE
   const endIndex = Math.min(startIndex + ITEMS_PER_PAGE, filteredPhotos.length)
   const currentPhotos = filteredPhotos.slice(startIndex, endIndex)
 
@@ -458,11 +480,11 @@ export default function PhotosView() {
         {/* Filter Pills */}
         <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto py-4 scrollbar-none no-scrollbar">
           <Filter className="w-4 h-4 text-slate-400 shrink-0 mr-1 hidden sm:block" />
-          {CATEGORIES.map((cat) => {
-            const isActive = activeCategory === cat.id
+          {categories.map((cat) => {
+            const isActive = validCategory === cat.id
             const count = cat.id === 'all'
-              ? ALL_PHOTOS.length
-              : ALL_PHOTOS.filter((p) => p.category === cat.id).length
+              ? allPhotos.length
+              : allPhotos.filter((p) => p.category === cat.id).length
 
             return (
               <button
@@ -489,6 +511,13 @@ export default function PhotosView() {
 
       {/* Pure Photos Grid with Anchor for Smooth Page Navigation */}
       <div id="photos-grid-top" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 scroll-mt-28">
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => (
+              <div key={i} className="aspect-[4/3] rounded-2xl bg-slate-200/70 animate-pulse" />
+            ))}
+          </div>
+        ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
           {currentPhotos.map((photo, index) => {
             const actualIndex = startIndex + index
@@ -501,7 +530,7 @@ export default function PhotosView() {
               >
                 <img
                   src={photo.image}
-                  alt={photo.title || 'Ejaz Hospital'}
+                  alt={photo.alt || photo.title || 'Ejaz Hospital'}
                   loading="eager"
                   decoding="async"
                   style={{ objectPosition: photo.position || 'center' }}
@@ -509,11 +538,13 @@ export default function PhotosView() {
                 />
 
                 {/* Badges & Overlay */}
-                <div className="absolute top-3 left-3 z-10 pointer-events-none">
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-slate-800 backdrop-blur-md border border-slate-200/80 shadow-xs">
-                    {photo.categoryLabel}
-                  </span>
-                </div>
+                {photo.categoryLabel && (
+                  <div className="absolute top-3 left-3 z-10 pointer-events-none">
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-slate-800 backdrop-blur-md border border-slate-200/80 shadow-xs">
+                      {photo.categoryLabel}
+                    </span>
+                  </div>
+                )}
 
                 {/* Hover Overlay with Title and Expand Icon */}
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4">
@@ -524,21 +555,26 @@ export default function PhotosView() {
                   </div>
 
                   <div>
-                    <span className="text-[10px] uppercase font-semibold text-blue-300 tracking-wider">
-                      {photo.categoryLabel}
-                    </span>
-                    <h3 className="text-sm font-bold text-white drop-shadow line-clamp-2 mt-0.5">
-                      {photo.title}
-                    </h3>
+                    {photo.categoryLabel && (
+                      <span className="text-[10px] uppercase font-semibold text-blue-300 tracking-wider">
+                        {photo.categoryLabel}
+                      </span>
+                    )}
+                    {photo.title && (
+                      <h3 className="text-sm font-bold text-white drop-shadow line-clamp-2 mt-0.5">
+                        {photo.title}
+                      </h3>
+                    )}
                   </div>
                 </div>
               </div>
             )
           })}
         </div>
+        )}
 
         {/* Pagination Controls directly after the 4th row */}
-        {totalPages > 1 && (
+        {!loading && totalPages > 1 && (
           <div className="mt-12 sm:mt-16 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Range Info */}
             <div className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -552,9 +588,9 @@ export default function PhotosView() {
               {/* Previous Page Button */}
               <button
                 type="button"
-                onClick={() => handlePageChange(currentPage - 1)}
-                disabled={currentPage === 1}
-                className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 ${currentPage === 1
+                onClick={() => handlePageChange(safePage - 1)}
+                disabled={safePage === 1}
+                className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 ${safePage === 1
                     ? 'text-slate-300 bg-slate-100/60 cursor-not-allowed border border-slate-200/50'
                     : 'text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 shadow-xs cursor-pointer hover:scale-102'
                   }`}
@@ -566,7 +602,7 @@ export default function PhotosView() {
 
               {/* Page Number Pills */}
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
-                const isActive = currentPage === pageNum
+                const isActive = safePage === pageNum
                 return (
                   <button
                     key={pageNum}
@@ -585,9 +621,9 @@ export default function PhotosView() {
               {/* Next Page Button */}
               <button
                 type="button"
-                onClick={() => handlePageChange(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 ${currentPage === totalPages
+                onClick={() => handlePageChange(safePage + 1)}
+                disabled={safePage === totalPages}
+                className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all duration-200 ${safePage === totalPages
                     ? 'text-slate-300 bg-slate-100/60 cursor-not-allowed border border-slate-200/50'
                     : 'text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 shadow-xs cursor-pointer hover:scale-102'
                   }`}
