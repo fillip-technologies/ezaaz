@@ -101,20 +101,20 @@
         "tags": ["Endoscopy", "Liver Care", "Acidity & IBS"]
       },
       {
-        "id": "gastrointestinal",
-        "name": "Gastrointestinal Surgery",
-        "category": "Surgical Care",
-        "categoryId": "surgical",
-        "desc": "Dedicated surgical gastro-care targeting liver, pancreas, biliary tract, stomach, colorectal diseases, and acute gastrointestinal bleeding.",
-        "tags": ["HPB Surgery", "Colorectal Surgery", "GERD & Acid Reflux"]
-      },
-      {
         "id": "urology",
         "name": "Urology",
         "category": "Super Speciality",
         "categoryId": "super",
         "desc": "Precision endourology and laser treatments for complex kidney stones, enlarged prostate, urinary tract disorders, and uro-oncology.",
         "tags": ["Laser Lithotripsy", "Prostate (TURP)", "Kidney Care"]
+      },
+      {
+        "id": "gastrointestinal",
+        "name": "Gastrointestinal Surgery",
+        "category": "Surgical Care",
+        "categoryId": "surgical",
+        "desc": "Dedicated surgical gastro-care targeting liver, pancreas, biliary tract, stomach, colorectal diseases, and acute gastrointestinal bleeding.",
+        "tags": ["HPB Surgery", "Colorectal Surgery", "GERD & Acid Reflux"]
       },
       {
         "id": "cancer-surgery",

@@ -11,8 +11,8 @@ export default function SpecialtiesSection() {
     ? rawSpecialties
     : [
         { id: 'gynaecology', name: 'Gynaecology & Obstetrics' },
-        { id: 'gastrointestinal', name: 'Gastrointestinal Surgery' },
         { id: 'urology', name: 'Urology' },
+        { id: 'gastrointestinal', name: 'Gastrointestinal Surgery' },
         { id: 'cancer-surgery', name: 'Cancer Surgery' },
         { id: 'hernia', name: 'Hernia Surgery' },
         { id: 'internal-medicine', name: 'General Internal Medicine' },

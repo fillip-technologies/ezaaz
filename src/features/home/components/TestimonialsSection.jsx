@@ -47,10 +47,13 @@ export default function TestimonialsSection({ pageKey = 'home' }) {
 
   // Items per view responsive calculation
   const [visibleCount, setVisibleCount] = useState(4)
+  // Gap between cards in px; must match gap-4 / sm:gap-5 / lg:gap-6 on the track
+  const [gapPx, setGapPx] = useState(24)
 
   useEffect(() => {
     const updateVisible = () => {
       const width = window.innerWidth
+      setGapPx(width < 640 ? 16 : width < 1024 ? 20 : 24)
       if (width < 640) {
         setVisibleCount(1)
       } else if (width < 1024) {
@@ -209,7 +212,7 @@ export default function TestimonialsSection({ pageKey = 'home' }) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous story"
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-4 lg:-translate-x-5 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#d9532f] text-[#d9532f] hover:bg-[#d9532f] hover:text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 active:scale-90 cursor-pointer"
+              className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 sm:-translate-x-4 lg:-translate-x-5 z-20 sm:w-11 sm:h-11 rounded-full bg-white border border-[#d9532f] text-[#d9532f] hover:bg-[#d9532f] hover:text-white items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 active:scale-90 cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5 stroke-[2.2]" />
             </button>
@@ -221,7 +224,7 @@ export default function TestimonialsSection({ pageKey = 'home' }) {
               type="button"
               onClick={handleNext}
               aria-label="Next story"
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-4 lg:translate-x-5 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#d9532f] hover:bg-[#c44322] text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 active:scale-90 cursor-pointer"
+              className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 sm:translate-x-4 lg:translate-x-5 z-20 sm:w-11 sm:h-11 rounded-full bg-[#d9532f] hover:bg-[#c44322] text-white items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 active:scale-90 cursor-pointer"
             >
               <ChevronRight className="w-5 h-5 stroke-[2.2]" />
             </button>
@@ -236,14 +239,15 @@ export default function TestimonialsSection({ pageKey = 'home' }) {
             <div
               className="flex transition-transform duration-500 ease-out gap-4 sm:gap-5 lg:gap-6"
               style={{
-                transform: `translateX(-${safeIndex * (100 / visibleCount + (visibleCount > 1 ? 0.35 : 0))}%)`
+                // One step = one card + one gap = (track width + gap) / cards per view
+                transform: `translateX(calc(-${safeIndex} * (100% + ${gapPx}px) / ${visibleCount}))`
               }}
             >
               {stories.map((story) => (
                 <div
                   key={story.id}
                   onClick={() => setSelectedStory(story)}
-                  className="story-card-item shrink-0 w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(25%-18px)] bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_14px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between min-h-[195px] text-left group cursor-pointer"
+                  className="story-card-item shrink-0 w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(25%-18px)] bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_14px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between min-h-[195px] text-left group cursor-pointer"
                 >
                   {/* Testimonial Quote */}
                   <div className="flex-1">
@@ -278,6 +282,31 @@ export default function TestimonialsSection({ pageKey = 'home' }) {
               ))}
             </div>
           </div>
+
+          {/* Phone controls: arrows sit below the card so they never cover the text */}
+          {stories.length > visibleCount && (
+            <div className="sm:hidden mt-5 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous story"
+                className="w-10 h-10 rounded-full bg-white border border-[#d9532f] text-[#d9532f] active:bg-[#d9532f] active:text-white flex items-center justify-center shadow-md transition-all duration-200 active:scale-90 cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5 stroke-[2.2]" />
+              </button>
+              <span className="text-xs font-semibold text-slate-500 tabular-nums min-w-[3rem] text-center">
+                {safeIndex + 1} / {maxIndex + 1}
+              </span>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next story"
+                className="w-10 h-10 rounded-full bg-[#d9532f] active:bg-[#c44322] text-white flex items-center justify-center shadow-md transition-all duration-200 active:scale-90 cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5 stroke-[2.2]" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

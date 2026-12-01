@@ -153,8 +153,8 @@ export default function Navbar({ currentRoute = 'home' }) {
     ? rawSpecialties.map((item) => (item.id === 'gastroenterology' ? gynaecologyItem : item))
     : [
         { id: 'gynaecology', name: 'Gynaecology & Obstetrics' },
-        { id: 'gastrointestinal', name: 'Gastrointestinal Surgery' },
         { id: 'urology', name: 'Urology' },
+        { id: 'gastrointestinal', name: 'Gastrointestinal Surgery' },
         { id: 'cancer-surgery', name: 'Cancer Surgery' },
         { id: 'hernia', name: 'Hernia Surgery' },
         { id: 'internal-medicine', name: 'General Internal Medicine' },
