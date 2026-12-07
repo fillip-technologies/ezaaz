@@ -28,7 +28,7 @@ export default function SpecialtyEquipmentSection({ pageKey = 'default' }) {
   }
 
   const { titlePrefix, titleHighlight, description, machines } = equipment
-  if (!machines.length) return null
+  if (equipment.hidden || !machines.length) return null
 
   const safeIdx = activeIdx < machines.length ? activeIdx : 0
   const currentMachine = machines[safeIdx]

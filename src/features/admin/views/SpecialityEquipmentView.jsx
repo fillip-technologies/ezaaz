@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Plus, RotateCcw, Save, SlidersHorizontal } from 'lucide-react'
+import { ArrowLeft, Eye, EyeOff, Plus, RotateCcw, Save, SlidersHorizontal } from 'lucide-react'
 import { adminSiteApi, assetUrl } from '../../../api'
 import AdminLayout from '../components/AdminLayout'
 import { Alert, Button, Field, Link, Spinner } from '../components/ui'
@@ -11,6 +11,8 @@ import {
   SPECIALITY_EQUIPMENT_CONFIG,
   SPECIALITY_EQUIPMENT_PAGES,
   equipmentPresetImage,
+  hiddenEquipmentPages,
+  hiddenPagesField,
 } from '../../site/specialityEquipment'
 
 // Keep in sync with MAX_EQUIPMENT_MACHINES / MAX_EQUIPMENT_SPECS / PAGE_BANNER_MAX_MB in server site module
@@ -85,7 +87,12 @@ function buildFormState(settings, key) {
 
 function getPageBadge(settings, page) {
   const saved = settings?.specialityEquipment?.[page.key]
-  const hasHeading = Boolean(
+  const hidden = hiddenEquipmentPages(settings)
+  if (page.key !== 'default' && (hidden.includes('all') || hidden.includes(page.key))) {
+    return { label: 'Hidden', tone: 'bg-amber-50 text-amber-700' }
+  }
+  // The default entry has no heading; its description only stores the hidden pages
+  const hasHeading = page.key !== 'default' && Boolean(
     saved?.titlePrefix?.en ||
       saved?.titlePrefix?.hi ||
       saved?.titleHighlight?.en ||
@@ -238,7 +245,43 @@ export default function SpecialityEquipmentView({ path }) {
   const currentConfig = SPECIALITY_EQUIPMENT_CONFIG[selectedKey]
   const isDefaultKey = selectedKey === 'default'
   const currentBadge = getPageBadge(settings, currentConfig)
-  const isCustomSaved = currentBadge.label === 'Custom'
+  const savedSection = settings?.specialityEquipment?.[selectedKey]
+  const hiddenPages = hiddenEquipmentPages(settings)
+  const hiddenEverywhere = hiddenPages.includes('all')
+  const hiddenOnPage = hiddenPages.includes(selectedKey)
+  // Not read from the badge, which shows "Hidden" instead of "Custom" for hidden pages
+  const isCustomSaved =
+    (savedSection?.machines || []).length > 0 ||
+    (!isDefaultKey &&
+      ['titlePrefix', 'titleHighlight', 'description'].some((f) => savedSection?.[f]?.en || savedSection?.[f]?.hi))
+
+  // Hides or shows the section on `page` (a page key, or 'all'). Re-sends the saved default entry,
+  // so unsaved edits in the form are neither published nor lost.
+  const toggleHidden = async (page) => {
+    const saved = settings?.specialityEquipment?.default || {}
+    const hide = !hiddenPages.includes(page)
+    const nextHidden = hide ? [...hiddenPages, page] : hiddenPages.filter((p) => p !== page)
+    setBusy(`hide-${page}`)
+    setStatus({ type: '', message: '' })
+    try {
+      const nextSettings = await adminSiteApi.saveSpecialityEquipment('default', {
+        titlePrefix: {},
+        titleHighlight: {},
+        description: hiddenPagesField(nextHidden),
+        machines: (saved.machines || []).map((m) => toPayloadMachine(toFormMachine(m))),
+      })
+      if (hiddenEquipmentPages(nextSettings).includes(page) !== hide) {
+        throw new Error('The server did not save the hide setting.')
+      }
+      setSettings(nextSettings)
+      const where = page === 'all' ? 'all speciality pages' : SPECIALITY_EQUIPMENT_CONFIG[page].title
+      setStatus({ type: 'success', message: `Equipment section is now ${hide ? 'hidden on' : 'visible on'} ${where}.` })
+    } catch (err) {
+      setStatus({ type: 'error', message: err.message })
+    } finally {
+      setBusy('')
+    }
+  }
 
   const onSave = async (e) => {
     e.preventDefault()
@@ -256,7 +299,7 @@ export default function SpecialityEquipmentView({ path }) {
       nextSettings = await adminSiteApi.saveSpecialityEquipment(selectedKey, {
         titlePrefix: isDefaultKey ? {} : trim(form.titlePrefix),
         titleHighlight: isDefaultKey ? {} : trim(form.titleHighlight),
-        description: isDefaultKey ? {} : trim(form.description),
+        description: isDefaultKey ? hiddenPagesField(hiddenPages) : trim(form.description),
         machines: form.customizeMachines ? form.machines.map(toPayloadMachine) : [],
       })
     } catch (err) {
@@ -309,7 +352,7 @@ export default function SpecialityEquipmentView({ path }) {
       const nextSettings = await adminSiteApi.saveSpecialityEquipment(selectedKey, {
         titlePrefix: {},
         titleHighlight: {},
-        description: {},
+        description: isDefaultKey ? hiddenPagesField(hiddenPages) : {},
         machines: [],
       })
       apply(nextSettings, selectedKey)
@@ -358,6 +401,46 @@ export default function SpecialityEquipmentView({ path }) {
           <Spinner label="Loading equipment settings…" />
         ) : (
           <>
+            <Section
+              title="Show on website"
+              description={
+                hiddenEverywhere
+                  ? 'The equipment section is hidden on all speciality pages.'
+                  : 'Hide the equipment section on all pages here, or choose a page below to hide only that one.'
+              }
+              actions={
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  loading={busy === 'hide-all'}
+                  disabled={Boolean(busy)}
+                  onClick={() => toggleHidden('all')}
+                >
+                  {hiddenEverywhere ? <Eye className="h-3.5 w-3.5" aria-hidden="true" /> : <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />}
+                  {hiddenEverywhere ? 'Unhide on all pages' : 'Hide on all pages'}
+                </Button>
+              }
+            >
+              {!isDefaultKey && (
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-sm text-slate-600">
+                    {currentConfig.title}:{' '}
+                    <strong>{hiddenEverywhere ? 'Hidden (all pages are hidden)' : hiddenOnPage ? 'Hidden' : 'Visible'}</strong>
+                  </p>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    loading={busy === `hide-${selectedKey}`}
+                    disabled={Boolean(busy) || hiddenEverywhere}
+                    onClick={() => toggleHidden(selectedKey)}
+                  >
+                    {hiddenOnPage ? <Eye className="h-3.5 w-3.5" aria-hidden="true" /> : <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />}
+                    {hiddenOnPage ? 'Unhide on this page' : 'Hide on this page'}
+                  </Button>
+                </div>
+              )}
+            </Section>
+
             <Section title="Choose page" description="Select Default for shared machines, or pick a specific speciality page.">
               <div className="flex flex-wrap gap-2">
                 {PAGE_TABS.map((page) => {

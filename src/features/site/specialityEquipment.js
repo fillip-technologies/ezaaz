@@ -427,3 +427,14 @@ export const SPECIALITY_EQUIPMENT_CONFIG = {
 }
 
 export const SPECIALITY_EQUIPMENT_PAGES = Object.values(SPECIALITY_EQUIPMENT_CONFIG).filter((p) => p.key !== 'default')
+
+// Pages where the admin hid the section ('all' = every page). The server has no field for this, so the
+// list is kept in the shared `default` entry's description, which the website never displays.
+const HIDDEN_PREFIX = 'hidden:'
+
+export function hiddenEquipmentPages(settings) {
+  const value = settings?.specialityEquipment?.default?.description?.en || ''
+  return value.startsWith(HIDDEN_PREFIX) ? value.slice(HIDDEN_PREFIX.length).split(',').filter(Boolean) : []
+}
+
+export const hiddenPagesField = (pages) => (pages.length ? { en: HIDDEN_PREFIX + pages.join(','), hi: '' } : {})

@@ -4,7 +4,7 @@ import { assetUrl, siteApi } from '../../api'
 import defaultIntroVideo from '../../assets/intro-videos.mp4'
 import defaultHeroVideo from '../../assets/home/ejaz-home.mp4'
 import { DEFAULT_PAGE_BANNERS } from './pageBanners'
-import { SPECIALITY_EQUIPMENT_CONFIG, equipmentPresetImage } from './specialityEquipment'
+import { SPECIALITY_EQUIPMENT_CONFIG, equipmentPresetImage, hiddenEquipmentPages } from './specialityEquipment'
 import { BUILT_IN_TESTIMONIALS, BUILT_IN_TESTIMONIALS_HEADING } from './testimonialPages'
 import { BUILT_IN_PROCEDURES, presetImage } from '../home/procedureCards'
 
@@ -143,6 +143,7 @@ export function useSpecialityEquipment(key) {
       : builtIn.machines
 
   return {
+    hidden: hiddenEquipmentPages(settings).some((page) => page === 'all' || page === key),
     titlePrefix: pick(savedPage?.titlePrefix) || pick(builtIn.titlePrefix),
     titleHighlight: pick(savedPage?.titleHighlight) || pick(builtIn.titleHighlight),
     description: pick(savedPage?.description) || pick(builtIn.description),
