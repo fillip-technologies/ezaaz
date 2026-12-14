@@ -12,9 +12,9 @@ import {
 import roboticSurgeryImg from '../../../assets/dumps-images/robotic-surgery.JPG'
 import inpatientWardImg from '../../../assets/Nursing/47.jpg'
 import icuImg from '../../../assets/dumps-images/DSC00535.JPG'
-import radiologyImg from '../../../assets/home/procedures/radiology-image.png'
+import radiologyImg from '../../../assets/home/procedures/radiology.jpg'
 import diagnosisImg from '../../../assets/Laboratory/27.png'
-import physiotherapyImg from '../../../assets/home/procedures/physioteraphy.jpg'
+import physiotherapyImg from '../../../assets/home/procedures/physiotherapy.jpg'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -33,7 +33,8 @@ const FACILITY_POSITIONS = {
   'general-ward': 'object-[center_35%]',
   'inpatient-ward': 'object-[center_35%]',
   'operation-theatres': 'object-center',
-  'icu': 'object-center'
+  'icu': 'object-center',
+  'physiotherapy': 'object-[center_35%]'
 }
 
 export default function TopProceduresSection() {
